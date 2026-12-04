@@ -4,230 +4,218 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="assets/css/mobile.css">
-<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link href="assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=1b3ba34641">
 <title>Methods | WEIAN DATA</title>
 <meta name="description" content="The methods behind large assessments in plain language: CTT vs IRT, model choice, equating and linking, calibration weighting, small-cell merging, and DIF analysis.">
 <link rel="canonical" href="https://global.weiandata.com/methods">
-<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/methods">
 <link rel="alternate" hreflang="en" href="https://global.weiandata.com/methods">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/methods">
 <link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/methods">
 <link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/methods">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="WEIAN DATA">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://global.weiandata.com/methods">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Methods | WEIAN DATA">
 <meta property="og:description" content="The methods behind large assessments in plain language: CTT vs IRT, model choice, equating and linking, calibration weighting, small-cell merging, and DIF analysis.">
-<meta property="og:image" content="https://global.weiandata.com/assets/images/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:locale:alternate" content="de_DE">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Methods | WEIAN DATA">
-<meta name="twitter:description" content="The methods behind large assessments in plain language: CTT vs IRT, model choice, equating and linking, calibration weighting, small-cell merging, and DIF analysis.">
-<meta name="twitter:image" content="https://global.weiandata.com/assets/images/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://global.weiandata.com/methods#webpage","url":"https://global.weiandata.com/methods","name":"Methods | WEIAN DATA","description":"The methods behind large assessments in plain language: CTT vs IRT, model choice, equating and linking, calibration weighting, small-cell merging, and DIF analysis.","inLanguage":"en","isPartOf":{"@id":"https://global.weiandata.com/#website"},"about":{"@id":"https://global.weiandata.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://global.weiandata.com/"},{"@type":"ListItem","position":2,"name":"Methods","item":"https://global.weiandata.com/methods"}]}]}</script>
-<script src="./support.js"></script>
-</head>
-<body>
+<meta property="og:url" content="https://global.weiandata.com/methods">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "The methods behind large assessments, in plain language",
+      "url": "https://global.weiandata.com/methods",
+      "inLanguage": "en",
+      "description": "Plain-language explanations of CTT vs IRT, model choice, equating and linking, calibration weighting, small-cell merging, and DIF testing.",
+      "publisher": {"@type": "Organization", "@id": "https://global.weiandata.com/#organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What is the difference between CTT and IRT?", "acceptedAnswer": {"@type": "Answer", "text": "CTT ties total scores to a specific test form, whereas IRT models item difficulty and discrimination separately so ability estimates remain comparable across forms."}},
+        {"@type": "Question", "name": "Which IRT model should be used?", "acceptedAnswer": {"@type": "Answer", "text": "Dichotomous items typically use Rasch (1PL) or 2PL; polytomous or Likert items use PCM, RSM, or GPCM; complex assessments may require multidimensional models backed by fit diagnostics."}},
+        {"@type": "Question", "name": "What is equating and linking?", "acceptedAnswer": {"@type": "Answer", "text": "Anchor-item design and parameter linking place different test forms or years onto a common scale so trend comparisons remain valid."}},
+        {"@type": "Question", "name": "What are calibration weighting and small-cell merging?", "acceptedAnswer": {"@type": "Answer", "text": "Calibration weighting (Deville & Särndal, 1992) aligns sample margins with population benchmarks, while deterministic merging ladders handle sparse demographic cells before weighting."}},
+        {"@type": "Question", "name": "What is DIF testing?", "acceptedAnswer": {"@type": "Answer", "text": "Differential Item Functioning (DIF) checks detect whether an item performs differently across demographic subgroups at equal ability levels."}}
+      ]
+    }
+  ]
+}
+</script>
+<script src="support.js"></script>
+<link rel="stylesheet" href="assets/css/design.css?v=d549d5e695"><script defer src="assets/js/site-design.js?v=dd63f8372b"></script></head>
+<body class="wd-site wd-methods-page">
 <x-dc>
 <helmet>
-<link href="assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<noscript></noscript>
 <style>
 html{scroll-behavior:smooth}
-body{margin:0;background:#FAF8F2;color:#1A1914;font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:#2440C8;color:#fff}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2440C8;outline-offset:2px}
-@keyframes ctaAttn{0%{box-shadow:0 0 0 0 rgba(250,248,242,.75);transform:scale(1)}45%{transform:scale(1.05)}100%{box-shadow:0 0 0 24px rgba(250,248,242,0);transform:scale(1)}}
+body{margin:0;background:#FCFCFD;color:#111827;font-family:-apple-system,BlinkMacSystemFont,Inter,"PingFang SC","Noto Sans SC","Microsoft YaHei","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#2563EB;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
 </style>
 </helmet>
 
 <div style="min-height:100vh" data-screen-label="Methods EN">
 
-  <header style="position:sticky;top:0;z-index:60;background:rgba(250,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1A1914">
-    <div style="max-width:1360px;margin:0 auto;padding:8px 40px;min-height:60px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px">
-      <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1A1914">
-        <svg viewBox="0 0 742 868" role="img" aria-label="WEIAN logo" style="height:32px;width:auto;display:block"><defs><linearGradient id="wlogoME" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2440C8"></stop><stop offset="1" stop-color="#5A73E8"></stop></linearGradient></defs><g transform="translate(85.5,782.5) scale(1,-1)"><g fill="#1A1914"><rect x="85.5" y="0" width="114" height="697"></rect><rect x="542.5" y="0" width="114" height="697"></rect></g><path d="M 599.5 697.0 C 599.5 292.7 142.5 404.3 142.5 0" fill="none" stroke="url(#wlogoME)" stroke-width="114" stroke-linecap="butt"></path></g></svg>
-        <span style="font-weight:900;font-size:17px;letter-spacing:1px">WEIAN DATA</span>
-        <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:#8A857A;letter-spacing:2px">惟安数据科技</span>
-      </a>
-      <nav style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:18px;row-gap:8px;white-space:nowrap;font-size:13.5px;font-weight:500">
-        <a href="index.html" style="color:#1A1914;text-decoration:none" style-hover="color:#2440C8">Home</a>
-        <span style="width:1px;height:16px;background:#DDD8CA"></span>
-        <a href="tools.html" style="color:#1A1914;text-decoration:none;border:1px solid #1A1914;padding:6px 13px;transition:background .25s" style-hover="background:#F3F0E6">Tools &amp; Cases</a>
-        <span style="color:#FAF8F2;background:#1A1914;padding:6px 13px;border:1px solid #1A1914">Methods</span>
-        <a href="learn.html" style="color:#1A1914;text-decoration:none;border:1px solid #1A1914;padding:6px 13px;transition:background .25s" style-hover="background:#F3F0E6">Learn</a>
-        <span data-lang-switch style="display:inline-flex;border:1px solid #2440C8;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:1px"><a href="methods.html" hreflang="en" lang="en" title="English" aria-current="page" style="padding:6px 10px;text-decoration:none;color:#FAF8F2;background:#2440C8">EN</a><a href="zh/methods.html" hreflang="zh-CN" lang="zh-CN" title="中文" style="border-left:1px solid #2440C8;padding:6px 10px;text-decoration:none;color:#2440C8;transition:background .25s" style-hover="background:#E4E9FA">中文</a><a href="de/methods.html" hreflang="de" lang="de" title="Deutsch" style="border-left:1px solid #2440C8;padding:6px 10px;text-decoration:none;color:#2440C8;transition:background .25s" style-hover="background:#E4E9FA">DE</a></span>
-        <a href="#contact" style="color:#fff;background:#2440C8;text-decoration:none;padding:8px 18px;font-weight:700" style-hover="background:#1A1914">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="index.html" aria-label="WEIAN DATA home"><img src="assets/images/favicon.svg?v=1b3ba34641" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement & Analytics</small></span></a>
+<div class="wd-nav" aria-label="Site navigation" role="navigation"><a href="index.html#srv">Services</a><a href="tools.html">Tools</a><a href="methods.html" aria-current="page">Methods</a><a href="learn.html">Learning</a><a href="education.html">Education Platform</a><a href="ogive.html">OGive</a><a href="skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="methods.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="zh/methods.html" lang="zh-CN">中文</a><a data-lang-switch href="de/methods.html" lang="de">DE</a></div><a class="wd-cta" href="#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="index.html#srv">Services</a><a href="tools.html">Tools</a><a href="methods.html" aria-current="page">Methods</a><a href="learn.html">Learning</a><a href="education.html">Education Platform</a><a href="ogive.html">OGive</a><a href="skills.html">AI Skills</a></div></details></div></header>
 
   <!-- Hero -->
-  <section style="border-bottom:1px solid #1A1914;background-image:linear-gradient(#E8E4D4 1px,transparent 1px),linear-gradient(90deg,#E8E4D4 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
     <div style="max-width:1280px;margin:0 auto;padding:64px 40px 56px">
-      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#8A857A;margin-bottom:24px"><a href="index.html" style="color:#2440C8;text-decoration:none" style-hover="color:#1A1914">HOME</a> / METHODS</div>
-      <h1 data-rv style="margin:0 0 24px;font-size:clamp(34px,4.4vw,58px);line-height:1.12;font-weight:900;letter-spacing:-.02em;max-width:1020px">The methods behind large assessments,<br>in <span style="color:#2440C8">plain language</span></h1>
-      <p data-rv style="margin:0;font-size:16px;line-height:1.9;color:#4B4840;max-width:620px">So you know exactly what you're buying: what each method solves, why it matters, and what goes wrong when it's done carelessly.</p>
+      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:24px"><a href="index.html" style="color:#1d4ed8;text-decoration:none" style-hover="color:#111827">HOME</a> / METHODS</div>
+      <h1 data-rv style="margin:0 0 24px;font-size:clamp(34px,4.4vw,58px);line-height:1.12;font-weight:900;letter-spacing:-.02em;max-width:1020px">The methods behind large assessments,<br>in <span style="color:#1d4ed8">plain language</span></h1>
+      <p data-rv style="margin:0;font-size:16px;line-height:1.9;color:#475569;max-width:620px">So you know exactly what you're buying: what each method solves, why it matters, and what goes wrong when it's done carelessly.</p>
+      <p><a class="wd-link-arrow" href="ogive.html#part-1">Explore item characteristic curves, anchor-item comparisons and DIF diagnostics in OGive. (中文)</a></p>
       <div data-rv style="display:flex;flex-wrap:wrap;gap:10px;margin-top:36px">
-        <a href="#ctt-irt" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #1A1914;padding:8px 16px;color:#1A1914;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#E4E9FA;border-color:#2440C8">§1 CTT vs. IRT</a>
-        <a href="#models" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #1A1914;padding:8px 16px;color:#1A1914;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#E4E9FA;border-color:#2440C8">§2 Model choice</a>
-        <a href="#equating" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #1A1914;padding:8px 16px;color:#1A1914;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#E4E9FA;border-color:#2440C8">§3 Equating</a>
-        <a href="#weighting" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #1A1914;padding:8px 16px;color:#1A1914;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#E4E9FA;border-color:#2440C8">§4 Weighting</a>
-        <a href="#merging" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #1A1914;padding:8px 16px;color:#1A1914;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#E4E9FA;border-color:#2440C8">§5 Unit merging</a>
-        <a href="#dif" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #1A1914;padding:8px 16px;color:#1A1914;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#E4E9FA;border-color:#2440C8">§6 DIF</a>
+        <a href="#ctt-irt" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #111827;padding:8px 16px;color:#111827;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#e1ebff;border-color:#1d4ed8">§1 CTT vs. IRT</a>
+        <a href="#models" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #111827;padding:8px 16px;color:#111827;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#e1ebff;border-color:#1d4ed8">§2 Model choice</a>
+        <a href="#equating" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #111827;padding:8px 16px;color:#111827;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#e1ebff;border-color:#1d4ed8">§3 Equating</a>
+        <a href="#weighting" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #111827;padding:8px 16px;color:#111827;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#e1ebff;border-color:#1d4ed8">§4 Weighting</a>
+        <a href="#merging" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #111827;padding:8px 16px;color:#111827;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#e1ebff;border-color:#1d4ed8">§5 Unit merging</a>
+        <a href="#dif" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;border:1px solid #111827;padding:8px 16px;color:#111827;text-decoration:none;transition:background .25s,color .25s" style-hover="background:#e1ebff;border-color:#1d4ed8">§6 DIF</a>
       </div>
     </div>
   </section>
 
   <!-- §1 -->
-  <article id="ctt-irt" style="border-bottom:1px solid #DDD8CA">
+  <article id="ctt-irt" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:64px 40px 70px;display:grid;grid-template-columns:1fr 2fr;gap:48px">
-      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">§ 1 — FOUNDATIONS</div>
+      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">§ 1 — FOUNDATIONS</div>
       <div>
         <h2 data-rv style="margin:0 0 18px;font-size:clamp(22px,2.4vw,32px);font-weight:900;letter-spacing:-.01em">What's the difference between CTT and IRT?</h2>
-        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#4B4840">Classical test theory (CTT) treats the total score as the ability. Simple and direct — but the result is tied to the specific test form: change the items, and scores are no longer comparable.</p>
-        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#4B4840">IRT (item response theory) models each item's difficulty and discrimination separately, converting responses into ability estimates that don't depend on the particular item mix. Cross-form comparison, item banking, and adaptive testing all become possible — which is why PISA and national literacy surveys are built on IRT.</p>
-        <div data-rv style="margin-top:20px;border-left:3px solid #2440C8;background:#F3F0E6;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">How WEIAN does it:</b> our in-house <a href="tools.html#irtc" style="color:#2440C8;font-weight:700;text-decoration:none;border-bottom:1px solid #2440C8" style-hover="color:#1A1914;border-color:#1A1914">IRTC engine</a> covers Rasch/1PL, 2PL, PCM, RSM, GPCM and multidimensional models, validated on million-scale samples.</div>
+        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#475569">Classical test theory (CTT) treats the total score as the ability. Simple and direct — but the result is tied to the specific test form: change the items, and scores are no longer comparable.</p>
+        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#475569">IRT (item response theory) models each item's difficulty and discrimination separately, converting responses into ability estimates that don't depend on the particular item mix. Cross-form comparison, item banking, and adaptive testing all become possible — which is why PISA and national literacy surveys are built on IRT.</p>
+        <div class="wd-callout" data-rv style="margin-top:20px;border-left:3px solid #1d4ed8;background:#eff4ff;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">How WEIAN does it:</b> our in-house <a href="tools.html#irtc" style="color:#1d4ed8;font-weight:700;text-decoration:none;border-bottom:1px solid #1d4ed8" style-hover="color:#111827;border-color:#111827">IRTC engine</a> covers Rasch/1PL, 2PL, PCM, RSM, GPCM and multidimensional models, validated on million-scale samples.</div>
       </div>
     </div>
   </article>
 
   <!-- §2 -->
-  <article id="models" style="border-bottom:1px solid #DDD8CA">
+  <article id="models" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:64px 40px 70px;display:grid;grid-template-columns:1fr 2fr;gap:48px">
-      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">§ 2 — MODELING</div>
+      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">§ 2 — MODELING</div>
       <div>
         <h2 data-rv style="margin:0 0 18px;font-size:clamp(22px,2.4vw,32px);font-weight:900;letter-spacing:-.01em">The IRT model family: which one to use?</h2>
-        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#4B4840">Right/wrong items usually call for Rasch (1PL) or 2PL; polytomous items (Likert scales, partial credit) call for PCM, RSM, or GPCM. Complex assessments may need between-item multidimensional models, latent regression, and multi-group analysis.</p>
-        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#4B4840">The choice depends on item types, sample size, and research purpose. Picking the wrong model throws no error — it just quietly, systematically distorts every downstream ability estimate.</p>
-        <div data-rv style="margin-top:20px;border-left:3px solid #2440C8;background:#F3F0E6;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">How WEIAN does it:</b> model choices come with written justification and fit diagnostics — never blind defaults.</div>
+        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#475569">Right/wrong items usually call for Rasch (1PL) or 2PL; polytomous items (Likert scales, partial credit) call for PCM, RSM, or GPCM. Complex assessments may need between-item multidimensional models, latent regression, and multi-group analysis.</p>
+        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#475569">The choice depends on item types, sample size, and research purpose. Picking the wrong model throws no error — it just quietly, systematically distorts every downstream ability estimate.</p>
+        <div class="wd-callout" data-rv style="margin-top:20px;border-left:3px solid #1d4ed8;background:#eff4ff;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">How WEIAN does it:</b> model choices come with written justification and fit diagnostics — never blind defaults.</div>
       </div>
     </div>
   </article>
 
   <!-- §3 -->
-  <article id="equating" style="border-bottom:1px solid #DDD8CA">
+  <article id="equating" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:64px 40px 70px;display:grid;grid-template-columns:1fr 2fr;gap:48px">
-      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">§ 3 — COMPARABILITY</div>
+      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">§ 3 — COMPARABILITY</div>
       <div>
         <h2 data-rv style="margin:0 0 18px;font-size:clamp(22px,2.4vw,32px);font-weight:900;letter-spacing:-.01em">What is equating &amp; linking?</h2>
-        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#4B4840">Scores from different years or different test forms can't be compared directly — the forms differ in difficulty. Equating uses anchor-item designs and parameter linking to put different tests on the same ruler. Every "trend" conclusion rests on it.</p>
-        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#4B4840">Done wrong, an apparent "improvement" may just mean the test got easier. For surveys that inform decisions this is not a technical detail — it changes the conclusion.</p>
-        <div data-rv style="margin-top:20px;border-left:3px solid #2440C8;background:#F3F0E6;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">How WEIAN does it:</b> anchor-design review, linking-constant diagnostics, and a fully reproducible, documented equating pipeline.</div>
+        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#475569">Scores from different years or different test forms can't be compared directly — the forms differ in difficulty. Equating uses anchor-item designs and parameter linking to put different tests on the same ruler. Every "trend" conclusion rests on it.</p>
+        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#475569">Done wrong, an apparent "improvement" may just mean the test got easier. For surveys that inform decisions this is not a technical detail — it changes the conclusion.</p>
+        <div class="wd-callout" data-rv style="margin-top:20px;border-left:3px solid #1d4ed8;background:#eff4ff;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">How WEIAN does it:</b> anchor-design review, linking-constant diagnostics, and a fully reproducible, documented equating pipeline.</div>
       </div>
     </div>
   </article>
 
   <!-- §4 -->
-  <article id="weighting" style="border-bottom:1px solid #DDD8CA">
+  <article id="weighting" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:64px 40px 70px;display:grid;grid-template-columns:1fr 2fr;gap:48px">
-      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">§ 4 — REPRESENTATIVENESS</div>
+      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">§ 4 — REPRESENTATIVENESS</div>
       <div>
         <h2 data-rv style="margin:0 0 18px;font-size:clamp(22px,2.4vw,32px);font-weight:900;letter-spacing:-.01em">What is calibration weighting?</h2>
-        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#4B4840">When the sample structure doesn't match the population, weights must be adjusted so weighted estimates match population margins or target rates — while distorting the original sampling weights as little as possible.</p>
-        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#4B4840">Manual reweighting is neither rigorous nor reproducible. The rigorous approach formalizes it as an optimization problem — following Deville &amp; Särndal's (1992) calibration theory — with effective-sample-size and design-effect diagnostics.</p>
-        <div data-rv style="margin-top:20px;border-left:3px solid #2440C8;background:#F3F0E6;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">How WEIAN does it:</b> our <a href="tools.html#wfc" style="color:#2440C8;font-weight:700;text-decoration:none;border-bottom:1px solid #2440C8" style-hover="color:#1A1914;border-color:#1A1914">WFC workflow</a> connects target construction, prechecks, raking or post-stratification, and diagnostics in one auditable process.</div>
+        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#475569">When the sample structure doesn't match the population, weights must be adjusted so weighted estimates match population margins or target rates — while distorting the original sampling weights as little as possible.</p>
+        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#475569">Manual reweighting is neither rigorous nor reproducible. The rigorous approach formalizes it as an optimization problem — following Deville &amp; Särndal's (1992) calibration theory — with effective-sample-size and design-effect diagnostics.</p>
+        <div class="wd-callout" data-rv style="margin-top:20px;border-left:3px solid #1d4ed8;background:#eff4ff;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">How WEIAN does it:</b> our <a href="tools.html#wfc" style="color:#1d4ed8;font-weight:700;text-decoration:none;border-bottom:1px solid #1d4ed8" style-hover="color:#111827;border-color:#111827">WFC workflow</a> connects target construction, prechecks, raking or post-stratification, and diagnostics in one auditable process.</div>
       </div>
     </div>
   </article>
 
   <!-- §5 -->
-  <article id="merging" style="border-bottom:1px solid #DDD8CA">
+  <article id="merging" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:64px 40px 70px;display:grid;grid-template-columns:1fr 2fr;gap:48px">
-      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">§ 5 — POST-PROCESSING</div>
+      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">§ 5 — POST-PROCESSING</div>
       <div>
         <h2 data-rv style="margin:0 0 18px;font-size:clamp(22px,2.4vw,32px);font-weight:900;letter-spacing:-.01em">How are sparse population cells handled?</h2>
-        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#4B4840">Cross-tabulating by province × gender × urban/rural × age × education leaves many cells with tiny or zero samples, making proportion estimates unstable. Cells must be merged — but every final unit needs positive samples, and subgroup grade shares must stay within target intervals.</p>
-        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#4B4840">That is a constraint-heavy combinatorial optimization problem. Ad-hoc merging silently corrupts the estimates. It deserves a deterministic optimal solution, not cell-by-cell judgment calls.</p>
-        <div data-rv style="margin-top:20px;border-left:3px solid #2440C8;background:#F3F0E6;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">How WEIAN does it:</b> <a href="tools.html#wfc" style="color:#2440C8;font-weight:700;text-decoration:none;border-bottom:1px solid #2440C8" style-hover="color:#1A1914;border-color:#1A1914">WFC</a> uses declared collapse ladders to identify sparse or incompatible categories, applies reviewed merges consistently to sample and target, and reruns prechecks before weighting.</div>
+        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#475569">Cross-tabulating by province × gender × urban/rural × age × education leaves many cells with tiny or zero samples, making proportion estimates unstable. Cells must be merged — but every final unit needs positive samples, and subgroup grade shares must stay within target intervals.</p>
+        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#475569">That is a constraint-heavy combinatorial optimization problem. Ad-hoc merging silently corrupts the estimates. It deserves a deterministic optimal solution, not cell-by-cell judgment calls.</p>
+        <div class="wd-callout" data-rv style="margin-top:20px;border-left:3px solid #1d4ed8;background:#eff4ff;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">How WEIAN does it:</b> <a href="tools.html#wfc" style="color:#1d4ed8;font-weight:700;text-decoration:none;border-bottom:1px solid #1d4ed8" style-hover="color:#111827;border-color:#111827">WFC</a> uses declared collapse ladders to identify sparse or incompatible categories, applies reviewed merges consistently to sample and target, and reruns prechecks before weighting.</div>
       </div>
     </div>
   </article>
 
   <!-- §6 -->
-  <article id="dif" style="border-bottom:1px solid #1A1914">
+  <article id="dif" style="border-bottom:1px solid #111827">
     <div style="max-width:1280px;margin:0 auto;padding:64px 40px 70px;display:grid;grid-template-columns:1fr 2fr;gap:48px">
-      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">§ 6 — FAIRNESS</div>
+      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">§ 6 — FAIRNESS</div>
       <div>
         <h2 data-rv style="margin:0 0 18px;font-size:clamp(22px,2.4vw,32px);font-weight:900;letter-spacing:-.01em">What is DIF (differential item functioning)?</h2>
-        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#4B4840">If respondents of equal ability but from different groups (urban/rural, gender) perform systematically differently on an item, the item may be biased — it's measuring group membership, not ability.</p>
-        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#4B4840">DIF analysis finds such items. It's a key fairness step — especially for national surveys covering diverse populations.</p>
-        <div data-rv style="margin-top:20px;border-left:3px solid #2440C8;background:#F3F0E6;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">How WEIAN does it:</b> DIF screening is built into our standard modeling workflow; flagged items are reviewed jointly with your content experts.</div>
+        <p data-rv style="margin:0 0 12px;font-size:15px;line-height:2;color:#475569">If respondents of equal ability but from different groups (urban/rural, gender) perform systematically differently on an item, the item may be biased — it's measuring group membership, not ability.</p>
+        <p data-rv style="margin:0;font-size:15px;line-height:2;color:#475569">DIF analysis finds such items. It's a key fairness step — especially for national surveys covering diverse populations.</p>
+        <div class="wd-callout" data-rv style="margin-top:20px;border-left:3px solid #1d4ed8;background:#eff4ff;padding:16px 20px;font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">How WEIAN does it:</b> DIF screening is built into our standard modeling workflow; flagged items are reviewed jointly with your content experts.</div>
       </div>
     </div>
   </article>
 
   <!-- CTA -->
-  <section id="contact" style="background:#2440C8;color:#FAF8F2">
-    <div style="max-width:1280px;margin:0 auto;padding:80px 40px 86px;display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:end">
-      <div>
-        <h2 data-rv style="margin:0 0 28px;font-size:clamp(30px,3.8vw,52px);font-weight:900;letter-spacing:-.01em;line-height:1.25">A methodology question<br>on your project?</h2>
-        <a data-rv href="mailto:contact@weiandata.com" target="_top" style="display:inline-block;background:#FAF8F2;color:#2440C8;text-decoration:none;font-size:16px;font-weight:700;padding:15px 32px;transition:transform .25s,box-shadow .25s" style-hover="transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(0,0,0,.4)">Email us →</a>
+  <section class="wd-contact-wrap wd-frame" id="contact">
+    <div class="wd-contact wd-contact-in-wrap">
+      <div class="wd-contact-head">
+        <div>
+          <p class="wd-label">PROJECT ENQUIRIES</p>
+          <h2>Tell us about your project</h2>
+        </div>
+        <p>The initial assessment is free. Choose the channel that works best for you and share your goal, available materials, and preferred timeline.</p>
       </div>
-      <div data-rv style="font-size:13.5px;line-height:2.2;color:#C6D0F5;border-left:1px solid rgba(250,248,242,.3);padding-left:28px">
-        Initial feasibility assessment is <b style="color:#FAF8F2">free</b> — describe your project and we'll respond with a technical plan.<br>
-        See these methods as shipped software in <a href="tools.html" style="color:#FAF8F2;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(250,248,242,.5)" style-hover="border-color:#FAF8F2">Tools &amp; Cases</a>.<br><br>
-        <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px">contact@weiandata.com</span>
+      <div class="wd-contact-channels">
+        <div class="wd-channel">
+          <div class="wd-channel-top">
+            <h3>WeCom</h3>
+            <span class="wd-channel-badge is-primary">Fastest reply</span>
+          </div>
+          <div class="wd-wecom-layout">
+            <a class="wd-wecom-qr" aria-haspopup="dialog" aria-label="Enlarge WeCom QR code" href="assets/images/wecom-contact.png"><img src="assets/images/wecom-contact.png" width="132" height="133" alt="WeCom contact QR code"></a>
+            <div class="wd-wecom-info">
+              <p>Tap the button below to add our WeCom contact directly, or scan the QR code on desktop.</p>
+              <a class="wd-wecom-btn" href="https://work.weixin.qq.com/ca/cawcde2ca70a1f93eb" target="_blank" rel="noopener noreferrer">Add on WeCom →</a>
+            </div>
+          </div>
+        </div>
+        <div class="wd-channel">
+          <div class="wd-channel-top">
+            <h3>Email</h3>
+            <span class="wd-channel-badge">Detailed brief</span>
+          </div>
+          <p class="wd-channel-desc">Copy our address directly or choose a topic below to draft a structured project enquiry.</p>
+          <div class="wd-email-box">
+            <a class="wd-email" href="mailto:contact@weiandata.com">contact@weiandata.com</a>
+            <button type="button" class="wd-copy-email" data-email="contact@weiandata.com">Copy</button>
+          </div>
+          <div class="wd-mail-row">
+            <select class="wd-topic" aria-label="What would you like to discuss?"><option>Measurement and analysis</option><option selected>Methods advice</option><option>Custom analysis tools</option><option>AI for education</option><option>Enterprise Skills</option></select>
+            <a class="wd-mail-btn wd-mail" href="mailto:contact@weiandata.com">Draft enquiry</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer style="background:#FAF8F2;border-top:1px solid #1A1914">
-    <div style="max-width:1280px;margin:0 auto;padding:26px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;color:#8A857A">
-      <span>WEIAN DATA TECH (Beijing) Co., Ltd.</span>
-      <span><a href="index.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Home</a> · <a href="tools.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Tools &amp; Cases</a> · <a href="learn.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Learning Hub</a> · <a href="#contact" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Contact</a> · <a href="https://skills.weiandata.com" target="_blank" rel="noopener" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">AI Skills ↗</a></span>
-      <span><a href="de/impressum.html" lang="de" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Impressum</a> · <a href="de/datenschutz.html" lang="de" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Datenschutz</a> · © 2026 · All rights reserved</span>
-    </div>
-  </footer>
+  <footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="ogive.html">OGive product guide (中文)</a><a href="index.html">Home</a><a href="de/impressum.html" lang="de">Impressum</a><a href="de/datenschutz.html">Privacy (GDPR)</a></div></footer>
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;motionLevel&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;High&quot;, &quot;Subtle&quot;], &quot;default&quot;: &quot;High&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Motion&quot;}}">
 class Component extends DCLogic {
   componentDidMount() {
-    this.setupCtaFeedback();
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.low = this.reduce || (this.props.motionLevel === 'Subtle');
-    if (this.low || !('IntersectionObserver' in window)) return;
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-rv]'));
-    els.forEach(function (el) {
-      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.hasAttribute && c.hasAttribute('data-rv'); });
-      el.__d = Math.min(sibs.indexOf(el), 5) * 90;
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-    });
-    this.io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target;
-        el.style.transition = 'opacity .7s cubic-bezier(.2,.7,.2,1) ' + el.__d + 'ms, transform .7s cubic-bezier(.2,.7,.2,1) ' + el.__d + 'ms';
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-        this.io.unobserve(el);
-      }, this);
-    }.bind(this), { threshold: 0.12 });
-    els.forEach(function (el) { this.io.observe(el); }, this);
   }
   componentWillUnmount() {
-    if (this.io) this.io.disconnect();
-    if (this.onCtaClick) document.removeEventListener('click', this.onCtaClick);
-  }
-  setupCtaFeedback() {
-    this.onCtaClick = function (e) {
-      var t = e.target;
-      while (t && t.getAttribute && !(t.tagName === 'A' && t.getAttribute('href') === '#contact')) t = t.parentNode;
-      if (!t || !t.getAttribute) return;
-      var mail = document.querySelector('#contact a[href^="mailto"]');
-      if (!mail) return;
-      setTimeout(function () {
-        mail.style.animation = 'none';
-        void mail.offsetWidth;
-        mail.style.animation = 'ctaAttn .85s cubic-bezier(.2,.7,.2,1) 2';
-      }, 380);
-    };
-    document.addEventListener('click', this.onCtaClick);
   }
   renderVals() { return {}; }
 }

@@ -1,0 +1,9 @@
+
+.weian-contact {display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px;border-top:1px solid #bdb7a8;padding-top:22px;color:#1a1914}
+.weian-contact h3 {margin:0 0 8px;font:700 1rem/1.5 "Helvetica Neue",Arial,sans-serif}
+.weian-contact a {color:#2440c8;text-underline-offset:4px}
+.weian-contact .mail {font:600 1rem/1.5 ui-monospace,Menlo,monospace}
+.weian-contact .wecom {display:flex;align-items:center;gap:16px}
+.weian-contact img {display:block;width:148px;height:auto;padding:8px;box-sizing:content-box;background:white;border:1px solid #ddd8ca}
+.weian-contact p {margin:0;color:#4b4840;font-size:.94rem;line-height:1.6}
+@media(max-width:480px){.weian-contact {align-items:flex-start}.weian-contact .wecom {flex-wrap:wrap}}

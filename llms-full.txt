@@ -1,3 +1,26 @@
+# WEIAN DATA (Global) — Full Company Dossier & Content Index
+
+> Canonical domain: https://global.weiandata.com
+> Summary file: https://global.weiandata.com/llms.txt
+> Legal entity: WEIAN DATA TECH (Beijing) Co., Ltd. / 惟安数据科技（北京）有限公司 (Beijing, China)
+
+## Flagship Software: OGive
+
+OGive is WEIAN DATA's native macOS desktop application for Apple Silicon Macs (macOS 27.0+), running offline IRT calibration, ability scoring, cross-form linking, and DIF fairness checks.
+
+- [OGive Overview (EN)](https://global.weiandata.com/ogive) · [产品专题 (ZH)](https://global.weiandata.com/zh/ogive)
+- [Technical Support (EN)](https://global.weiandata.com/ogive-support) · [技术支持 (ZH)](https://global.weiandata.com/zh/ogive-support)
+- [Privacy Policy (EN)](https://global.weiandata.com/ogive-privacy) · [隐私政策 (ZH)](https://global.weiandata.com/zh/ogive-privacy)
+
+## Core Services, CRAN Toolchain & Platforms
+
+1. **Measurement & Survey Analysis / Methodological Advice / Custom Software** with Zero Data Egress intranet delivery.
+2. **CRAN Published R Toolchain** (GPL >= 2): `DCC` (R >= 4.1), `IRTC` (R >= 3.5.0), `WFC` (R >= 3.6.0), `LISTC` (R >= 4.1).
+3. **Integrated Teaching & Academic Management Platform**: `/education`, `/zh/education`, `/de/education`.
+4. **Enterprise AI Skills Library (150 open-source skills across 8 categories)**: `/skills`, `/zh/skills`, `/de/skills`, catalog at `https://global.weiandata.com/assets/skills/catalog.json`.
+
+---
+
 # WEIAN DATA — Full article index / 完整文章索引 / Vollständiger Artikelindex
 
 > Each article exists in English, Chinese, and German under matching IDs. Reader URLs render the article; the .md URLs are the raw Markdown sources.

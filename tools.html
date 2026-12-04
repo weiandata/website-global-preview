@@ -4,376 +4,391 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="assets/css/mobile.css">
-<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link href="assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=1b3ba34641">
 <title>Tools &amp; Cases | WEIAN DATA</title>
 <meta name="description" content="Four in-house R projects — DCC, IRTC, WFC, and LISTC — covering the cleaning → modeling → weighting → reporting workflow for survey and assessment data. All four are published on CRAN.">
 <link rel="canonical" href="https://global.weiandata.com/tools">
-<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/tools">
 <link rel="alternate" hreflang="en" href="https://global.weiandata.com/tools">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/tools">
 <link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/tools">
 <link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/tools">
-<meta property="og:site_name" content="WEIAN DATA">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://global.weiandata.com/tools">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Tools &amp; Cases | WEIAN DATA">
 <meta property="og:description" content="Four in-house R projects — DCC, IRTC, WFC, and LISTC — covering the cleaning → modeling → weighting → reporting workflow for survey and assessment data. All four are published on CRAN.">
-<meta property="og:image" content="https://global.weiandata.com/assets/images/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta property="og:locale:alternate" content="de_DE">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tools &amp; Cases | WEIAN DATA">
-<meta name="twitter:description" content="Four in-house R projects — DCC, IRTC, WFC, and LISTC — covering the cleaning → modeling → weighting → reporting workflow for survey and assessment data. All four are published on CRAN.">
-<meta name="twitter:image" content="https://global.weiandata.com/assets/images/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://global.weiandata.com/tools#webpage","url":"https://global.weiandata.com/tools","name":"Tools & Cases | WEIAN DATA","description":"Four in-house R projects — DCC, IRTC, WFC, and LISTC — covering the cleaning → modeling → weighting → reporting workflow for survey and assessment data. All four are published on CRAN.","inLanguage":"en","isPartOf":{"@id":"https://global.weiandata.com/#website"},"about":{"@id":"https://global.weiandata.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://global.weiandata.com/"},{"@type":"ListItem","position":2,"name":"Tools & Cases","item":"https://global.weiandata.com/tools"}]}]}</script>
-<script src="./support.js"></script>
-</head>
-<body>
+<meta property="og:url" content="https://global.weiandata.com/tools">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "In-House Tools & Case Studies — DCC / IRTC / WFC / LISTC",
+  "url": "https://global.weiandata.com/tools",
+  "inLanguage": "en",
+  "description": "Four CRAN-published R packages authored in-house by WEIAN DATA covering data cleaning, IRT estimation, survey weighting, and standardised reporting.",
+  "publisher": {"@type": "Organization", "@id": "https://global.weiandata.com/#organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."},
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "DCC",
+        "applicationCategory": "Data Cleaning Software",
+        "operatingSystem": "Cross-platform (R >= 4.1)",
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "url": "https://CRAN.R-project.org/package=DCC",
+        "description": "Rule-driven, cell-level auditable data cleaning hub with reproducible manifests and HTML audit reports."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "IRTC",
+        "applicationCategory": "Psychometrics & IRT Estimation Engine",
+        "operatingSystem": "Cross-platform (R >= 3.5.0)",
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "url": "https://CRAN.R-project.org/package=IRTC",
+        "description": "High-performance C++/Rcpp streaming IRT estimation engine supporting Rasch/1PL, 2PL, PCM, RSM, GPCM, and multidimensional models."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "WFC",
+        "applicationCategory": "Survey Calibration Weighting Software",
+        "operatingSystem": "Cross-platform (R >= 3.6.0)",
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "url": "https://CRAN.R-project.org/package=WFC",
+        "description": "Calibration weighting workflow following Deville & Särndal (1992), including deterministic small-cell merging and DEFF diagnostics."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "LISTC",
+        "applicationCategory": "Statistical Tabulation & Reporting Software",
+        "operatingSystem": "Cross-platform (R >= 4.1)",
+        "license": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        "url": "https://CRAN.R-project.org/package=LISTC",
+        "description": "Standardised cross-tabulation and publication-grade survey reporting generator with automated consistency checks."
+      }
+    ]
+  }
+}
+</script>
+<script src="support.js"></script>
+<link rel="stylesheet" href="assets/css/design.css?v=d549d5e695"><script defer src="assets/js/site-design.js?v=dd63f8372b"></script></head>
+<body class="wd-site wd-tools-page">
 <x-dc>
 <helmet>
-<link href="assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<noscript></noscript>
 <style>
 html{scroll-behavior:smooth}
-body{margin:0;background:#FAF8F2;color:#1A1914;font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:#2440C8;color:#fff}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2440C8;outline-offset:2px}
-@keyframes ctaAttn{0%{box-shadow:0 0 0 0 rgba(250,248,242,.75);transform:scale(1)}45%{transform:scale(1.05)}100%{box-shadow:0 0 0 24px rgba(250,248,242,0);transform:scale(1)}}
+body{margin:0;background:#FCFCFD;color:#111827;font-family:-apple-system,BlinkMacSystemFont,Inter,"PingFang SC","Noto Sans SC","Microsoft YaHei","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#2563EB;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
 </style>
 </helmet>
 
 <div style="min-height:100vh" data-screen-label="Tools EN">
 
-  <header style="position:sticky;top:0;z-index:60;background:rgba(250,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1A1914">
-    <div style="max-width:1360px;margin:0 auto;padding:8px 40px;min-height:60px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px">
-      <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1A1914">
-        <svg viewBox="0 0 742 868" role="img" aria-label="WEIAN logo" style="height:32px;width:auto;display:block"><defs><linearGradient id="wlogoTE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2440C8"></stop><stop offset="1" stop-color="#5A73E8"></stop></linearGradient></defs><g transform="translate(85.5,782.5) scale(1,-1)"><g fill="#1A1914"><rect x="85.5" y="0" width="114" height="697"></rect><rect x="542.5" y="0" width="114" height="697"></rect></g><path d="M 599.5 697.0 C 599.5 292.7 142.5 404.3 142.5 0" fill="none" stroke="url(#wlogoTE)" stroke-width="114" stroke-linecap="butt"></path></g></svg>
-        <span style="font-weight:900;font-size:17px;letter-spacing:1px">WEIAN DATA</span>
-        <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:#8A857A;letter-spacing:2px">惟安数据科技</span>
-      </a>
-      <nav style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:18px;row-gap:8px;white-space:nowrap;font-size:13.5px;font-weight:500">
-        <a href="index.html" style="color:#1A1914;text-decoration:none" style-hover="color:#2440C8">Home</a>
-        <span style="width:1px;height:16px;background:#DDD8CA"></span>
-        <span style="color:#FAF8F2;background:#1A1914;padding:6px 13px;border:1px solid #1A1914">Tools &amp; Cases</span>
-        <a href="methods.html" style="color:#1A1914;text-decoration:none;border:1px solid #1A1914;padding:6px 13px;transition:background .25s" style-hover="background:#F3F0E6">Methods</a>
-        <a href="learn.html" style="color:#1A1914;text-decoration:none;border:1px solid #1A1914;padding:6px 13px;transition:background .25s" style-hover="background:#F3F0E6">Learn</a>
-        <span data-lang-switch style="display:inline-flex;border:1px solid #2440C8;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:1px"><a href="tools.html" hreflang="en" lang="en" title="English" aria-current="page" style="padding:6px 10px;text-decoration:none;color:#FAF8F2;background:#2440C8">EN</a><a href="zh/tools.html" hreflang="zh-CN" lang="zh-CN" title="中文" style="border-left:1px solid #2440C8;padding:6px 10px;text-decoration:none;color:#2440C8;transition:background .25s" style-hover="background:#E4E9FA">中文</a><a href="de/tools.html" hreflang="de" lang="de" title="Deutsch" style="border-left:1px solid #2440C8;padding:6px 10px;text-decoration:none;color:#2440C8;transition:background .25s" style-hover="background:#E4E9FA">DE</a></span>
-        <a href="#contact" style="color:#fff;background:#2440C8;text-decoration:none;padding:8px 18px;font-weight:700" style-hover="background:#1A1914">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="index.html" aria-label="WEIAN DATA home"><img src="assets/images/favicon.svg?v=1b3ba34641" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement & Analytics</small></span></a>
+<div class="wd-nav" aria-label="Site navigation" role="navigation"><a href="index.html#srv">Services</a><a href="tools.html" aria-current="page">Tools</a><a href="methods.html">Methods</a><a href="learn.html">Learning</a><a href="education.html">Education Platform</a><a href="ogive.html">OGive</a><a href="skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="tools.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="zh/tools.html" lang="zh-CN">中文</a><a data-lang-switch href="de/tools.html" lang="de">DE</a></div><a class="wd-cta" href="#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="index.html#srv">Services</a><a href="tools.html" aria-current="page">Tools</a><a href="methods.html">Methods</a><a href="learn.html">Learning</a><a href="education.html">Education Platform</a><a href="ogive.html">OGive</a><a href="skills.html">AI Skills</a></div></details></div></header>
 
   <!-- Hero -->
-  <section style="border-bottom:1px solid #1A1914;background-image:linear-gradient(#E8E4D4 1px,transparent 1px),linear-gradient(90deg,#E8E4D4 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
     <div style="max-width:1280px;margin:0 auto;padding:64px 40px 56px">
-      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#8A857A;margin-bottom:24px"><a href="index.html" style="color:#2440C8;text-decoration:none" style-hover="color:#1A1914">HOME</a> / IN-HOUSE TOOLS &amp; CASE STUDIES</div>
-      <h1 data-rv style="margin:0 0 24px;font-size:clamp(36px,4.8vw,64px);line-height:1.1;font-weight:900;letter-spacing:-.02em;max-width:980px">One in-house workflow across<br>“<span style="color:#2440C8">cleaning → modeling → weighting → reporting</span>”</h1>
-      <p data-rv style="margin:0;font-size:16px;line-height:1.9;color:#4B4840;max-width:600px">Four professional R projects for survey and assessment data, developed in-house with full IP ownership and no client data. All four are published on CRAN.</p>
-      <div data-rv style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:40px">
-        <div style="border:1px dashed #A9A48F;background:#F3F0E6;padding:12px 18px;font-size:13px;color:#4B4840">Raw response data</div>
-        <span style="font-size:17px;color:#2440C8">→</span>
-        <a href="#dcc" style="border:1px solid #1A1914;padding:10px 18px;text-decoration:none;color:#1A1914"><b>DCC</b><span style="display:block;font-size:11px;opacity:.65;margin-top:2px">Data cleaning</span></a>
-        <span style="font-size:17px;color:#2440C8">→</span>
-        <a href="#irtc" style="border:1px solid #1A1914;padding:10px 18px;text-decoration:none;color:#1A1914"><b>IRTC</b><span style="display:block;font-size:11px;opacity:.65;margin-top:2px">Measurement modeling</span></a>
-        <span style="font-size:17px;color:#2440C8">→</span>
-        <a href="#wfc" style="border:1px solid #1A1914;padding:10px 18px;text-decoration:none;color:#1A1914"><b>WFC</b><span style="display:block;font-size:11px;opacity:.65;margin-top:2px">Survey weighting</span></a>
-        <span style="font-size:17px;color:#2440C8">→</span>
-        <a href="#listc" style="border:1px solid #1A1914;padding:10px 18px;text-decoration:none;color:#1A1914"><b>LISTC</b><span style="display:block;font-size:11px;opacity:.65;margin-top:2px">Reporting tables</span></a>
-        <span style="font-size:17px;color:#2440C8">→</span>
-        <div style="border:1px dashed #A9A48F;background:#F3F0E6;padding:12px 18px;font-size:13px;color:#4B4840">Trustworthy conclusions</div>
+      <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:24px"><a href="index.html" style="color:#1d4ed8;text-decoration:none" style-hover="color:#111827">HOME</a> / IN-HOUSE TOOLS &amp; CASE STUDIES</div>
+      <h1 data-rv style="margin:0 0 24px;font-size:clamp(36px,4.8vw,64px);line-height:1.1;font-weight:900;letter-spacing:-.02em;max-width:980px">One in-house workflow across<br>“<span style="color:#1d4ed8">cleaning → modeling → weighting → reporting</span>”</h1>
+      <p data-rv style="margin:0;font-size:16px;line-height:1.9;color:#475569;max-width:600px">Four professional R projects for survey and assessment data, developed in-house with full IP ownership and no client data. All four are published on CRAN.</p>
+      <p><a class="wd-link-arrow" href="ogive.html">Calibrate items and score new responses on Mac with OGive, our flagship IRT application. (中文)</a></p>
+      <div class="wd-pipeline" data-rv style="display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:40px">
+        <div style="border:1px dashed #94a3b8;background:#eff4ff;padding:12px 18px;font-size:13px;color:#475569">Raw response data</div>
+        <span style="font-size:17px;color:#1d4ed8">→</span>
+        <a href="#dcc" style="border:1px solid #111827;padding:10px 18px;text-decoration:none;color:#111827"><b>DCC</b><span style="display:block;font-size:11px;opacity:.65;margin-top:2px">Data cleaning</span></a>
+        <span style="font-size:17px;color:#1d4ed8">→</span>
+        <a href="#irtc" style="border:1px solid #111827;padding:10px 18px;text-decoration:none;color:#111827"><b>IRTC</b><span style="display:block;font-size:11px;opacity:.65;margin-top:2px">Measurement modeling</span></a>
+        <span style="font-size:17px;color:#1d4ed8">→</span>
+        <a href="#wfc" style="border:1px solid #111827;padding:10px 18px;text-decoration:none;color:#111827"><b>WFC</b><span style="display:block;font-size:11px;opacity:.65;margin-top:2px">Survey weighting</span></a>
+        <span style="font-size:17px;color:#1d4ed8">→</span>
+        <a href="#listc" style="border:1px solid #111827;padding:10px 18px;text-decoration:none;color:#111827"><b>LISTC</b><span style="display:block;font-size:11px;opacity:.65;margin-top:2px">Reporting tables</span></a>
+        <span style="font-size:17px;color:#1d4ed8">→</span>
+        <div style="border:1px dashed #94a3b8;background:#eff4ff;padding:12px 18px;font-size:13px;color:#475569">Trustworthy conclusions</div>
       </div>
     </div>
   </section>
 
-  <article id="dcc" style="border-bottom:1px solid #DDD8CA">
+  <article id="dcc" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:72px 40px 80px;display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start">
       <div style="position:sticky;top:96px">
-        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">CASE 01</div>
+        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">CASE 01</div>
         <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:36px;font-weight:700;margin-top:12px">DCC</div>
         <div data-rv style="font-size:16px;font-weight:700;margin-top:8px;line-height:1.6">Rule-driven, fully auditable data cleaning</div>
         <div data-rv style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px">
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Data cleaning</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Rule-driven</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Cell-level audit</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Reproducible</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">GPL ≥ 2</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Data cleaning</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Rule-driven</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Cell-level audit</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Reproducible</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">GPL ≥ 2</span>
         </div>
-        <div data-rv data-code-block style="margin-top:22px;background:#1A1914;border:1px solid #1A1914">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #3A382F">
-            <a href="https://CRAN.R-project.org/package=DCC" target="_blank" rel="noopener" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#A9A48F;text-decoration:none" style-hover="color:#FAF8F2">R · CRAN ↗</a>
-            <button type="button" data-copy-code data-copied-label="Copied" aria-label="Copy the R install code for DCC" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;color:#FAF8F2;background:transparent;border:1px solid #6B675C;padding:3px 10px;cursor:pointer" style-hover="border-color:#FAF8F2">Copy</button>
+        <div data-rv data-code-block style="margin-top:22px;background:#111827;border:1px solid #111827">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #28354b">
+            <a href="https://CRAN.R-project.org/package=DCC" target="_blank" rel="noopener" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#94a3b8;text-decoration:none" style-hover="color:#fcfcfd">R · CRAN ↗</a>
+            <button type="button" data-copy-code data-copied-label="Copied" aria-label="Copy the R install code for DCC" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;color:#fcfcfd;background:transparent;border:1px solid #526075;padding:3px 10px;cursor:pointer" style-hover="border-color:#fcfcfd">Copy</button>
           </div>
-          <pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:#FAF8F2"><code><span data-code-line style="display:block;color:#A9A48F"># Install from CRAN (once)</span><span data-code-line style="display:block">install.packages(<span style="color:#9DB0F5">"DCC"</span>)</span><span data-code-line style="display:block;color:#A9A48F"># Load the package</span><span data-code-line style="display:block">library(DCC)</span></code></pre>
-          <div data-r-requires="4.1" style="padding:9px 16px;border-top:1px solid #3A382F;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.5px;color:#A9A48F">Requires R ≥ 4.1 · the latest R is not required</div>
+          <pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:#fcfcfd"><code><span data-code-line style="display:block;color:#94a3b8"># Install from CRAN (once)</span><span data-code-line style="display:block">install.packages(<span style="color:#9DB0F5">"DCC"</span>)</span><span data-code-line style="display:block;color:#94a3b8"># Load the package</span><span data-code-line style="display:block">library(DCC)</span></code></pre>
+          <div data-r-requires="4.1" style="padding:9px 16px;border-top:1px solid #28354b;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.5px;color:#94a3b8">Requires R ≥ 4.1 · the latest R is not required</div>
         </div>
       </div>
       <div style="display:grid;gap:34px">
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ PROBLEM</div>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">Survey and assessment data often arrive in multiple formats and encodings, with out-of-range values, missing responses, straight-lining, timing anomalies, and form-specific item identifiers. Ad-hoc scripts bury correction logic in code, making it hard to review why a value changed or reproduce the full run.</p>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ PROBLEM</div>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">Survey and assessment data often arrive in multiple formats and encodings, with out-of-range values, missing responses, straight-lining, timing anomalies, and form-specific item identifiers. Ad-hoc scripts bury correction logic in code, making it hard to review why a value changed or reproduce the full run.</p>
         </div>
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ SOLUTION</div>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ SOLUTION</div>
           <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Versioned rules run range, set, and expression checks plus detectors for missingness, straight-lining, response time, trap items, and score anomalies.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Detection and execution are separate: exclude, set-NA, recode, and flag actions must map explicitly to rules, while unhandled findings remain visible.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Raw data stay immutable; every change records old and new values, rule, method, and finding_id, while manifests and hashes support verified reruns.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Common tabular and statistical formats, chunked processing, scoring, multi-form item-bank alignment, and self-contained HTML reports are supported.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Versioned rules run range, set, and expression checks plus detectors for missingness, straight-lining, response time, trap items, and score anomalies.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Detection and execution are separate: exclude, set-NA, recode, and flag actions must map explicitly to rules, while unhandled findings remain visible.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Raw data stay immutable; every change records old and new values, rule, method, and finding_id, while manifests and hashes support verified reruns.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Common tabular and statistical formats, chunked processing, scoring, multi-form item-bank alignment, and self-contained HTML reports are supported.</li>
           </ul>
         </div>
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ RESULTS & VALUE</div>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">DCC turns “cleaned data” into an explainable, traceable, rerunnable data product, giving project leads, analysts, and reviewers the same evidence chain.</p>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ RESULTS & VALUE</div>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">DCC turns “cleaned data” into an explainable, traceable, rerunnable data product, giving project leads, analysts, and reviewers the same evidence chain.</p>
         </div>
-        <div data-rv style="border-left:3px solid #2440C8;background:#F3F0E6;padding:18px 22px">
-          <div style="font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">What it means for your project:</b> A defensible cleaning pipeline can be tailored to your data rules without turning project-specific decisions into opaque code.</div>
+        <div class="wd-callout" data-rv style="border-left:3px solid #1d4ed8;background:#eff4ff;padding:18px 22px">
+          <div style="font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">What it means for your project:</b> A defensible cleaning pipeline can be tailored to your data rules without turning project-specific decisions into opaque code.</div>
         </div>
       </div>
     </div>
   </article>
 
-  <article id="irtc" style="border-bottom:1px solid #DDD8CA">
+  <article id="irtc" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:72px 40px 80px;display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start">
       <div style="position:sticky;top:96px">
-        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">CASE 02</div>
+        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">CASE 02</div>
         <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:36px;font-weight:700;margin-top:12px">IRTC</div>
         <div data-rv style="font-size:16px;font-weight:700;margin-top:8px;line-height:1.6">High-performance item response theory estimation</div>
         <div data-rv style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px">
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Item response theory</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">C++ / Rcpp</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Low-memory streaming</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">GPL ≥ 2</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Item response theory</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">C++ / Rcpp</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Low-memory streaming</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">GPL ≥ 2</span>
         </div>
-        <div data-rv data-code-block style="margin-top:22px;background:#1A1914;border:1px solid #1A1914">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #3A382F">
-            <a href="https://CRAN.R-project.org/package=IRTC" target="_blank" rel="noopener" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#A9A48F;text-decoration:none" style-hover="color:#FAF8F2">R · CRAN ↗</a>
-            <button type="button" data-copy-code data-copied-label="Copied" aria-label="Copy the R install code for IRTC" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;color:#FAF8F2;background:transparent;border:1px solid #6B675C;padding:3px 10px;cursor:pointer" style-hover="border-color:#FAF8F2">Copy</button>
+        <div data-rv data-code-block style="margin-top:22px;background:#111827;border:1px solid #111827">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #28354b">
+            <a href="https://CRAN.R-project.org/package=IRTC" target="_blank" rel="noopener" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#94a3b8;text-decoration:none" style-hover="color:#fcfcfd">R · CRAN ↗</a>
+            <button type="button" data-copy-code data-copied-label="Copied" aria-label="Copy the R install code for IRTC" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;color:#fcfcfd;background:transparent;border:1px solid #526075;padding:3px 10px;cursor:pointer" style-hover="border-color:#fcfcfd">Copy</button>
           </div>
-          <pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:#FAF8F2"><code><span data-code-line style="display:block;color:#A9A48F"># Install from CRAN (once)</span><span data-code-line style="display:block">install.packages(<span style="color:#9DB0F5">"IRTC"</span>)</span><span data-code-line style="display:block;color:#A9A48F"># Load the package</span><span data-code-line style="display:block">library(IRTC)</span></code></pre>
-          <div data-r-requires="3.5.0" style="padding:9px 16px;border-top:1px solid #3A382F;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.5px;color:#A9A48F">Requires R ≥ 3.5.0 · the latest R is not required</div>
+          <pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:#fcfcfd"><code><span data-code-line style="display:block;color:#94a3b8"># Install from CRAN (once)</span><span data-code-line style="display:block">install.packages(<span style="color:#9DB0F5">"IRTC"</span>)</span><span data-code-line style="display:block;color:#94a3b8"># Load the package</span><span data-code-line style="display:block">library(IRTC)</span></code></pre>
+          <div data-r-requires="3.5.0" style="padding:9px 16px;border-top:1px solid #28354b;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.5px;color:#94a3b8">Requires R ≥ 3.5.0 · the latest R is not required</div>
         </div>
       </div>
       <div style="display:grid;gap:34px">
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ PROBLEM</div>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">Large-scale assessments may involve hundreds of thousands or millions of respondents, many items, and multiple dimensions. Traditional IRT software can become impractical because of memory use, runtime, or limited extensibility.</p>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ PROBLEM</div>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">Large-scale assessments may involve hundreds of thousands or millions of respondents, many items, and multiple dimensions. Traditional IRT software can become impractical because of memory use, runtime, or limited extensibility.</p>
         </div>
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ SOLUTION</div>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ SOLUTION</div>
           <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Supports Rasch/1PL, PCM, RSM, 2PL, and GPCM models; unidimensional and between-item multidimensional structures; latent regression, multiple groups, case weights, and EAP scoring.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Parallel E-steps, person-block streaming, dimension decomposition, analytical gradients, hybrid Newton updates, and automatic engine routing are designed for scale.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Optional quadrature pruning reports measured approximation error; exact computation remains the default and never changes silently.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Supports Rasch/1PL, PCM, RSM, 2PL, and GPCM models; unidimensional and between-item multidimensional structures; latent regression, multiple groups, case weights, and EAP scoring.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Parallel E-steps, person-block streaming, dimension decomposition, analytical gradients, hybrid Newton updates, and automatic engine routing are designed for scale.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Optional quadrature pruning reports measured approximation error; exact computation remains the default and never changes silently.</li>
           </ul>
         </div>
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ RESULTS & VALUE</div>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">Grid, streaming, and automatic engines make routine analyses simple while keeping large-data execution controllable. Chinese and English manuals support handover to applied teams.</p>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ RESULTS & VALUE</div>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">Grid, streaming, and automatic engines make routine analyses simple while keeping large-data execution controllable. Chinese and English manuals support handover to applied teams.</p>
         </div>
-        <div data-rv style="border-left:3px solid #2440C8;background:#F3F0E6;padding:18px 22px">
-          <div style="font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">What it means for your project:</b> IRTC is the core proof of WEIAN's measurement expertise and large-scale engineering, and can serve as an extensible engine for custom assessment projects.</div>
+        <div class="wd-callout" data-rv style="border-left:3px solid #1d4ed8;background:#eff4ff;padding:18px 22px">
+          <div style="font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">What it means for your project:</b> IRTC is the core proof of WEIAN's measurement expertise and large-scale engineering, and can serve as an extensible engine for custom assessment projects.</div>
         </div>
       </div>
     </div>
   </article>
 
-  <article id="wfc" style="border-bottom:1px solid #DDD8CA">
+  <article id="wfc" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:72px 40px 80px;display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start">
       <div style="position:sticky;top:96px">
-        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">CASE 03</div>
+        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">CASE 03</div>
         <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:36px;font-weight:700;margin-top:12px">WFC</div>
         <div data-rv style="font-size:16px;font-weight:700;margin-top:8px;line-height:1.6">Precheck-first survey weighting and calibration</div>
         <div data-rv style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px">
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Survey weighting</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Raking</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Post-stratification</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Diagnostics</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">GPL ≥ 2</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Survey weighting</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Raking</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Post-stratification</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Diagnostics</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">GPL ≥ 2</span>
         </div>
-        <div data-rv data-code-block style="margin-top:22px;background:#1A1914;border:1px solid #1A1914">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #3A382F">
-            <a href="https://CRAN.R-project.org/package=WFC" target="_blank" rel="noopener" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#A9A48F;text-decoration:none" style-hover="color:#FAF8F2">R · CRAN ↗</a>
-            <button type="button" data-copy-code data-copied-label="Copied" aria-label="Copy the R install code for WFC" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;color:#FAF8F2;background:transparent;border:1px solid #6B675C;padding:3px 10px;cursor:pointer" style-hover="border-color:#FAF8F2">Copy</button>
+        <div data-rv data-code-block style="margin-top:22px;background:#111827;border:1px solid #111827">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #28354b">
+            <a href="https://CRAN.R-project.org/package=WFC" target="_blank" rel="noopener" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#94a3b8;text-decoration:none" style-hover="color:#fcfcfd">R · CRAN ↗</a>
+            <button type="button" data-copy-code data-copied-label="Copied" aria-label="Copy the R install code for WFC" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;color:#fcfcfd;background:transparent;border:1px solid #526075;padding:3px 10px;cursor:pointer" style-hover="border-color:#fcfcfd">Copy</button>
           </div>
-          <pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:#FAF8F2"><code><span data-code-line style="display:block;color:#A9A48F"># Install from CRAN (once)</span><span data-code-line style="display:block">install.packages(<span style="color:#9DB0F5">"WFC"</span>)</span><span data-code-line style="display:block;color:#A9A48F"># Load the package</span><span data-code-line style="display:block">library(WFC)</span></code></pre>
-          <div data-r-requires="3.6.0" style="padding:9px 16px;border-top:1px solid #3A382F;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.5px;color:#A9A48F">Requires R ≥ 3.6.0 · the latest R is not required</div>
+          <pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:#fcfcfd"><code><span data-code-line style="display:block;color:#94a3b8"># Install from CRAN (once)</span><span data-code-line style="display:block">install.packages(<span style="color:#9DB0F5">"WFC"</span>)</span><span data-code-line style="display:block;color:#94a3b8"># Load the package</span><span data-code-line style="display:block">library(WFC)</span></code></pre>
+          <div data-r-requires="3.6.0" style="padding:9px 16px;border-top:1px solid #28354b;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.5px;color:#94a3b8">Requires R ≥ 3.6.0 · the latest R is not required</div>
         </div>
       </div>
       <div style="display:grid;gap:34px">
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ PROBLEM</div>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">Survey-weighting scripts often fail silently when sample and target categories differ, cells are too thin, group totals drift after trimming, or multiple target sources use inconsistent schemas. A final weight column alone cannot show what was checked or which decisions were made.</p>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ PROBLEM</div>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">Survey-weighting scripts often fail silently when sample and target categories differ, cells are too thin, group totals drift after trimming, or multiple target sources use inconsistent schemas. A final weight column alone cannot show what was checked or which decisions were made.</p>
         </div>
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ SOLUTION</div>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ SOLUTION</div>
           <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">One canonical target accepts population data, weighted reference samples, or manual margins and compares sample and target before computing weights.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">A declared collapse ladder exposes incompatibilities and thin cells first, then applies reviewed category merges consistently to sample and target.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Raking and post-stratification share one dispatcher and result contract; the guided path never bypasses a blocking precheck.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Diagnostics, a decision ledger, bilingual reports, and audit exports make each calibration run reviewable.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">One canonical target accepts population data, weighted reference samples, or manual margins and compares sample and target before computing weights.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">A declared collapse ladder exposes incompatibilities and thin cells first, then applies reviewed category merges consistently to sample and target.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Raking and post-stratification share one dispatcher and result contract; the guided path never bypasses a blocking precheck.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Diagnostics, a decision ledger, bilingual reports, and audit exports make each calibration run reviewable.</li>
           </ul>
         </div>
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ RESULTS & VALUE</div>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">WFC turns one-off weighting scripts into a standard precheck → execute → diagnose workflow, reducing the risk of weights that converge numerically while drifting from the intended population contract.</p>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ RESULTS & VALUE</div>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">WFC turns one-off weighting scripts into a standard precheck → execute → diagnose workflow, reducing the risk of weights that converge numerically while drifting from the intended population contract.</p>
         </div>
-        <div data-rv style="border-left:3px solid #2440C8;background:#F3F0E6;padding:18px 22px">
-          <div style="font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">What it means for your project:</b> Your weighting workflow becomes reviewable from target construction through diagnostics, rather than ending with an unexplained column of numbers.</div>
+        <div class="wd-callout" data-rv style="border-left:3px solid #1d4ed8;background:#eff4ff;padding:18px 22px">
+          <div style="font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">What it means for your project:</b> Your weighting workflow becomes reviewable from target construction through diagnostics, rather than ending with an unexplained column of numbers.</div>
         </div>
       </div>
     </div>
   </article>
 
-  <article id="listc" style="border-bottom:1px solid #DDD8CA">
+  <article id="listc" style="border-bottom:1px solid #d8e0eb">
     <div style="max-width:1280px;margin:0 auto;padding:72px 40px 80px;display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start">
       <div style="position:sticky;top:96px">
-        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">CASE 04</div>
+        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">CASE 04</div>
         <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:36px;font-weight:700;margin-top:12px">LISTC</div>
         <div data-rv style="font-size:16px;font-weight:700;margin-top:8px;line-height:1.6">Pivot-style reporting tables with design-correct standard errors</div>
         <div data-rv style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px">
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Statistical tables</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Replicate weights</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Plausible values</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Design-based SE</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">GPL ≥ 2</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Statistical tables</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Replicate weights</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Plausible values</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Design-based SE</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">GPL ≥ 2</span>
         </div>
-        <div data-rv data-code-block style="margin-top:22px;background:#1A1914;border:1px solid #1A1914">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #3A382F">
-            <a href="https://CRAN.R-project.org/package=LISTC" target="_blank" rel="noopener" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#A9A48F;text-decoration:none" style-hover="color:#FAF8F2">R · CRAN ↗</a>
-            <button type="button" data-copy-code data-copied-label="Copied" aria-label="Copy the R install code for LISTC" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;color:#FAF8F2;background:transparent;border:1px solid #6B675C;padding:3px 10px;cursor:pointer" style-hover="border-color:#FAF8F2">Copy</button>
+        <div data-rv data-code-block style="margin-top:22px;background:#111827;border:1px solid #111827">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid #28354b">
+            <a href="https://CRAN.R-project.org/package=LISTC" target="_blank" rel="noopener" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#94a3b8;text-decoration:none" style-hover="color:#fcfcfd">R · CRAN ↗</a>
+            <button type="button" data-copy-code data-copied-label="Copied" aria-label="Copy the R install code for LISTC" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;color:#fcfcfd;background:transparent;border:1px solid #526075;padding:3px 10px;cursor:pointer" style-hover="border-color:#fcfcfd">Copy</button>
           </div>
-          <pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:#FAF8F2"><code><span data-code-line style="display:block;color:#A9A48F"># Install from CRAN (once)</span><span data-code-line style="display:block">install.packages(<span style="color:#9DB0F5">"LISTC"</span>)</span><span data-code-line style="display:block;color:#A9A48F"># Load the package</span><span data-code-line style="display:block">library(LISTC)</span></code></pre>
-          <div data-r-requires="4.1" style="padding:9px 16px;border-top:1px solid #3A382F;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.5px;color:#A9A48F">Requires R ≥ 4.1 · the latest R is not required</div>
+          <pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;line-height:1.8;color:#fcfcfd"><code><span data-code-line style="display:block;color:#94a3b8"># Install from CRAN (once)</span><span data-code-line style="display:block">install.packages(<span style="color:#9DB0F5">"LISTC"</span>)</span><span data-code-line style="display:block;color:#94a3b8"># Load the package</span><span data-code-line style="display:block">library(LISTC)</span></code></pre>
+          <div data-r-requires="4.1" style="padding:9px 16px;border-top:1px solid #28354b;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.5px;color:#94a3b8">Requires R ≥ 4.1 · the latest R is not required</div>
         </div>
       </div>
       <div style="display:grid;gap:34px">
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ PROBLEM</div>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">Reporting is where a correct analysis is most often lost. Survey packages compute design-correct statistics but offer no free-form table layout; pivot packages lay out any table you like but know nothing about sampling design. Teams therefore assemble report tables by hand, and the standard error — the one number that says how much the estimate can be trusted — is the first thing to disappear.</p>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ PROBLEM</div>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">Reporting is where a correct analysis is most often lost. Survey packages compute design-correct statistics but offer no free-form table layout; pivot packages lay out any table you like but know nothing about sampling design. Teams therefore assemble report tables by hand, and the standard error — the one number that says how much the estimate can be trusted — is the first thing to disappear.</p>
         </div>
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ SOLUTION</div>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ SOLUTION</div>
           <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Row variables, column variables, and cell statistics are chosen freely, as in a spreadsheet pivot table, while every cell carries a standard error appropriate to the sampling design.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Accepts the inputs large-scale assessments actually produce: demographics, scores, sampling weights, IRT ability estimates with individual standard errors, replicate weights, and plausible values.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Closes the in-house chain — DCC cleans, IRTC models, WFC weights, and LISTC turns the result into the tables a report is actually built from.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Row variables, column variables, and cell statistics are chosen freely, as in a spreadsheet pivot table, while every cell carries a standard error appropriate to the sampling design.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Accepts the inputs large-scale assessments actually produce: demographics, scores, sampling weights, IRT ability estimates with individual standard errors, replicate weights, and plausible values.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Closes the in-house chain — DCC cleans, IRTC models, WFC weights, and LISTC turns the result into the tables a report is actually built from.</li>
           </ul>
         </div>
         <div data-rv>
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#2440C8;margin-bottom:12px">■ RESULTS &amp; VALUE</div>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">Report tables stop being a manual, error-prone final step and become a reproducible output of the analysis itself, with uncertainty carried through to the last cell.</p>
+          <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:3px;color:#1d4ed8;margin-bottom:12px">■ RESULTS &amp; VALUE</div>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">Report tables stop being a manual, error-prone final step and become a reproducible output of the analysis itself, with uncertainty carried through to the last cell.</p>
         </div>
-        <div data-rv style="border-left:3px solid #2440C8;background:#F3F0E6;padding:18px 22px">
-          <div style="font-size:13.5px;line-height:1.95;color:#4B4840"><b style="color:#2440C8">What it means for your project:</b> The tables in your report can be regenerated from the data at any time, and every figure in them can state its own precision.</div>
+        <div class="wd-callout" data-rv style="border-left:3px solid #1d4ed8;background:#eff4ff;padding:18px 22px">
+          <div style="font-size:13.5px;line-height:1.95;color:#475569"><b style="color:#1d4ed8">What it means for your project:</b> The tables in your report can be regenerated from the data at any time, and every figure in them can state its own precision.</div>
         </div>
       </div>
     </div>
   </article>
 
-  <article id="ogive" style="border-bottom:1px solid #1A1914;background:#F3F0E6">
+  <article id="ogive" style="border-bottom:1px solid #111827;background:#eff4ff">
     <div style="max-width:1280px;margin:0 auto;padding:72px 40px 80px;display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start">
       <div style="position:sticky;top:96px">
-        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#2440C8">COMING NEXT</div>
+        <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#1d4ed8">COMING NEXT</div>
         <div data-rv style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:36px;font-weight:700;margin-top:12px">Ogive</div>
         <div data-rv style="font-size:16px;font-weight:700;margin-top:8px;line-height:1.6">IRT computation for macOS</div>
         <div data-rv style="display:flex;flex-wrap:wrap;gap:6px;margin-top:18px">
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px dashed #2440C8;padding:4px 10px;color:#2440C8">IN DEVELOPMENT</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">macOS</span>
-          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #DDD8CA;padding:4px 10px;color:#4B4840">Rust</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px dashed #1d4ed8;padding:4px 10px;color:#1d4ed8">IN DEVELOPMENT</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">macOS</span>
+          <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:1px;border:1px solid #d8e0eb;padding:4px 10px;color:#475569">Rust</span>
         </div>
       </div>
       <div style="display:grid;gap:34px">
         <div data-rv>
-          <p style="margin:0;font-size:15px;line-height:2;color:#4B4840">A native macOS application for item response theory, written in Rust. Ogive is still under active development; there is no public release yet, and the features below describe the current development scope.</p>
+          <p style="margin:0;font-size:15px;line-height:2;color:#475569">A native macOS application for item response theory, written in Rust. Ogive is still under active development; there is no public release yet, and the features below describe the current development scope.</p>
         </div>
         <div data-rv>
           <ul style="margin:0;padding-left:20px;display:grid;gap:8px">
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">One engine for Rasch, PCM, RSM, 2PL, and GPCM models, unidimensional and multidimensional, using the same design-matrix parameterization as IRTC.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Marginal maximum likelihood calibration with accelerated EM, latent distribution estimation, and EAP, MAP, and MLE ability estimates.</li>
-            <li style="font-size:14px;line-height:1.9;color:#4B4840">Item and person fit, DIF analysis, and common-item linking, with results checked against established reference software in regression tests.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">One engine for Rasch, PCM, RSM, 2PL, and GPCM models, unidimensional and multidimensional, using the same design-matrix parameterization as IRTC.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Marginal maximum likelihood calibration with accelerated EM, latent distribution estimation, and EAP, MAP, and MLE ability estimates.</li>
+            <li style="font-size:14px;line-height:1.9;color:#475569">Item and person fit, DIF analysis, and common-item linking, with results checked against established reference software in regression tests.</li>
           </ul>
         </div>
-        <div data-rv style="border-left:3px dashed #2440C8;background:#FAF8F2;padding:18px 22px">
-          <div style="font-size:13.5px;line-height:1.95;color:#4B4840">Interested in early access or a pilot evaluation? <a href="#contact" style="color:#2440C8;font-weight:700;text-decoration:none;border-bottom:1px solid #2440C8">Get in touch</a>.</div>
+        <div data-rv style="border-left:3px dashed #1d4ed8;background:#fcfcfd;padding:18px 22px">
+          <div style="font-size:13.5px;line-height:1.95;color:#475569">Interested in early access or a pilot evaluation? <a href="#contact" style="color:#1d4ed8;font-weight:700;text-decoration:none;border-bottom:1px solid #1d4ed8">Get in touch</a>.</div>
         </div>
       </div>
     </div>
   </article>
 
-  <div style="max-width:1280px;margin:0 auto;padding:26px 40px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:#8A857A">* All projects on this page are developed in-house by WEIAN with full IP ownership. Case studies contain no client project names or sensitive data.</div>
+  <div style="max-width:1280px;margin:0 auto;padding:26px 40px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:#586579">* All projects on this page are developed in-house by WEIAN with full IP ownership. Case studies contain no client project names or sensitive data.</div>
 
   <!-- CTA -->
-  <section id="contact" style="background:#2440C8;color:#FAF8F2;border-top:1px solid #1A1914">
-    <div style="max-width:1280px;margin:0 auto;padding:80px 40px 86px;display:grid;grid-template-columns:1.5fr 1fr;gap:50px;align-items:end">
-      <div>
-        <h2 data-rv style="margin:0 0 28px;font-size:clamp(30px,3.8vw,52px);font-weight:900;letter-spacing:-.01em;line-height:1.25">Want tools like these,<br>built for your project?</h2>
-        <a data-rv href="mailto:contact@weiandata.com" target="_top" style="display:inline-block;background:#FAF8F2;color:#2440C8;text-decoration:none;font-size:16px;font-weight:700;padding:15px 32px;transition:transform .25s,box-shadow .25s" style-hover="transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(0,0,0,.4)">Email us →</a>
+  <section class="wd-contact-wrap wd-frame" id="contact">
+    <div class="wd-contact wd-contact-in-wrap">
+      <div class="wd-contact-head">
+        <div>
+          <p class="wd-label">PROJECT ENQUIRIES</p>
+          <h2>Tell us about your project</h2>
+        </div>
+        <p>The initial assessment is free. Choose the channel that works best for you and share your goal, available materials, and preferred timeline.</p>
       </div>
-      <div data-rv style="font-size:13.5px;line-height:2.2;color:#C6D0F5;border-left:1px solid rgba(250,248,242,.3);padding-left:28px">
-        Custom development, tailoring, and extension of the toolchain are all available — <b style="color:#FAF8F2">initial assessment is free</b>.<br>
-        See <a href="index.html#process" style="color:#FAF8F2;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(250,248,242,.5)" style-hover="border-color:#FAF8F2">how we work</a>.<br><br>
-        <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12.5px">contact@weiandata.com</span>
+      <div class="wd-contact-channels">
+        <div class="wd-channel">
+          <div class="wd-channel-top">
+            <h3>WeCom</h3>
+            <span class="wd-channel-badge is-primary">Fastest reply</span>
+          </div>
+          <div class="wd-wecom-layout">
+            <a class="wd-wecom-qr" aria-haspopup="dialog" aria-label="Enlarge WeCom QR code" href="assets/images/wecom-contact.png"><img src="assets/images/wecom-contact.png" width="132" height="133" alt="WeCom contact QR code"></a>
+            <div class="wd-wecom-info">
+              <p>Tap the button below to add our WeCom contact directly, or scan the QR code on desktop.</p>
+              <a class="wd-wecom-btn" href="https://work.weixin.qq.com/ca/cawcde2ca70a1f93eb" target="_blank" rel="noopener noreferrer">Add on WeCom →</a>
+            </div>
+          </div>
+        </div>
+        <div class="wd-channel">
+          <div class="wd-channel-top">
+            <h3>Email</h3>
+            <span class="wd-channel-badge">Detailed brief</span>
+          </div>
+          <p class="wd-channel-desc">Copy our address directly or choose a topic below to draft a structured project enquiry.</p>
+          <div class="wd-email-box">
+            <a class="wd-email" href="mailto:contact@weiandata.com">contact@weiandata.com</a>
+            <button type="button" class="wd-copy-email" data-email="contact@weiandata.com">Copy</button>
+          </div>
+          <div class="wd-mail-row">
+            <select class="wd-topic" aria-label="What would you like to discuss?"><option>Measurement and analysis</option><option>Methods advice</option><option selected>Custom analysis tools</option><option>AI for education</option><option>Enterprise Skills</option></select>
+            <a class="wd-mail-btn wd-mail" href="mailto:contact@weiandata.com">Draft enquiry</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer style="background:#FAF8F2">
-    <div style="max-width:1280px;margin:0 auto;padding:26px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;color:#8A857A">
-      <span>WEIAN DATA TECH (Beijing) Co., Ltd.</span>
-      <span><a href="index.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Home</a> · <a href="methods.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Methods</a> · <a href="learn.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Learning Hub</a> · <a href="#contact" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Contact</a> · <a href="https://skills.weiandata.com" target="_blank" rel="noopener" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">AI Skills ↗</a></span>
-      <span><a href="de/impressum.html" lang="de" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Impressum</a> · <a href="de/datenschutz.html" lang="de" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Datenschutz</a> · © 2026 · All rights reserved</span>
-    </div>
-  </footer>
+  <footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="ogive.html">OGive product guide (中文)</a><a href="index.html">Home</a><a href="de/impressum.html" lang="de">Impressum</a><a href="de/datenschutz.html">Privacy (GDPR)</a></div></footer>
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;motionLevel&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;High&quot;, &quot;Subtle&quot;], &quot;default&quot;: &quot;High&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Motion&quot;}}">
 class Component extends DCLogic {
   componentDidMount() {
-    this.setupCtaFeedback();
     this.setupCopyButtons();
     this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.low = this.reduce || (this.props.motionLevel === 'Subtle');
-    if (this.low || !('IntersectionObserver' in window)) return;
-    var els = Array.prototype.slice.call(document.querySelectorAll('[data-rv]'));
-    els.forEach(function (el) {
-      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.hasAttribute && c.hasAttribute('data-rv'); });
-      el.__d = Math.min(sibs.indexOf(el), 5) * 90;
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(24px)';
-    });
-    this.io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target;
-        el.style.transition = 'opacity .7s cubic-bezier(.2,.7,.2,1) ' + el.__d + 'ms, transform .7s cubic-bezier(.2,.7,.2,1) ' + el.__d + 'ms';
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-        this.io.unobserve(el);
-      }, this);
-    }.bind(this), { threshold: 0.12 });
-    els.forEach(function (el) { this.io.observe(el); }, this);
   }
   componentWillUnmount() {
-    if (this.io) this.io.disconnect();
-    if (this.onCtaClick) document.removeEventListener('click', this.onCtaClick);
     if (this.onCopyClick) document.removeEventListener('click', this.onCopyClick);
-  }
-  setupCtaFeedback() {
-    this.onCtaClick = function (e) {
-      var t = e.target;
-      while (t && t.getAttribute && !(t.tagName === 'A' && t.getAttribute('href') === '#contact')) t = t.parentNode;
-      if (!t || !t.getAttribute) return;
-      var mail = document.querySelector('#contact a[href^="mailto"]');
-      if (!mail) return;
-      setTimeout(function () {
-        mail.style.animation = 'none';
-        void mail.offsetWidth;
-        mail.style.animation = 'ctaAttn .85s cubic-bezier(.2,.7,.2,1) 2';
-      }, 380);
-    };
-    document.addEventListener('click', this.onCtaClick);
   }
   setupCopyButtons() {
     this.onCopyClick = function (e) {

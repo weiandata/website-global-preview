@@ -1,10 +1,18 @@
+# robots.txt — WEIAN DATA (https://global.weiandata.com)
+# Machine-readable company profiles:
+# - https://global.weiandata.com/llms.txt
+# - https://global.weiandata.com/llms-full.txt
+
 User-agent: *
 Allow: /
 
 User-agent: Baiduspider
 Allow: /
 
-# AI 爬虫（明确允许，便于被 AI 搜索收录与引用）
+User-agent: Bingbot
+Allow: /
+
+# AI search and retrieval crawlers (public pages, llms.txt, JSON catalog, and Markdown articles)
 User-agent: GPTBot
 Allow: /
 
@@ -17,25 +25,37 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: PerplexityBot
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: Claude-Web
 Allow: /
 
 User-agent: Google-Extended
 Allow: /
 
+User-agent: GoogleOther
+Allow: /
+
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: meta-externalagent
+User-agent: Bytespider
 Allow: /
 
-User-agent: CCBot
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: YouBot
 Allow: /
 
 Sitemap: https://global.weiandata.com/sitemap.xml
