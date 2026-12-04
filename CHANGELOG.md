@@ -9,6 +9,21 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- Pre-render all 240 trilingual Markdown articles into static HTML pages at
+  build time (`read/<ID>.html`, `zh/read/<ID>.html`, `de/read/<ID>.html`) with
+  self-referencing canonicals, trilingual `hreflang`, and `TechArticle` JSON-LD
+  so search crawlers index full article content without client-side JS.
+
+### Fixed
+
+- Redirect `/en/index.html` and `/en/` directly to `/` in `_redirects` to
+  eliminate two-hop redirects.
+- Update dynamic canonical and `hreflang` links in `article.html`,
+  `zh/article.html`, and `de/article.html` to point to `/read/<ID>`,
+  `/zh/read/<ID>`, and `/de/read/<ID>`.
+
+### Synced
+
 - Sync full visual redesign (`assets/css/design.css`, `assets/js/site-design.js`)
   and trilingual navigation bar across English (`/`), Chinese (`/zh/`), and
   German (`/de/`) pages.

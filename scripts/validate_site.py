@@ -172,6 +172,9 @@ def validate_production_text(errors: list[str]) -> None:
 
     if "fetch('articles-en/' + id + '.md')" not in (ROOT / "article.html").read_text(encoding="utf-8"):
         errors.append("English article reader does not fetch from articles-en/")
+    for reader in ("article.html", "zh/article.html", "de/article.html"):
+        if "en/article.html?id=" in (ROOT / reader).read_text(encoding="utf-8"):
+            errors.append(f"{reader} contains legacy /en/article.html?id= canonical/hreflang reference")
     if "fetch('../articles/' + id + '.md')" not in (ROOT / "zh/article.html").read_text(encoding="utf-8"):
         errors.append("Chinese article reader does not fetch from ../articles/")
     if "fetch('../articles-de/' + id + '.md')" not in (ROOT / "de/article.html").read_text(encoding="utf-8"):
@@ -301,9 +304,9 @@ def validate_seo(errors: list[str]) -> None:
     actual_urls = {node.text for node in document.findall("sm:url/sm:loc", namespace)}
     article_ids = [f"A{n:02}" for n in range(1, 31)] + [f"M{n:02}" for n in range(1, 51)]
     expected_urls = set(EXPECTED_CANONICALS.values())
-    expected_urls.update(f"https://global.weiandata.com/article?id={i}" for i in article_ids)
-    expected_urls.update(f"https://global.weiandata.com/zh/article?id={i}" for i in article_ids)
-    expected_urls.update(f"https://global.weiandata.com/de/article?id={i}" for i in article_ids)
+    expected_urls.update(f"https://global.weiandata.com/read/{i}" for i in article_ids)
+    expected_urls.update(f"https://global.weiandata.com/zh/read/{i}" for i in article_ids)
+    expected_urls.update(f"https://global.weiandata.com/de/read/{i}" for i in article_ids)
     if actual_urls != expected_urls:
         errors.append(
             "sitemap.xml URLs differ from canonical URLs: "
