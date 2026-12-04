@@ -69,9 +69,11 @@ Both libraries use matching identifiers:
 - `A01.md` through `A30.md` for long-form articles.
 - `M01.md` through `M50.md` for methods notes.
 
-The article readers select content with an `id` query parameter, for example
-`/article?id=A01` (English), `/zh/article?id=A01` (Chinese), and `/de/article?id=A01` (German). Keep identifiers aligned
-between languages when adding or renaming content.
+The article readers select content with an `id` query parameter for local preview
+(`/article?id=A01`, `/zh/article?id=A01`, `/de/article?id=A01`), while
+`scripts/build_release.py` pre-renders all 240 articles into static HTML pages
+(`/read/A01`, `/zh/read/A01`, `/de/read/A01`) for search-engine indexing. Keep
+identifiers aligned between languages when adding or renaming content.
 
 ## Validation
 
