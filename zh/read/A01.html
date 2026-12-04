@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>什么是 IRT：当&quot;算总分&quot;不再够用，测量科学怎么办 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="两个学生参加不同学校的数学测验，甲考了 85 分，乙考了 78 分。谁的数学更好？">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/A01">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A01">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A01">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A01">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A01">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="什么是 IRT：当&quot;算总分&quot;不再够用，测量科学怎么办">
+<meta property="og:description" content="两个学生参加不同学校的数学测验，甲考了 85 分，乙考了 78 分。谁的数学更好？">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/A01">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "什么是 IRT：当\"算总分\"不再够用，测量科学怎么办", "description": "两个学生参加不同学校的数学测验，甲考了 85 分，乙考了 78 分。谁的数学更好？", "url": "https://global.weiandata.com/zh/read/A01", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/A01.html" lang="en">EN</a><a data-lang-switch href="A01.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/A01.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">进阶专栏 · A01</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">什么是 IRT：当&quot;算总分&quot;不再够用，测量科学怎么办</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>从一个悖论说起</h2>
+<p>两个学生参加不同学校的数学测验，甲考了 85 分，乙考了 78 分。谁的数学更好？</p>
+<p>你几乎本能地意识到：没法比——两份卷子难度不一样。甲的卷子可能简单得多。</p>
+<p>现在把问题放大：某项全国性调查想知道公民科学素质水平是否逐年提升，但每年的题目不可能完全相同（题目会泄露、会过时）；某省想比较城乡学生的阅读能力，但两组学生做的是难度略有差异的两个题册。<strong>只要&quot;分数&quot;依赖于&quot;碰到哪些题&quot;，跨卷、跨年、跨群体的比较就都是空中楼阁。</strong></p>
+<p>这就是经典计分方式（答对一题加一分，最后算总分）的根本局限。而项目反应理论（Item Response Theory, IRT）正是为打破这个局限而生的——它是过去半个世纪测量科学最重要的进展，是 PISA、TIMSS 等国际测评和国内各类素养监测的方法学地基。</p>
+<h2>核心思想：把&quot;人&quot;和&quot;题&quot;分开</h2>
+<p>经典测量理论（CTT）眼里只有分数：总分、通过率、信度系数，全都是&quot;这批人 × 这份卷&quot;的混合产物。人变了指标就变，题变了分数就变，两者纠缠在一起。</p>
+<p>IRT 做了一次概念上的&quot;解耦&quot;：</p>
+<ul><li>每个<strong>人</strong>有一个潜在能力值，记作 θ（theta）——它不是&quot;答对了几题&quot;，而是一个抽象的、不依赖具体卷子的量；</li><li>每道<strong>题</strong>有自己的参数：至少有难度 b（这道题对什么水平的人算难），可能还有区分度 a（这道题区分强弱的能力）；</li><li>一个人答对一道题的概率，由两者共同决定。以经典的两参数模型（2PL）为例：</li></ul>
+<div class="math" data-tex="P(\text{答对}) = \frac{1}{1 + e^{-a(\theta - b)}}"></div>
+<p>不用怕这个公式，它说的事非常直白：<strong>你的能力 θ 超过题目难度 b 越多，答对概率越大</strong>；a 控制这个概率随能力上升得多快。把概率对 θ 画出来，是一条 S 形曲线，叫项目特征曲线（ICC）——IRT 的一切都建立在这条曲线上。</p>
+<h2>这次解耦买到了什么</h2>
+<p><strong>1. 参数不变性：跨卷比较成为可能。</strong> 模型假设成立时，题目参数不随考生群体改变，能力估计不随题目组合改变。今年的卷子和去年的卷子只要有一部分共同题（锚题），就能把两年所有题目放到同一把&quot;尺子&quot;上，于是&quot;今年的 θ=0.4&quot;和&quot;去年的 θ=0.2&quot;真正可比。所有连续性监测项目的&quot;逐年趋势&quot;结论，技术上都站在这一条性质上。</p>
+<p><strong>2. 测量精度不再是一个数，而是一条曲线。</strong> CTT 给全卷一个信度系数，仿佛对所有人测得一样准。IRT 的信息函数告诉你：这份卷子对中等水平的人测得很准，对两端的人测得很差。这在实务里价值巨大——如果你的测验要在&quot;达标线&quot;附近做高利害判断，就应该检查分数线附近的信息量够不够，甚至专门往那个难度段补题。</p>
+<p><strong>3. 每道题都有了&quot;身份证&quot;。</strong> 难度、区分度、拟合度、是否偏袒特定群体（DIF），都成为可检验的题目属性。题库建设、自适应测验（做对了给难题、做错了给简单题）、缺题补题的精细化管理，全部由此展开。</p>
+<h2>一个具体的感受：两个&quot;60 分&quot;不一样</h2>
+<p>设想两个人都答对了 20 题中的 12 题。甲答对的是 12 道简单题，难题全错；乙对错交织，还做对了两道很难的题。总分眼里两人一样；IRT 眼里，乙的作答模式指向更高的能力估计（当然，如果乙同时错了很多简单题，模型也会&quot;存疑&quot;——这类异常模式可以用人拟合指标专门检测，它同时是识别乱答和作弊的工具）。</p>
+<p><strong>总分扔掉了作答模式里的信息，IRT 把它捡了回来。</strong></p>
+<h2>IRT 不是免费的午餐</h2>
+<p>说完了好处，必须说代价——这也是判断&quot;要不要用 IRT&quot;的依据：</p>
+<ol><li><strong>它是统计模型，有假设</strong>。最基本的是单维性（这组题测的是同一个东西）和局部独立性（控制能力后题目间无关联）。假设崩了，输出就是数字垃圾；</li><li><strong>参数估计需要样本量</strong>。Rasch 模型几百人起步，2PL/多级计分模型建议上千。三十人的班级测验用 IRT 是行为艺术；</li><li><strong>计算和解释都更复杂</strong>。θ=0.83 无法直接向家长解释，实务中要做量尺转换（如转成 500±100 的报告分）；估计本身在大样本、多维度时是不小的计算工程——百万级被试的估计需要专门的性能优化（这是我们自研开源估计引擎 IRTC 所解决的问题，此处不展开，感兴趣可在 CRAN 或 GitHub 查看）。</li></ol>
+<p><strong>简单判据</strong>：一次性、小样本、不跨卷比较——老老实实用 CTT，完全够；大规模、跨年跨卷、要建题库、要做公平性检验——IRT 不是选择，是标配。</p>
+<h2>想入门的话</h2>
+<p>概念上，把&quot;ICC、难度、区分度、θ&quot;四个词讲到能教会别人；操作上，用 R 装一个 mirt 包，跑通自带示例再读教材（中文可看戴海崎《心理与教育测量》，英文首推 Embretson &amp; Reise）。先跑通、再读书，顺序别反。</p>
+<p>后续我会陆续写：CTT 与 IRT 的详细对比、多级计分模型怎么选、等值是怎么把两份卷子接到一把尺上的。这套方法学在国内的需求远大于供给——无论你是要用它做研究，还是像我们一样把它做成服务，都值得认真学。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M50.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">M50</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="A02.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">A02</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

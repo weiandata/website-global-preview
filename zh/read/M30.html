@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>样本量不够会怎样？——IRT 的&quot;饭量&quot;问题 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="第 19 篇说过，参数估计像&quot;拧旋钮找最贴合&quot;，旋钮越多，越需要数据来钉住每个旋钮。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/M30">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M30">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M30">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M30">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M30">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="样本量不够会怎样？——IRT 的&quot;饭量&quot;问题">
+<meta property="og:description" content="第 19 篇说过，参数估计像&quot;拧旋钮找最贴合&quot;，旋钮越多，越需要数据来钉住每个旋钮。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/M30">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "样本量不够会怎样？——IRT 的\"饭量\"问题", "description": "第 19 篇说过，参数估计像\"拧旋钮找最贴合\"，旋钮越多，越需要数据来钉住每个旋钮。", "url": "https://global.weiandata.com/zh/read/M30", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/M30.html" lang="en">EN</a><a data-lang-switch href="M30.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/M30.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">人人都懂说明书 · M30</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">样本量不够会怎样？——IRT 的&quot;饭量&quot;问题</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>上一篇把样本列为地基之一。这一篇专门聊：IRT 到底&quot;吃&quot;多少人才够，样本不够会出什么乱子，以及没那么多人怎么办。</p></blockquote>
+<h2>先建立一个直觉：模型越&quot;贪心&quot;，饭量越大</h2>
+<p>第 19 篇说过，参数估计像&quot;拧旋钮找最贴合&quot;，旋钮越多，越需要数据来钉住每个旋钮。</p>
+<p>IRT 模型的&quot;旋钮&quot;就是参数。所以规律很简单：<strong>模型考虑的参数越多，胃口越大，需要的样本越多。</strong></p>
+<ul><li><strong>1PL / Rasch</strong>（只有难度一个参数）：饭量最小。经验上<strong>几百人</strong>就能吃饱（常说 200–500 起步）。</li><li><strong>2PL</strong>（难度 + 区分度）：饭量中等。建议<strong>上千人</strong>（1000 左右起步更稳）。</li><li><strong>3PL</strong>（再加猜测 c）：饭量最大，最难伺候。往往需要<strong>上千甚至几千人</strong>，因为那个猜测参数特别&quot;费数据&quot;。</li><li><strong>多级计分（GRM/GPCM）</strong>：档位越多（五点比两点复杂），每道题要估的参数越多，饭量也随之上涨。</li></ul>
+<p>（这些数字是经验区间，不是铁律。实际需要多少，还取决于题量、题目质量、水平分布等，专业上会做正儿八经的样本量规划，进阶篇 A17 有详解。）</p>
+<h2>样本不够会出哪些乱子</h2>
+<p>饿着肚子的 IRT，会用各种方式&quot;闹脾气&quot;：</p>
+<p><strong>1. 参数估计飘忽、不靠谱。</strong> 数据太少，机器&quot;钉不住&quot;旋钮，估出来的难度、区分度忽高忽低，换一批样本就大变样。你以为拿到了题目的&quot;身份证&quot;，其实是一张模糊到认不出人的照片。</p>
+<p><strong>2. 标准误大到没法用。</strong> 样本少 → 信息少 → 标准误大（第 21 篇）。估出个 θ=1.2，标准误却有 0.8，那这个&quot;1.2&quot;横跨一大片，基本不能用来做任何精细判断。</p>
+<p><strong>3. 估出离谱的极端值。</strong> 尤其 3PL 的猜测参数 c，样本不够时经常跑出 0 或接近 1 的荒唐值（第 49 篇会讲这种&quot;飞了&quot;的情况）。区分度也可能被估成大得离谱。</p>
+<p><strong>4. 干脆&quot;不收敛&quot;。</strong> 机器拧旋钮怎么都稳不下来，算法跑不出结果，直接罢工。这往往就是&quot;数据撑不起模型&quot;的最直白信号。</p>
+<p><strong>一句话</strong>：样本不够，IRT 给你的不是&quot;差一点的结果&quot;，而经常是&quot;看着像模像样、其实不能信的结果&quot;——这比直接报错更坑人。</p>
+<h2>那没那么多人怎么办？——四条务实出路</h2>
+<p>现实里你不总有几千人。别硬撑，有办法：</p>
+<p><strong>出路一：用更省饭的模型。</strong> 样本有限就退回简单模型。几百人？用 1PL / Rasch，别硬上 3PL。<strong>能用简单模型讲清楚，就是对小样本最大的尊重。</strong> 这也呼应第 6 篇那句&quot;别一味追复杂&quot;。</p>
+<p><strong>出路二：给模型加&quot;先验&quot;。</strong> 在数据不足处，用合理的先验约束参数（比如告诉机器&quot;四选一的 c 大概 0.2 附近，别乱跑&quot;，第 11、19 篇提过）。这相当于在饭不够时喂点&quot;营养补充剂&quot;，让估计不至于失控。</p>
+<p><strong>出路三：老老实实退回 CTT。</strong> 样本实在太小（几十人的班级测验），就别用 IRT 了，用传统的通过率、题总相关、α 系数，又快又稳又够用（第 2、5 篇）。<strong>不是所有场景都配得上 IRT，也不是所有场景都需要它。</strong></p>
+<p><strong>出路四：先攒数据，分阶段来。</strong> 如果这是个长期项目，可以先小规模预试（用 CTT 做初筛），随着数据积累再逐步上 IRT。很多题库就是这么一批批&quot;喂大&quot;的。</p>
+<h2>一个常见误区：题多能不能补人少</h2>
+<p>不能直接换。样本量（人数）和题量是两个维度：</p>
+<ul><li><strong>人数</strong>主要撑起<strong>题目参数</strong>的估计（要很多人做过一道题，才摸得准它的难度）。</li><li><strong>题量</strong>主要撑起<strong>个人能力 θ</strong>的估计（要很多题测过一个人，才摸得准他的水平）。</li></ul>
+<p>所以&quot;100 个人做 200 道题&quot;这种配置，对估个人 θ 也许还行，但对估每道题的参数依然吃力（每道题背后只有 100 人）。<strong>人少就是人少，题多补不上题目参数这个窟窿。</strong></p>
+<h2>一句话收尾</h2>
+<blockquote><p><strong>IRT 的饭量随模型复杂度上涨：Rasch 数百、2PL 上千、3PL 更多。饿肚子的后果不是&quot;差一点&quot;，而是&quot;参数飘忽、误差巨大、极端值、甚至不收敛&quot;，还伪装成正常结果骗你。样本不够就降模型、加先验、退回 CTT 或分阶段攒数据——别硬撑。</strong></p></blockquote>
+<p>下一篇是清醒篇收尾——一份诚实的清单：什么时候，干脆别用 IRT。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M29.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">M29</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="M31.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">M31</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

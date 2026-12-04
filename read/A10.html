@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>Polytomous IRT Models: Choosing Between PCM, RSM, GPCM (and GRM) — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="Dichotomous scoring right/wrong is only half of the assessment world. The other half is polytomous: Likert attitude items strongly disagree to strongly agree, c">
+<link rel="canonical" href="https://global.weiandata.com/read/A10">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A10">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A10">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A10">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A10">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Polytomous IRT Models: Choosing Between PCM, RSM, GPCM (and GRM)">
+<meta property="og:description" content="Dichotomous scoring right/wrong is only half of the assessment world. The other half is polytomous: Likert attitude items strongly disagree to strongly agree, c">
+<meta property="og:url" content="https://global.weiandata.com/read/A10">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Polytomous IRT Models: Choosing Between PCM, RSM, GPCM (and GRM)", "description": "Dichotomous scoring right/wrong is only half of the assessment world. The other half is polytomous: Likert attitude items strongly disagree to strongly agree, c", "url": "https://global.weiandata.com/read/A10", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="A10.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/A10.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/A10.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">In-Depth Column · A10</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Polytomous IRT Models: Choosing Between PCM, RSM, GPCM (and GRM)</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>The world beyond 0/1</h2>
+<p>Dichotomous scoring (right/wrong) is only half of the assessment world. The other half is polytomous: Likert attitude items (strongly disagree to strongly agree), constructed-response items with partial credit (0/1/2 points), frequency items (never to always). Fit IRT models to such data and you will run into four abbreviations in the literature: PCM, RSM, GPCM, GRM. This article sorts out how they relate and gives rules for choosing between them.</p>
+<h2>An intuitive framework: steps</h2>
+<p>Picture an item scored 0–3 as a flight of three steps: from 0 to 1, from 1 to 2, from 2 to 3. The core of a polytomous model is to give <strong>each step</strong> a &quot;difficulty&quot; (a threshold parameter):</p>
+<ul><li>Steps that get harder as you go up (0→1 easy, 2→3 hard) are the norm.</li><li>Steps whose difficulties are <strong>out of order</strong> (disordered thresholds) are an important diagnostic signal. They often mean a middle category is doing nothing (nobody can tell &quot;somewhat agree&quot; from &quot;agree&quot;, say), which suggests merging categories.</li></ul>
+<p>The four models differ in how they model the steps:</p>
+<p><strong>PCM (Partial Credit Model)</strong>: part of the Rasch family. Every step of every item has its own difficulty; there is no discrimination parameter (all items share the same slope). Suits partial-credit cognitive items (where each item&#x27;s scoring logic differs).</p>
+<p><strong>RSM (Rating Scale Model)</strong>: part of the Rasch family, with a stronger constraint — <strong>all items share the same step structure</strong> and differ only in overall location. Suits Likert scales whose response options are worded identically (every item uses the same &quot;strongly disagree … strongly agree&quot;). It has far fewer parameters and is more stable with small samples. If the option wording varies between items, the RSM is unsuitable by construction.</p>
+<p><strong>GPCM (Generalized Partial Credit Model)</strong>: the PCM plus a discrimination parameter for each item — the polytomous counterpart of what the 2PL is to the Rasch model. The mainstream choice in large-scale assessment (PISA from 2015 onwards, and many national monitoring programmes in China).</p>
+<p><strong>GRM (Graded Response Model)</strong>: a different mathematical route (modelling cumulative probabilities: P(score ≥ k)), also with a discrimination parameter. The traditional mainstream in the attitude and personality scale literature. The GRM&#x27;s thresholds are always ordered, so disordering can&#x27;t occur (which also means it loses &quot;disordering as a diagnostic signal&quot;).</p>
+<h2>Decision tree</h2>
+<pre><code>What kind of data do you have?
+├─ Partial-credit cognitive items (scoring logic differs by item)
+│   ├─ A few hundred cases / Rasch tradition / need a sufficient statistic → PCM
+│   └─ Thousands of cases or more / item quality varies → GPCM
+├─ Likert scale (identical option wording)
+│   ├─ Small sample + identical wording throughout → RSM
+│   ├─ Psychological scale research tradition → GRM (comparable with the literature)
+│   └─ Large-scale assessment tradition → GPCM
+└─ Not sure → fit both GPCM and GRM; compare AIC/BIC and item fit
+</code></pre>
+<p>Three further lessons from experience:</p>
+<ol><li><strong>GPCM and GRM usually give very similar results</strong> (θ correlations of 0.98+). The choice is driven more by disciplinary tradition and project convention, so don&#x27;t agonise over it.</li><li><strong>Every response category needs enough responses</strong> (rule of thumb: at least a few dozen per category). Merge sparse categories before modelling, or the threshold parameters will drift.</li><li><strong>Sample size</strong>: polytomous models have many more parameters than dichotomous ones (m − 1 thresholds per item, plus possibly a discrimination), so the same stability needs a larger sample. Comparing GPCM and GRM comfortably starts at around a thousand respondents.</li></ol>
+<h2>A worked example (mirt)</h2>
+<pre><code>library(mirt)
+mod_gpcm &lt;- mirt(dat, 1, itemtype = &quot;gpcm&quot;)
+mod_grm  &lt;- mirt(dat, 1, itemtype = &quot;graded&quot;)
+anova(mod_gpcm, mod_grm)          # compare information criteria
+coef(mod_gpcm, IRTpars = TRUE)    # discrimination + step thresholds
+plot(mod_gpcm, type = &quot;trace&quot;)    # category response curves: spot disordering and idle options
+itemfit(mod_gpcm)
+</code></pre>
+<p>Focus on the category response curves (CRCs). Ideally, each option &quot;has its moment&quot; in some range of ability. If one option&#x27;s curve sits under the others all the way along, that option is never anyone&#x27;s most likely choice — it is redundant. <strong>This is questionnaire-improvement information that only polytomous IRT provides</strong>: it can tell you that your 5-point scale is in practice working as a 3-point scale (a finding that often feeds into revising the questionnaire — next round, simply use 4 points).</p>
+<h2>A reminder for large-scale practice</h2>
+<p>Polytomous models are much more computationally demanding than dichotomous ones (more integration, more parameters). A GPCM on hundreds of thousands of cases can hit a memory wall with conventional implementations — a typical scenario our open-source IRTC engine (available on CRAN) is optimised for with streaming computation; a multidimensional GPCM on a million cases runs on an ordinary workstation. Tools are tools, though, and the logic of choosing a model doesn&#x27;t change: settle the model on a subsample first, then run the full dataset.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A09.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">A09</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="A11.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">A11</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

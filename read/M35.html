@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>A Roll Call of Common R Packages: What mirt, ltm, and TAM Are Each For — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="R itself is an &quot;empty, unfitted kitchen&quot;; a package is a set of specialist kitchen equipment you add to it. Want to bake bread? Add a bread maker. Want juice? A">
+<link rel="canonical" href="https://global.weiandata.com/read/M35">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M35">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M35">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M35">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M35">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="A Roll Call of Common R Packages: What mirt, ltm, and TAM Are Each For">
+<meta property="og:description" content="R itself is an &quot;empty, unfitted kitchen&quot;; a package is a set of specialist kitchen equipment you add to it. Want to bake bread? Add a bread maker. Want juice? A">
+<meta property="og:url" content="https://global.weiandata.com/read/M35">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "A Roll Call of Common R Packages: What mirt, ltm, and TAM Are Each For", "description": "R itself is an \"empty, unfitted kitchen\"; a package is a set of specialist kitchen equipment you add to it. Want to bake bread? Add a bread maker. Want juice? A", "url": "https://global.weiandata.com/read/M35", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="M35.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/M35.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/M35.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">Beginner Manual · M35</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">A Roll Call of Common R Packages: What mirt, ltm, and TAM Are Each For</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>The previous articles said R&#x27;s power lies in its &quot;packages&quot;. This one introduces the packages most commonly used for IRT, so the names no longer leave you blank. You don&#x27;t need to remember the details — just recognise them.</p></blockquote>
+<h2>First, what a &quot;package&quot; is</h2>
+<p>R itself is an &quot;empty, unfitted kitchen&quot;; a <strong>package</strong> is a <strong>set of specialist kitchen equipment</strong> you add to it. Want to bake bread? Add a bread maker. Want juice? Add a juicer.</p>
+<p>Doing IRT means adding a few &quot;IRT equipment sets&quot; to R. They&#x27;re free and open source, and each installs with a single command. The ones below are the most commonly used in the field, and each has its speciality.</p>
+<h2>mirt — the all-round &quot;head chef&quot;</h2>
+<p><strong>What the name means</strong>: Multidimensional Item Response Theory.</p>
+<p><strong>Speciality</strong>: it can do almost everything. Unidimensional and multidimensional, dichotomous (right/wrong) and polytomous (Likert, partial credit) items, from the 1PL to complex models; parameter estimation, fit checks, information functions, DIF, plots… it has it all.</p>
+<p><strong>Standing</strong>: if you remember the name of only one IRT package, make it <strong>mirt</strong>. It&#x27;s many people&#x27;s default first choice — a Swiss army knife. Comprehensive, frequently updated, well documented, with a large community.</p>
+<p><strong>In one sentence</strong>: <strong>the all-round workhorse for beginners and experts alike; if in doubt, use it.</strong></p>
+<h2>ltm — the classic &quot;veteran for beginners&quot;</h2>
+<p><strong>What the name means</strong>: Latent Trait Models.</p>
+<p><strong>Speciality</strong>: the classic unidimensional models (1PL/Rasch, 2PL, 3PL, and the GRM for Likert items, among others), for both dichotomous and ordered polytomous items.</p>
+<p><strong>Standing</strong>: it appeared early and is well known, and many textbooks and tutorials use it for demonstrations. It&#x27;s less comprehensive than mirt (multidimensional models, for instance, aren&#x27;t its home ground), but for <strong>getting started with unidimensional analysis</strong> it&#x27;s clear, sufficient, and quick to pick up.</p>
+<p><strong>In one sentence</strong>: <strong>a classic teaching favourite, good for practising unidimensional models.</strong></p>
+<h2>TAM — the &quot;specialist&quot; for large educational assessments</h2>
+<p><strong>What the name means</strong>: Test Analysis Modules.</p>
+<p><strong>Speciality</strong>: the complex requirements of <strong>large educational assessments and literacy monitoring</strong> — latent regression (putting background variables into the model), plausible values (a specialised technique for reporting group distributions in large surveys), complex sampling weights, various extensions of the Rasch family, and so on.</p>
+<p><strong>Standing</strong>: TAM can reproduce the analysis approach of large international assessments such as PISA and TIMSS. It&#x27;s more &quot;specialist&quot;, and a common tool for national large-scale surveys (of scientific literacy among citizens or students, digital literacy, and the like).</p>
+<p><strong>In one sentence</strong>: <strong>the heavy-duty specialist for large educational assessments — standard equipment for census-scale projects.</strong></p>
+<h2>And one of our own: IRTC</h2>
+<p>Besides the three well-known community packages above, we&#x27;ve developed our own open-source IRT estimation engine, <strong>IRTC</strong> (published on CRAN, with the source code public on GitHub). It focuses on one tough problem — <strong>the speed and memory demands of IRT estimation at large scale</strong> (article 32 mentioned that ordinary tools struggle with a million test-takers). When the usual packages &quot;can&#x27;t cope&quot; with very large data, that&#x27;s where it comes in.</p>
+<p><strong>In one sentence</strong>: <strong>our own estimation engine, built so that big data can actually run.</strong></p>
+<h2>A quick-reference table</h2>
+<table><thead><tr><th>Package</th><th>In one sentence</th><th>When to use it</th></tr></thead><tbody><tr><td><strong>mirt</strong></td><td>All-round workhorse, a Swiss army knife</td><td>Most situations, especially when in doubt</td></tr><tr><td><strong>ltm</strong></td><td>Classic veteran for beginners</td><td>Practising, simple unidimensional models</td></tr><tr><td><strong>TAM</strong></td><td>Specialist for large assessments</td><td>Literacy monitoring, plausible values, latent regression, complex sampling</td></tr><tr><td><strong>IRTC</strong> (our own)</td><td>Estimation engine for big data</td><td>Very large data, when the usual packages can&#x27;t cope</td></tr></tbody></table>
+<p>(There are also packages such as eRm and sirt for particular needs; you can ignore them at the beginner stage and look them up when you need them.)</p>
+<h2>Practical advice for most people</h2>
+<ol><li><strong>Don&#x27;t install and learn them all at once.</strong> Starting with <strong>mirt</strong> alone is enough; it will take you a long way from beginner to intermediate.</li><li><strong>Choose a package by need, not by fame.</strong> For plausible values in a large assessment, mirt can do it but TAM is smoother; for practising unidimensional models, ltm is cleaner. Tools serve needs.</li><li><strong>The same data should give the same results in different packages</strong> (under the same model). If switching packages changes the results a lot, you&#x27;ve probably set something up or understood something wrongly, and it&#x27;s worth stopping to check — a form of cross-validation in itself.</li></ol>
+<h2>In one sentence</h2>
+<blockquote><p><strong>Common R packages for IRT: mirt is the all-round workhorse (use it when in doubt), ltm the veteran for beginners (practising unidimensional models), TAM the specialist for large assessments (plausible values, latent regression, complex sampling), and our own IRTC handles &quot;big data that won&#x27;t run&quot;. Beginners need only start with mirt; choose packages by need, not by fame.</strong></p></blockquote>
+<p>In the next article we pull the camera back and look at the standard workflow of a complete IRT analysis from start to finish (without code).</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M34.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">M34</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="M36.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">M36</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

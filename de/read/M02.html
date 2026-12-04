@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>Von „wie viele Aufgaben richtig“ zu „Fähigkeit sehen“: die Tücken des Summenwerts und wie IRT sie behebt — WEIAN Wissenszentrum | WEIAN DATA</title>
+<meta name="description" content="Von der Grundschule bis zur Abschlussprüfung hat sich das Bewertungsprinzip kaum verändert: ein Punkt pro richtiger Antwort, am Ende zusammenzählen. Einfach, tr">
+<link rel="canonical" href="https://global.weiandata.com/de/read/M02">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M02">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M02">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M02">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M02">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Von „wie viele Aufgaben richtig“ zu „Fähigkeit sehen“: die Tücken des Summenwerts und wie IRT sie behebt">
+<meta property="og:description" content="Von der Grundschule bis zur Abschlussprüfung hat sich das Bewertungsprinzip kaum verändert: ein Punkt pro richtiger Antwort, am Ende zusammenzählen. Einfach, tr">
+<meta property="og:url" content="https://global.weiandata.com/de/read/M02">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Von „wie viele Aufgaben richtig“ zu „Fähigkeit sehen“: die Tücken des Summenwerts und wie IRT sie behebt", "description": "Von der Grundschule bis zur Abschlussprüfung hat sich das Bewertungsprinzip kaum verändert: ein Punkt pro richtiger Antwort, am Ende zusammenzählen. Einfach, tr", "url": "https://global.weiandata.com/de/read/M02", "inLanguage": "de", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Messung &amp; Analytik</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Leistungen</a><a href="../tools.html">Tools</a><a href="../methods.html">Methoden</a><a href="../learn.html" aria-current="page">Wissenszentrum</a><a href="../education.html">Bildungsplattform</a><a href="../../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/M02.html" lang="en">EN</a><a data-lang-switch href="../../zh/read/M02.html" lang="zh-CN">中文</a><a data-lang-switch href="M02.html" lang="de" aria-current="page">DE</a></div><a class="wd-cta" href="../index.html#contact">Anfrage</a><details class="wd-menu"><summary>Menü</summary><div><a href="../index.html#srv">Leistungen</a><a href="../tools.html">Tools</a><a href="../methods.html">Methoden</a><a href="../learn.html">Wissenszentrum</a><a href="../education.html">Bildungsplattform</a><a href="../../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">STARTSEITE</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">WISSENSZENTRUM</a> / ARTIKEL</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">Einführungsreihe · M02</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Von „wie viele Aufgaben richtig“ zu „Fähigkeit sehen“: die Tücken des Summenwerts und wie IRT sie behebt</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>Einen Summenwert kann jeder berechnen. Doch gerade weil das so bequem ist, vergessen wir oft, wie viel Information dabei still verloren geht. Dieser Artikel zeigt genau diese Schwächen.</p></blockquote>
+<h2>Der Summenwert: ein alter Bekannter seit Kindertagen</h2>
+<p>Von der Grundschule bis zur Abschlussprüfung hat sich das Bewertungsprinzip kaum verändert: ein Punkt pro richtiger Antwort, am Ende zusammenzählen. Einfach, transparent und für alle gleich.</p>
+<p>Diese Methode hat einen Fachnamen: <strong>klassische Testtheorie</strong> (CTT). Sie hat das Messwesen den größten Teil eines Jahrhunderts geprägt und ist bis heute weit verbreitet – Klassenarbeiten, Mitarbeiterbefragungen und schnelle Umfragen beruhen auf ihr.</p>
+<p>Deshalb vorweg: <strong>Der Summenwert ist nicht falsch, er hat nur Grenzen.</strong> Sobald man etwas „Feineres“ vorhat, zeigen sich seine Schwächen. Hier die vier wichtigsten Tücken.</p>
+<h2>Tücke 1: Zweimal „12 Punkte“ können Welten trennen</h2>
+<p>In einem Test mit 20 Aufgaben haben Person A und Person B jeweils 12 Aufgaben richtig, also beide 12 Punkte. Für den Summenwert sind sie gleich.</p>
+<p>Schauen wir genauer hin:</p>
+<ul><li><strong>Person A</strong>: alle 12 leichten Aufgaben richtig, alle schweren falsch.</li><li><strong>Person B</strong>: gemischt richtig und falsch, zwei leichte Aufgaben falsch, aber zwei sehr schwere richtig, die nur wenige lösen konnten.</li></ul>
+<p>Intuitiv spüren Sie, dass Person B wahrscheinlich das höhere Niveau hat. Sie hat Aufgaben geknackt, an denen andere gescheitert sind, und zwei leichte vielleicht nur aus Flüchtigkeit verpatzt. Der Summenwert wirft diese Information über das „Antwortmuster“ aber komplett weg und lässt nur eine nüchterne „12“ übrig.</p>
+<p><strong>Wie behebt IRT das?</strong> Die IRT schaut nicht nur darauf, wie viele Aufgaben Sie richtig haben, sondern auch, „welche richtig und welche falsch“. Eine schwere Aufgabe richtig zu lösen hebt Ihre Fähigkeitsschätzung stärker. Löst jemand alle leichten Aufgaben falsch und alle schweren richtig, zieht das Modell die Augenbraue hoch: „Diese Daten wirken verdächtig“ – genau das ist ein Hinweis auf unaufmerksames Antworten, Täuschung oder Raten (dazu mehr in Artikel 38).</p>
+<h2>Tücke 2: Wechselt der Test, erkennen die Punkte die Person nicht wieder</h2>
+<p>Max hat in einem Test 85 Punkte, in einem schwereren Test 70. Ist er schlechter geworden?</p>
+<p>Das lässt sich nicht beantworten, denn <strong>die beiden Tests sind unterschiedlich schwer, die Punkte nicht vergleichbar.</strong> Der Summenwert ist eine Mischung aus „Person × diesem Test“; wechselt der Test, schwanken die Punkte.</p>
+<p>Für Projekte, die „laufend messen“ sollen, ist das ein fataler Makel. Nationale Kompetenzerhebungen tauschen jedes Jahr Aufgaben aus (alte werden bekannt oder veralten), aber die Aussage lautet immer: „Wie viel besser als letztes Jahr?“ Wenn die Punkte mit dem Test schwanken, stehen solche Jahresvergleiche auf Sand.</p>
+<p><strong>Wie behebt IRT das?</strong> Die IRT trennt die Fähigkeit einer Person (θ) von der Schwierigkeit einer Aufgabe (b) und behandelt beide unabhängig. Enthalten zwei Tests einige gleiche „Ankeraufgaben“, lassen sich alle Aufgaben auf denselben Maßstab bringen – „θ = 0,4 in diesem Jahr“ und „θ = 0,2 im letzten Jahr“ werden sinnvoll vergleichbar. Diese Kunst, verschiedene Tests auf einen Maßstab zu bringen, heißt „Equating“.</p>
+<h2>Tücke 3: Die Schwierigkeit hängt von der Gruppe ab</h2>
+<p>Beim Summenwert ist die Schwierigkeit einer Aufgabe ihre Lösungsquote (wie viele richtig geantwortet haben). Klingt vernünftig, hat aber einen Haken:</p>
+<p>Dieselbe Aufgabe hat bei einer Gruppe leistungsstarker Schüler eine Lösungsquote von 90 % und wirkt „leicht“; bei einer Gruppe mit schwachen Grundlagen sind es 30 %, und sie wirkt „schwer“. <strong>Es ist dieselbe Aufgabe, aber ihr Schwierigkeitsetikett wechselt mit den Personen.</strong> Ob eine Aufgabe schwer ist, entscheidet nicht sie selbst, sondern wer sie bearbeitet.</p>
+<p><strong>Wie behebt IRT das?</strong> Unter der Annahme, dass das Modell passt, ändern sich die Parameter einer Aufgabe nicht mit der Gruppe. Ob Spitzengruppe oder Durchschnitt – die geschätzte Schwierigkeit b sollte stabil bleiben. Diese Eigenschaft heißt „Parameterinvarianz“ – keine Magie, sie gilt nur bei gutem Modellfit und ausreichender Stichprobe. Aber sie ist der eigentliche Grund, warum man überhaupt eine Itembank aufbauen kann.</p>
+<h2>Tücke 4: Er tut so, als sei er für alle gleich genau</h2>
+<p>Der Summenwert liefert einen Reliabilitätskoeffizienten und unterstellt allen denselben Fehler. In Wirklichkeit misst ein Test verschiedene Fähigkeitsniveaus sehr unterschiedlich genau.</p>
+<p>Ein Beispiel: Ein Lineal mit nur ganzen Zentimetern ist für einen Schreibtisch völlig in Ordnung, für den Durchmesser eines Haares aber eine Katastrophe. Man kann nicht erwarten, dass es für alle Größen gleich genau ist.</p>
+<p><strong>Wie behebt IRT das?</strong> Die IRT zeichnet mit der „Informationsfunktion“ eine Kurve, die klar sagt: „Hier messe ich genau, dort ungenau.“ Wenn Sie an der Bestehensgrenze wichtige Entscheidungen treffen müssen, können Sie gezielt prüfen, ob die Kurve in diesem Bereich genau genug ist, und dort sogar Aufgaben ergänzen.</p>
+<h2>Brauchen wir den Summenwert noch? – Ja, und wir kommen ohne ihn nicht aus</h2>
+<p>Jetzt könnten Sie denken, der Summenwert sei völlig nutzlos. Ganz im Gegenteil. Er hat keinerlei Einstiegshürde, funktioniert schon mit ein paar Dutzend Personen, sogar in Excel. Er ist so anschaulich, dass er keine Erklärung braucht. In ausgereiften Projekten arbeiten beide Verfahren in einer <strong>Staffel</strong>: Zuerst sortiert man mit einfachen Kennwerten des Summenwerts offensichtlich schlechte Aufgaben aus, dann übernimmt die IRT die Feinarbeit.</p>
+<p>Als Bild aus dem Krankenhaus: <strong>Der Summenwert ist das Stethoskop, die IRT ist das MRT.</strong> Ein Krankenhaus braucht beides – keines ersetzt das andere, es kommt darauf an, was man sucht.</p>
+<h2>Ein Satz zum Schluss</h2>
+<blockquote><p><strong>Der Summenwert beantwortet „wie viele Aufgaben hatten Sie richtig“; die IRT beantwortet „welches Niveau haben Sie wirklich, welche Eigenschaften hat jede Aufgabe, und wie vergleicht man verschiedene Tests fair“. Reicht das Erste, nehmen Sie das Erste – für große Projekte ist das Zweite der Standard.</strong></p></blockquote>
+<p>Als Nächstes betreten wir die Welt der IRT und lernen zuerst den „Charakter“ von Aufgaben kennen: Schwierigkeit und Trennschärfe.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Urheberrecht</b>　Originalbeitrag der WEIAN DATA TECH (Beijing) Co., Ltd., Autor: Ma Kunxiang. Vervielfältigung oder kommerzielle Nutzung ohne schriftliche Genehmigung untersagt. Lizenzanfragen: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M01.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← VORHERIGER</span><span style="font-size:13.5px;font-weight:700">M01</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Zurück zum Wissenszentrum</a>
+        <a href="M03.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NÄCHSTER →</span><span style="font-size:13.5px;font-weight:700">M03</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

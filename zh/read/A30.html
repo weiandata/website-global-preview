@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>从问卷到报告：一次大型调查数据分析的完整旅程 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="设想一个典型项目（纯虚构的教学案例）：某机构要开展一项覆盖全国的青少年某类素养监测，样本十几万，按省和城乡出等级报告，且计划每两年一轮跟踪趋势。以下按时间轴走一遍完整旅程——每一站我都标注了本系列对应的详解文章，这篇可以当作全系列的地图。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/A30">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A30">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A30">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A30">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A30">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="从问卷到报告：一次大型调查数据分析的完整旅程">
+<meta property="og:description" content="设想一个典型项目（纯虚构的教学案例）：某机构要开展一项覆盖全国的青少年某类素养监测，样本十几万，按省和城乡出等级报告，且计划每两年一轮跟踪趋势。以下按时间轴走一遍完整旅程——每一站我都标注了本系列对应的详解文章，这篇可以当作全系列的地图。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/A30">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "从问卷到报告：一次大型调查数据分析的完整旅程", "description": "设想一个典型项目（纯虚构的教学案例）：某机构要开展一项覆盖全国的青少年某类素养监测，样本十几万，按省和城乡出等级报告，且计划每两年一轮跟踪趋势。以下按时间轴走一遍完整旅程——每一站我都标注了本系列对应的详解文章，这篇可以当作全系列的地图。", "url": "https://global.weiandata.com/zh/read/A30", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/A30.html" lang="en">EN</a><a data-lang-switch href="A30.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/A30.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">进阶专栏 · A30</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">从问卷到报告：一次大型调查数据分析的完整旅程</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>以一个虚构项目走完全程</h2>
+<p>设想一个典型项目（纯虚构的教学案例）：某机构要开展一项覆盖全国的青少年某类素养监测，样本十几万，按省和城乡出等级报告，且计划每两年一轮跟踪趋势。以下按时间轴走一遍完整旅程——每一站我都标注了本系列对应的详解文章，这篇可以当作全系列的地图。</p>
+<p><strong>第 0 站：框架与蓝图（开工前 12 个月）</strong> 一切从评估框架开始：素养的定义、维度结构、行为表现描述（→《素养类测评的方法学要点》）。框架定了才有命题蓝图、才有试卷结构、才有报告结构。同期启动抽样设计：分层多阶段、按最小报告单元测算样本量（→《样本量规划》《抽样权重完全指南》）。</p>
+<p><strong>第 1 站：工具开发（前 9 个月）</strong> 命题、评审、认知访谈、预试、心理计量筛题（→《量表开发全流程》《信度与效度》）。认知题走 IRT 标定与 DIF 检验（→《多级计分模型怎么选》《DIF 检测》）。因为内容太多，采用矩阵组卷——每人只做一册，册间锚题链接（→《测验等值与链接》）。同时设计好下一轮的锚题布局：<strong>趋势可比性是现在设计出来的，不是两年后算出来的</strong>。</p>
+<p><strong>第 2 站：施测与监控（第 0 个月）</strong> 电子化施测，质量日报盯着回收结构与作答质量信号（→《调查数据质量控制体系》）。数据处理方案在数据到达前已冻结评审（清洗规则、剔除标准、加权路线）。</p>
+<p><strong>第 3 站：清洗（第 1 个月）</strong> 原始数据冻结只读，六步流水线：结构校验→乱答筛查（时长+长串+逻辑矛盾，命中两条复核）→缺失分诊（跳过/未及分别编码）→编码派生→外部一致性→清洗报告（→《数据清洗全流程》《不认真作答检测》《缺失数据处理》）。全程脚本化+断言化（→《可复现研究工作流》）。</p>
+<p><strong>第 4 站：测量建模（第 2 个月）</strong> IRT 标定：GPCM 为主、题间多维结构联合估计（→《什么是 IRT》《CTT 与 IRT 对比》《多维 IRT》）。十几万样本×多维模型的计算用流式引擎解决（→《百万级样本的 IRT 估计》）。锚题漂移检测后跨册等值，把所有题册放上同一刻度（→《等值与链接》）。背景变量经潜在回归进入模型，抽取似真值（→《潜在回归》《EAP/MLE/WLE》——个体反馈用 WLE，群体推断用 PV，两套口径分得清清楚楚）。</p>
+<p><strong>第 5 站：加权与推断（第 3 个月）</strong> 设计权重→无回答调整→校准到人口结构（→《抽样权重完全指南》《校准加权》）。小样本单元按预定规则合并后再出分级比例（→《小样本单元合并》）。方差估计用重抽样+PV 合并规则，每个发布数字都带着完整的不确定性口径。</p>
+<p><strong>第 6 站：等级与报告（第 4 个月）</strong> Bookmark 法标准设定，划出四个等级线，等级描述与实证表现对齐（→《标准设定》）。报告数字全部由脚本生成、双轨复算、口径审计；敏感性附录主动回答&quot;换一种清洗/加权规则，结论稳吗&quot;。技术报告完整披露方法链条——<strong>发布物的公信力等于全链条最薄弱环节的公信力</strong>。</p>
+<p><strong>第 7 站：归档与下一轮（第 5 个月起）</strong> 数据、代码、环境、文档打包冻结（三年后可一键重演）；锚题入库保密管理；本轮发现的坏题退役、新题进预试流水线（→ 入门系列第 44 篇《建立题库》）。两年后的趋势报告，从今天的归档质量开始。</p>
+<h2>这趟旅程说明什么</h2>
+<p>三点观察，也是本系列反复出现的主题：</p>
+<ol><li><strong>顺序就是质量</strong>：几乎每一站的事故，根源都是&quot;该在上一站做的事没做&quot;——分析救不了设计，加权救不了抽样，等值救不了泄露的锚题；</li><li><strong>链条思维</strong>：单项技术（IRT、加权、等值）都有教材可学，真正稀缺的是把它们<strong>装配成一条互相咬合的流水线</strong>的经验——每站的输出规格就是下站的输入前提；</li><li><strong>诚实是技术标准</strong>：每一站都有&quot;把问题盖住&quot;的省事选项（造数、静默降级、口径混用），也都有&quot;显式报告&quot;的专业选项。选择后者，短期麻烦，长期是全部信誉所在。</li></ol>
+<p>这条流水线正是惟安数据科技的日常工作——为大规模调查测评提供从方法方案到程序交付的专业支持（包括敏感数据&quot;不出门&quot;的隔离交付模式，→《数据不出门》）。系列文章会持续更新，欢迎关注专栏；机构合作与同行切磋，随时欢迎。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A29.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">A29</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <span></span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

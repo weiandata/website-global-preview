@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>模型不拟合怎么办：先别慌，照这张清单查 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="第 22 篇讲过：拟合检验是&quot;照妖镜&quot;，它照出问题正是它的本职。&quot;拟合不好&quot;不是你搞砸了，而是模型在诚实地告诉你&quot;这里有情况，去看看&quot;。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/M47">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M47">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M47">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M47">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M47">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="模型不拟合怎么办：先别慌，照这张清单查">
+<meta property="og:description" content="第 22 篇讲过：拟合检验是&quot;照妖镜&quot;，它照出问题正是它的本职。&quot;拟合不好&quot;不是你搞砸了，而是模型在诚实地告诉你&quot;这里有情况，去看看&quot;。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/M47">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "模型不拟合怎么办：先别慌，照这张清单查", "description": "第 22 篇讲过：拟合检验是\"照妖镜\"，它照出问题正是它的本职。\"拟合不好\"不是你搞砸了，而是模型在诚实地告诉你\"这里有情况，去看看\"。", "url": "https://global.weiandata.com/zh/read/M47", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/M47.html" lang="en">EN</a><a data-lang-switch href="M47.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/M47.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">人人都懂说明书 · M47</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">模型不拟合怎么办：先别慌，照这张清单查</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>急诊篇第二个病例，也是最让新手心慌的一个。跑完模型一看&quot;拟合不好&quot;，很多人当场腿软。这一篇给你一张冷静的排查清单，把慌张变成有条理的诊断。</p></blockquote>
+<h2>先安抚一下：拟合不好不是&quot;失败&quot;</h2>
+<p>第 22 篇讲过：拟合检验是&quot;照妖镜&quot;，它照出问题正是它的本职。<strong>&quot;拟合不好&quot;不是你搞砸了，而是模型在诚实地告诉你&quot;这里有情况，去看看&quot;。</strong></p>
+<p>真正危险的，是那些从不做拟合检验、直接拿结果就用的分析——它们不是没问题，只是把问题藏起来了。所以你能看到&quot;拟合不好&quot;，恰恰说明你的流程是负责任的。深呼吸，我们开始按清单查。</p>
+<h2>排查清单（从最常见、最好查的开始）</h2>
+<h3>第一查：是&quot;个别题不拟合&quot;还是&quot;整体不拟合&quot;</h3>
+<p>先分清楚问题的规模，这决定了完全不同的处理方向：</p>
+<ul><li><strong>只有几道题拟合差</strong>：问题局部，好办。当作&quot;坏题&quot;处理（第 41 篇）——审查这几道题是不是有毛病、反向题、答案错、歧义，修或删，然后重跑。<strong>大多数拟合问题属于这一类。</strong></li><li><strong>大面积、系统性不拟合</strong>：问题在&quot;地基&quot;，往下继续查（第二、三、四查）。</li></ul>
+<h3>第二查：维度选对了吗（单维 vs 多维）</h3>
+<p>大面积不拟合最常见的深层原因，是<strong>把多维数据硬塞进单维模型</strong>（第 17、29 篇）。</p>
+<p>你以为这组题测一样东西，其实它们测了好几样。模型试图用一根轴解释本该几根轴的数据，怎么都对不齐。</p>
+<p><strong>处方</strong>：回头做因子分析，确认维度。如果确实多维——拆成几个单维子量表分开建模，或改用多维模型（第 17 篇）。<strong>维度错了，是拟合崩盘的头号嫌疑。</strong></p>
+<h3>第三查：模型选简单了吗</h3>
+<ul><li>选择题有明显蒙对空间，你却用了不带猜测参数的模型（1PL/2PL）→ 低水平者蒙对的现象模型解释不了，拟合差。换 3PL 试试（第 6、11 篇）。</li><li>题目区分度明显参差，你却用了&quot;大家区分度都一样&quot;的 1PL → 那些区分度特别高或特别低的题会拟合不好。换 2PL 试试。</li></ul>
+<p><strong>处方</strong>：让模型的复杂度匹配数据的真实结构。<strong>但别矫枉过正</strong>——不是越复杂越好，复杂模型更吃样本（第 30 篇），换模型前先确认样本撑得住。</p>
+<h3>第四查：有没有局部依赖（题在串通）</h3>
+<p>连环题、题组、互相泄底（第 18 篇）会破坏局部独立，也会表现为拟合问题（尤其残差异常相关）。</p>
+<p><strong>处方</strong>：查残差相关，找出&quot;串通&quot;的题；改题、拆题、用题组模型，或删冗余。</p>
+<h3>第五查：数据质量 / 样本</h3>
+<ul><li><strong>一堆乱答没清干净</strong>（第 38 篇）：垃圾数据会让任何模型都拟合不好。回头检查清洗做透了没。</li><li><strong>样本太小</strong>（第 30 篇）：样本不足时，拟合统计本身也不稳，别过度解读。</li></ul>
+<h2>一个关键的判断力：别被&quot;过度敏感&quot;的检验吓到</h2>
+<p>这里有个专业的微妙之处，务必知道：</p>
+<p><strong>在大样本下，拟合检验会变得极其敏感——哪怕模型只有一丁点无关紧要的偏差，它也会报‘显著不拟合’。</strong> 就像一个过于灵敏的烟雾报警器，烤个面包它都狂响。</p>
+<p>所以看拟合不能只看&quot;显不显著&quot;（p 值），还要看<strong>偏差的实际大小</strong>（效应量类的指标，如 RMSEA 等）和<strong>它有没有实质影响</strong>。有时&quot;统计上不拟合，但偏差微小、不影响结论&quot;，是可以接受的。</p>
+<p><strong>判断&quot;拟合够不够好&quot;，是统计 + 经验 + 目的的综合判断，不是一个自动的 yes/no。</strong> 这也是为什么这活儿需要专业的人——机器给数字，人给判断。</p>
+<h2>一张急诊流程图</h2>
+<p>拟合不好，按这个顺序走：</p>
+<ol><li><strong>局部还是全局？</strong> 局部 → 当坏题处理（改/删/重跑），多半搞定。</li><li><strong>全局</strong> → 查维度（是不是多维硬套单维？最大嫌疑）。</li><li>→ 查模型选择（是不是太简单？该加猜测/区分度？）。</li><li>→ 查局部依赖（题在串通？）。</li><li>→ 查数据质量和样本。</li><li>全程别忘：<strong>大样本下别被过度敏感的检验吓到，要看偏差实际大小和影响。</strong></li></ol>
+<h2>一句话收尾</h2>
+<blockquote><p><strong>模型不拟合先别慌——它是照妖镜在尽责。先分局部还是全局：局部就当坏题修/删/重跑（最常见）；全局就顺查维度（多维硬套单维是头号嫌疑）、模型选择、局部依赖、数据质量。还要记住大样本下检验会过度敏感，别只看显著性，要看偏差实际大小。判断拟合好坏是综合判断，不是自动开关。</strong></p></blockquote>
+<p>下一篇，我们处理一个更微妙的困境：结果和你的常识、经验打架时，到底该信谁。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M46.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">M46</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="M48.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">M48</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

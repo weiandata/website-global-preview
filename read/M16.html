@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>What Is a &quot;Latent Variable&quot;? Why It Can Be Measured Even Though It Can&#x27;t Be Seen — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="Things in the world fall roughly into two kinds:">
+<link rel="canonical" href="https://global.weiandata.com/read/M16">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M16">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M16">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M16">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M16">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What Is a &quot;Latent Variable&quot;? Why It Can Be Measured Even Though It Can&#x27;t Be Seen">
+<meta property="og:description" content="Things in the world fall roughly into two kinds:">
+<meta property="og:url" content="https://global.weiandata.com/read/M16">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What Is a \"Latent Variable\"? Why It Can Be Measured Even Though It Can't Be Seen", "description": "Things in the world fall roughly into two kinds:", "url": "https://global.weiandata.com/read/M16", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="M16.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/M16.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/M16.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">Beginner Manual · M16</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">What Is a &quot;Latent Variable&quot;? Why It Can Be Measured Even Though It Can&#x27;t Be Seen</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>The first stop in the terminology section. The latent variable is a foundational concept in IRT — θ is one. Once you understand it, a lot of the terms that follow will fall into place.</p></blockquote>
+<h2>Start with &quot;visible&quot; and &quot;invisible&quot;</h2>
+<p>Things in the world fall roughly into two kinds:</p>
+<ul><li><strong>Visible and directly measurable</strong>: height, weight, age, the balance in your bank account. Hold up a ruler, a scale, or a calendar and you have a number. These are called <strong>observed (manifest) variables</strong> — quantities out in the open.</li><li><strong>Invisible and not directly measurable, yet you&#x27;re sure they exist</strong>: someone&#x27;s maths ability, scientific literacy, level of anxiety, affection for a brand. You can&#x27;t measure them directly with an instrument, but you know they&#x27;re real and vary from person to person. These are called <strong>latent variables</strong> — quantities hidden beneath the surface.</li></ul>
+<p>Ability θ in IRT is a latent variable through and through. It&#x27;s hidden in a person&#x27;s mind and invisible, but it gives itself away through &quot;performance on the items&quot;.</p>
+<h2>A brilliant analogy: the iceberg</h2>
+<p>A latent variable is like an iceberg beneath the sea.</p>
+<ul><li>You can&#x27;t see the body of the iceberg under the water (the latent variable itself, such as &quot;scientific literacy&quot;).</li><li>But you can see the tip that sticks out (observable performance, such as &quot;whether these few science items were answered correctly&quot;).</li><li>So you can <strong>infer how big the iceberg is from the tip you can see</strong>.</li></ul>
+<p>That&#x27;s exactly what IRT does: it takes the right and wrong answers you can see (the tip above the water) and infers the ability θ you can&#x27;t see (the iceberg below). &quot;Inferring ability backwards from performance&quot;, described in article 4, is essentially &quot;inferring the whole iceberg from its tip&quot;.</p>
+<h2>Why something invisible can still be measured</h2>
+<p>The key is an assumption: <strong>the latent variable consistently influences observable performance.</strong></p>
+<p>People with high scientific literacy tend to answer science items correctly; people with high anxiety tend to choose higher categories on an anxiety scale. This &quot;tendency&quot; isn&#x27;t an iron law (experts make careless mistakes, beginners guess right), but it is <strong>a regular statistical tendency that can be modelled</strong>.</p>
+<p>As long as the tendency exists, we can work in reverse: observe a person&#x27;s performance on a set of items and use a statistical model to estimate the value of the latent variable that &quot;best explains this performance&quot;. <strong>The invisible is measured through the &quot;visible footprints&quot; it leaves behind</strong> — that is the very foundation of psychological and educational measurement.</p>
+<h2>Three key points about latent variables (these three are enough)</h2>
+<p><strong>1. It&#x27;s a &quot;construct&quot; and has to be clearly defined.</strong> What exactly does &quot;scientific literacy&quot; mean? Knowing scientific facts, being able to think with scientific methods, or trusting science? Different definitions lead to different items. Latent variables don&#x27;t fall from the sky: the researcher first works out &quot;what exactly am I trying to measure?&quot; (this is called construct definition) and then writes items accordingly. <strong>If the definition is vague, everything after it is a mess</strong> — which is why the first step in developing a scale is always to define the construct clearly.</p>
+<p><strong>2. It&#x27;s measured by a set of items &quot;together&quot;, not by a single item.</strong> A single item carries too little information and is too unreliable. A latent variable can only be measured solidly by a <strong>set</strong> of items that all point at the same thing. That leads to the next article&#x27;s topic: the set of items has to measure &quot;one and the same&quot; latent variable (unidimensionality).</p>
+<p><strong>3. It&#x27;s an estimate with error, not an exact true value.</strong> However good the model, the estimated value of a latent variable carries uncertainty. The standard error in article 21 and reliability in article 24 are both about &quot;how trustworthy this estimate is&quot;.</p>
+<h2>Latent variables are everywhere</h2>
+<p>Don&#x27;t think latent variables belong to IRT alone. Many things you deal with every day have latent variables behind them:</p>
+<ul><li>the &quot;satisfaction&quot; measured by satisfaction surveys;</li><li>&quot;extraversion&quot; and &quot;conscientiousness&quot; measured by psychological assessments;</li><li>&quot;brand loyalty&quot; measured in user research;</li><li>even the &quot;consumer confidence index&quot; in economics.</li></ul>
+<p>Anything that is &quot;invisible, has to be measured indirectly through a set of questions, and varies from high to low&quot; is a latent variable. IRT (and its close relative, factor analysis) is a complete methodology for &quot;measuring latent variables scientifically&quot;. Grasp this and you&#x27;ll see that IRT&#x27;s uses go far beyond exams — <strong>wherever an &quot;invisible degree&quot; needs to be quantified, it can help.</strong></p>
+<h2>In one sentence</h2>
+<blockquote><p><strong>A latent variable is something &quot;invisible but real, which can be measured indirectly through performance&quot; — θ is one. It&#x27;s like an iceberg under water: we infer its size from the tip above the surface, our &quot;performance on the items&quot;. The skill of measurement science is to measure the invisible reliably.</strong></p></blockquote>
+<p>In the next article we take up the question that follows directly: should a set of items measure &quot;one and the same&quot; thing, or can it measure several? That&#x27;s unidimensionality versus multidimensionality.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M15.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">M15</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="M17.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">M17</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

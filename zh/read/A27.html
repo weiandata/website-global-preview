@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>甲方指南：如何与外部数据分析团队高效合作 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="这篇文章站在你们（研究机构、政府部门、评价机构）的立场写：怎么把数据分析的外部合作做成，而不是做砸。内容来自乙方视角看到的真实翻车现场——多数失败的合作，问题在启动前就埋下了。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/A27">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A27">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A27">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A27">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A27">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="甲方指南：如何与外部数据分析团队高效合作">
+<meta property="og:description" content="这篇文章站在你们（研究机构、政府部门、评价机构）的立场写：怎么把数据分析的外部合作做成，而不是做砸。内容来自乙方视角看到的真实翻车现场——多数失败的合作，问题在启动前就埋下了。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/A27">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "甲方指南：如何与外部数据分析团队高效合作", "description": "这篇文章站在你们（研究机构、政府部门、评价机构）的立场写：怎么把数据分析的外部合作做成，而不是做砸。内容来自乙方视角看到的真实翻车现场——多数失败的合作，问题在启动前就埋下了。", "url": "https://global.weiandata.com/zh/read/A27", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/A27.html" lang="en">EN</a><a data-lang-switch href="A27.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/A27.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">进阶专栏 · A27</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">甲方指南：如何与外部数据分析团队高效合作</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>写给需求方的实话</h2>
+<p>这篇文章站在你们（研究机构、政府部门、评价机构）的立场写：怎么把数据分析的外部合作做成，而不是做砸。内容来自乙方视角看到的真实翻车现场——<strong>多数失败的合作，问题在启动前就埋下了</strong>。</p>
+<h2>启动前：三个必须自问的问题</h2>
+<p><strong>1. 你买的到底是什么？</strong> &quot;找人做数据分析&quot;至少是四种不同的采购，错配是失败的头号原因：</p>
+<ul><li><strong>买结果</strong>：一次性把这批数据做完出报告 → 项目制；</li><li><strong>买方法</strong>：方案设计、技术把关、评审应对 → 顾问制（按天/按阶段）；</li><li><strong>买工具</strong>：每年重复的分析流程 → <strong>程序交付</strong>（对方交付你们自己能跑的软件资产）；</li><li><strong>买能力</strong>：让团队学会自己做 → 培训+陪跑。</li></ul>
+<p>特别提示第三种：<strong>凡是&quot;每年都要做一遍&quot;的分析，买程序都比买人工划算</strong>——首年成本相当，次年起边际成本趋近于零，而且能力沉淀在你机构。很多甲方不知道市场上存在这个选项。</p>
+<p><strong>2. 数据能不能出门？</strong> 涉个人信息、涉敏感领域的数据，这个问题要在联系任何供应商<strong>之前</strong>想清楚。数据不能出门 ≠ 不能合作——成熟的隔离模式（程序交付、现场作业、安全屋）完全可以支撑专业合作（我写过一篇《数据不出门》专门讲这套模式）。但它必须写进采购需求，因为<strong>能做隔离交付的供应商是少数</strong>，这一条会直接筛掉大半候选者，早筛早省事。</p>
+<p><strong>3. 内部谁来对接？</strong> 外部合作最被低估的成本是甲方自己的对接投入。必须指定一位<strong>懂数据的内部负责人</strong>（不必是统计专家，但要能回答&quot;这个变量当时怎么采集的&quot;），并预留其工时。没有这个角色，任何乙方都会在&quot;猜数据含义&quot;上烧掉一半工期。</p>
+<h2>选型：五个问题探出深浅</h2>
+<ol><li>&quot;我的抽样是分层整群的，你们怎么处理？&quot;——不问你要抽样方案就报价的，直接淘汰；</li><li>&quot;交付物包含可运行的代码吗？我们能复现吗？&quot;——只交报告不交代码，你买到的是一次性烟花；</li><li>&quot;为什么这个方法适合我的问题？&quot;——听解释深度，专业方讲得出依据与局限，作坊只会&quot;都是这么做的&quot;；</li><li>&quot;有什么公开可查的作品？&quot;——论文、开源项目、技术文档。GitHub 上的代码质量骗不了人，嘴上的&quot;服务过大项目&quot;无法验证；</li><li>&quot;如果分析中发现数据支撑不了预期结论，怎么办？&quot;——<strong>这是试金石</strong>。正确答案是&quot;如实报告&quot;；任何暗示&quot;能调出你们想要的结果&quot;的，是在邀请你共谋，将来暴雷时机构信誉一起赔进去。</li></ol>
+<h2>合同：把专业要求变成条款</h2>
+<p>建议写入的关键条款（每条都对应一类真实纠纷）：</p>
+<ul><li><strong>交付物清单</strong>：报告 + 全部分析代码 + 运行说明 + 数据字典/codebook（+ 程序交付模式下的自动化测试）；</li><li><strong>验收标准</strong>：&quot;甲方人员按说明在甲方环境复现主要结果&quot;——这一条同时保证了代码质量和知识转移；</li><li><strong>数据安全</strong>：接触边界（谁、何种形式、何种环境）、留存与销毁、违约责任；隔离交付模式直接写明&quot;乙方不接触原始数据&quot;；</li><li><strong>中期检查点</strong>：至少一次中期交付（如清洗报告+初步描述），别把全部风险压到期末；</li><li><strong>知识产权</strong>：代码归属或使用授权，避免&quot;明年想改个参数还要付一次全款&quot;。</li></ul>
+<h2>协作期：让专业者做专业判断，但保持知情</h2>
+<ul><li>开工先开<strong>数据交底会</strong>：采集背景、已知的坑、口径变迁——你多说一小时，项目少走一星期弯路；</li><li>尊重方法建议，但要求<strong>所有方法选择有书面理由</strong>（技术备忘录），这既是质量控制也是你的资产；</li><li>对&quot;坏消息&quot;给出奖励性反应：乙方报告&quot;这批数据撑不起省级结论&quot;是专业负责的表现，逼他&quot;想想办法&quot;是在逼他造假；</li><li>期末除了验收结果，做一次<strong>移交演练</strong>：你的人从零跑通全流程。跑不通，验收不算完。</li></ul>
+<h2>结语</h2>
+<p>好的数据合作是甲方的领域知识 × 乙方的方法能力的乘法，任何一方为零则整体为零。我们（惟安数据科技）在乙方位置上服务大型调查测评多年，上面每一条都有对应的故事。哪怕你最终不选我们，按这份清单去要求供应商，也能避开这个市场里的大部分坑。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A26.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">A26</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="A28.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">A28</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

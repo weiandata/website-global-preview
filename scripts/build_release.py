@@ -139,8 +139,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        required=True,
         help="New directory to create (must not already exist)",
+    )
+    parser.add_argument(
+        "--in-place",
+        action="store_true",
+        help="Pre-render static article pages directly into read/, zh/read/, de/read/",
     )
     return parser.parse_args()
 
@@ -511,6 +515,13 @@ def rewrite_article_links(output: Path) -> None:
 
 def main() -> int:
     args = parse_args()
+    if args.in_place:
+        rendered_count = prerender_articles(ROOT)
+        print(f"Pre-rendered {rendered_count} articles in-place under read/, zh/read/, de/read/.")
+        return 0
+    if not args.output:
+        print("Either --output or --in-place is required.", file=sys.stderr)
+        return 2
     output = args.output.expanduser().resolve()
     if output.exists():
         print(f"Refusing to replace existing path: {output}", file=sys.stderr)

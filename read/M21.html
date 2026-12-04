@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>The &quot;Standard Error&quot;: Every Estimate Comes with an &quot;Error Range&quot; — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="No estimated number θ, difficulty, discrimination is an exact point; it is &quot;a point + an error range&quot;. The standard error quantifies how big that error range is">
+<link rel="canonical" href="https://global.weiandata.com/read/M21">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M21">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M21">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M21">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M21">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The &quot;Standard Error&quot;: Every Estimate Comes with an &quot;Error Range&quot;">
+<meta property="og:description" content="No estimated number θ, difficulty, discrimination is an exact point; it is &quot;a point + an error range&quot;. The standard error quantifies how big that error range is">
+<meta property="og:url" content="https://global.weiandata.com/read/M21">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The \"Standard Error\": Every Estimate Comes with an \"Error Range\"", "description": "No estimated number θ, difficulty, discrimination is an exact point; it is \"a point + an error range\". The standard error quantifies how big that error range is", "url": "https://global.weiandata.com/read/M21", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="M21.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/M21.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/M21.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">Beginner Manual · M21</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">The &quot;Standard Error&quot;: Every Estimate Comes with an &quot;Error Range&quot;</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>This is the concept non-specialists overlook most easily — and the one that best shows professional competence. Anyone who asks &quot;how big is the standard error?&quot; clearly knows the field.</p></blockquote>
+<h2>Remember this first</h2>
+<p><strong>No estimated number (θ, difficulty, discrimination) is an exact point; it is &quot;a point + an error range&quot;. The standard error quantifies how big that error range is.</strong></p>
+<p>θ = 1.2 never means &quot;exactly 1.2&quot;; it means &quot;roughly 1.2, give or take a little&quot;. How big that &quot;give or take&quot; is, the standard error tells you.</p>
+<h2>Why is there error?</h2>
+<p>Because we are <strong>inferring an invisible level from a limited number of items</strong>, and that inference is inherently uncertain.</p>
+<p>An analogy: you want to know whether a pot of soup is salty, so you taste a spoonful.</p>
+<ul><li>With just <strong>one spoonful</strong>, your judgement is very uncertain — what if that spoonful happened to scoop up some undissolved salt? Large error.</li><li>With <strong>ten spoonfuls</strong> (from different parts of the pot), your judgement is much more reliable. Small error.</li></ul>
+<p>The items are the &quot;spoonfuls&quot;. The more items measure a person, and the better targeted they are (difficulty close to their level), the more certain the judgement about their level and the smaller the standard error. With few items, or poorly targeted ones, the standard error is large.</p>
+<p><strong>The standard error = how uncertain your &quot;soup-tasting&quot; judgement is this time.</strong></p>
+<h2>Standard error and information are opposites</h2>
+<p>Remember the information functions from articles 12 and 13? Information and standard error are <strong>two sides of the same coin</strong>:</p>
+<blockquote><p><strong>More information → smaller standard error → more precise estimate.</strong> <strong>Less information → larger standard error → shakier estimate.</strong></p></blockquote>
+<p>So the test information curve, turned upside down, is a &quot;standard error curve&quot;: where information is high, the error is small; where information collapses, the error is large. That also explains why &quot;if you want to measure a group precisely, pile up information there&quot; — the real aim is to make the standard error small enough for that group.</p>
+<h2>How it&#x27;s used in practice — three scenarios</h2>
+<p><strong>Scenario 1: judging whether a θ is reliable.</strong> Given &quot;this person&#x27;s θ = 1.2, standard error = 0.2&quot;, you can roughly read it as &quot;their true level very probably lies within 0.4 either side of 1.2&quot; (about 1.0 to 1.4 — the rough &quot;two standard errors&quot; rule). If the standard error were 0.6, the range would stretch from 0 to 2.4 — and that &quot;1.2&quot; would be basically useless for fine judgements. <strong>The same θ = 1.2 can be worth completely different amounts depending on its standard error.</strong></p>
+<p><strong>Scenario 2: a guard rail for high-stakes decisions.</strong> You need to decide &quot;pass or fail&quot; at a cut score, and someone&#x27;s θ sits right next to the line with a large standard error. The decision is then genuinely precarious: the error range straddles both sides of the line. The responsible course is to admit &quot;this case can&#x27;t be measured precisely enough&quot; rather than force a verdict. That&#x27;s why high-stakes tests work so hard to pile up information near the pass mark (to shrink the standard error there).</p>
+<p><strong>Scenario 3: should reports include error?</strong> A properly done assessment report gives θ (or the converted reporting score) together with its error range, rather than a bare point value. <strong>Giving a point value is amateur; giving &quot;point value ± error&quot; is professional.</strong></p>
+<h2>A common misconception: don&#x27;t treat an estimate as the true value</h2>
+<p>The easiest mistake for beginners is to take θ = 1.35 as set in stone, and then compare &quot;Alice&#x27;s 1.35 is higher than Bob&#x27;s 1.30&quot;. But if both have a standard error of 0.3, that small gap is completely drowned in the error, and <strong>you can&#x27;t tell which is higher at all</strong>.</p>
+<p><strong>Remember</strong>: before comparing two estimates, check whether their error ranges overlap. If they overlap heavily, treat the gap as non-existent. This is your protection against &quot;over-interpreting small differences&quot;.</p>
+<h2>Do item parameters have standard errors too?</h2>
+<p>Yes. Difficulty, discrimination, and guessing parameters each come with a standard error. If too few people answered an item, its parameters&#x27; standard errors will be large — meaning &quot;we haven&#x27;t really pinned down this item&#x27;s difficulty&quot;. When selecting items or building an item bank, be cautious with items whose parameter standard errors are too large (it means calibration was insufficient; article 41 mentions this).</p>
+<h2>In one sentence</h2>
+<blockquote><p><strong>The standard error is the &quot;error range&quot; behind an estimate, arising because we infer an invisible level from a limited number of items. It&#x27;s the opposite of information: more information, less error. The iron rules for using it: include the error in reports, check for overlapping errors before comparing, and don&#x27;t force a verdict for cases on the borderline. People who ask about the standard error are the ones who know the field.</strong></p></blockquote>
+<p>In the next article we look at another health indicator — goodness of fit — to see whether &quot;the model and the data really get along&quot;.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M20.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">M20</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="M22.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">M22</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

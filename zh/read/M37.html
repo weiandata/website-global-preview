@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>数据要长成什么样，才能&quot;喂&quot;给 IRT — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="IRT 最基本的数据形态，就是一张规整的表格（可以想成一张 Excel）：">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/M37">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M37">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M37">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M37">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M37">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="数据要长成什么样，才能&quot;喂&quot;给 IRT">
+<meta property="og:description" content="IRT 最基本的数据形态，就是一张规整的表格（可以想成一张 Excel）：">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/M37">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "数据要长成什么样，才能\"喂\"给 IRT", "description": "IRT 最基本的数据形态，就是一张规整的表格（可以想成一张 Excel）：", "url": "https://global.weiandata.com/zh/read/M37", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/M37.html" lang="en">EN</a><a data-lang-switch href="M37.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/M37.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">人人都懂说明书 · M37</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">数据要长成什么样，才能&quot;喂&quot;给 IRT</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>很多人卡在第一步：手上一堆问卷回收数据，到底怎么整理才能开始分析？这一篇讲清楚 IRT 想吃的数据长什么样，以及几个最常见的整理陷阱。</p></blockquote>
+<h2>IRT 想吃的数据：一张&quot;人 × 题&quot;的大表</h2>
+<p>IRT 最基本的数据形态，就是一张规整的表格（可以想成一张 Excel）：</p>
+<ul><li><strong>每一行是一个人</strong>（一个被试、一份问卷）。</li><li><strong>每一列是一道题</strong>。</li><li><strong>每个格子，是这个人在这道题上的得分</strong>。</li></ul>
+<p>比如对错题，格子里就是 1（对）或 0（错）：</p>
+<table><thead><tr><th>被试</th><th>题1</th><th>题2</th><th>题3</th><th>题4</th><th>…</th></tr></thead><tbody><tr><td>张三</td><td>1</td><td>0</td><td>1</td><td>1</td><td>…</td></tr><tr><td>李四</td><td>0</td><td>0</td><td>1</td><td>0</td><td>…</td></tr><tr><td>王五</td><td>1</td><td>1</td><td>1</td><td>0</td><td>…</td></tr></tbody></table>
+<p>就这么朴素。<strong>行是人、列是题、格子是得分</strong>——记住这个&quot;人×题矩阵&quot;，你就抓住了 IRT 数据的骨架。</p>
+<h2>不同题型，格子里放什么</h2>
+<ul><li><strong>对错题（二级计分）</strong>：放 0 或 1。1=答对，0=答错。</li><li><strong>李克特量表（有序多级）</strong>：放档位对应的数字。比如五点量表&quot;非常不同意→非常同意&quot;编成 1、2、3、4、5（或 0–4）。</li><li><strong>部分给分题</strong>：按得分放，比如一道题满分 3 分，就放 0、1、2、3。</li></ul>
+<p><strong>关键</strong>：格子里的数字必须是<strong>有意义的分数或类别编码</strong>，而且同一列（同一道题）的编码规则要统一。</p>
+<h2>三个最常见的整理陷阱</h2>
+<p><strong>陷阱一：反向题没处理。</strong> 量表里常有&quot;反向计分题&quot;。比如一份测&quot;幸福感&quot;的问卷，大部分题是&quot;我感到快乐&quot;（越同意分越高），但混着一道&quot;我常常感到沮丧&quot;（越同意其实幸福感越<strong>低</strong>）。</p>
+<p>如果你把这道反向题原样编码，它就和别的题&quot;方向拧着来&quot;，会严重搅乱分析（第 46 篇会讲，这正是&quot;区分度变负&quot;的常见元凶）。<strong>必须先把反向题‘翻转’过来</strong>（比如五点量表把 1↔5、2↔4 对调），让所有题方向一致，再喂给 IRT。这是最容易被忘、后果又很严重的一步。</p>
+<p><strong>陷阱二：缺失值乱填。</strong> 有人没答的题，格子是空的（缺失）。<strong>别随手拿 0 去填！</strong> 在对错题里，&quot;没作答&quot;和&quot;答错了&quot;是两码事——你把没答当答错，等于凭空给人扣分，扭曲能力估计。缺失值要专门、正确地处理（第 38 篇细讲），标成&quot;缺失&quot;而不是&quot;0&quot;。</p>
+<p><strong>陷阱三：编码不统一或混入杂物。</strong> 同一道题，有的格子填&quot;1&quot;、有的填&quot;对&quot;、有的填&quot;√&quot;；或者表里混进了姓名、备注、日期这些不该参与建模的列。IRT 只认干净、统一、纯数值的得分矩阵。<strong>建模前要把编码统一、把无关列拆出去。</strong></p>
+<h2>那些&quot;辅助信息&quot;放哪</h2>
+<p>除了得分矩阵，你手上往往还有别的信息：被试的性别、城乡、年龄、答题时长等。这些不放进得分矩阵，但要<strong>单独存一份、对得上号</strong>，因为后面会用到：</p>
+<ul><li>性别、城乡等分组信息 → 做 DIF 检验（第 23 篇）要用。</li><li>抽样权重 → 大型调查估计群体分布要用。</li><li>答题时长等 → 识别乱答（第 38 篇）可能要参考。</li></ul>
+<p><strong>得分归得分、背景归背景，分开存、能关联</strong>——这是规整数据的好习惯。</p>
+<h2>一个容易忽略的前置功夫：数据字典</h2>
+<p>数据一多，你很容易忘记&quot;题3 到底是哪道题、5 分代表什么、这个变量什么意思&quot;。所以专业的做法是配一份<strong>数据字典</strong>：写清楚每一列是什么、怎么编码、反向题有哪些、缺失怎么标记。</p>
+<p>这份文档看着琐碎，却能在几个月后（或换人接手时）救命。<strong>好数据不只是干净，还要能让人看懂它为什么这么排。</strong></p>
+<h2>一句话收尾</h2>
+<blockquote><p><strong>IRT 想吃的是一张干净的&quot;人×题矩阵&quot;：行是人、列是题、格子是得分（对错放0/1，李克特放档位数字）。三大陷阱务必避开：反向题要先翻转、缺失值别拿0乱填、编码要统一。背景信息单独存好备用，再配一份数据字典。数据规整了，分析才有意义。</strong></p></blockquote>
+<p>下一篇，我们专门处理那些&quot;不干净&quot;的部分：缺失值、废卷、乱答，脏数据到底怎么办。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M36.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">M36</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="M38.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">M38</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

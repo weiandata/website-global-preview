@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>样本量规划与统计检验力：把&quot;发多少份问卷&quot;变成一道算术题 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="统计推断有两类错误：假阳性（α，无中生有）和假阴性（β，有而不见）。学界对 α 锱铢必较（0.05 的红线），对 β 却常年放任——而 检验力 = 1−β，正是&quot;真实效应存在时，你的研究能发现它&quot;的概率。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/A17">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A17">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A17">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A17">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A17">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="样本量规划与统计检验力：把&quot;发多少份问卷&quot;变成一道算术题">
+<meta property="og:description" content="统计推断有两类错误：假阳性（α，无中生有）和假阴性（β，有而不见）。学界对 α 锱铢必较（0.05 的红线），对 β 却常年放任——而 检验力 = 1−β，正是&quot;真实效应存在时，你的研究能发现它&quot;的概率。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/A17">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "样本量规划与统计检验力：把\"发多少份问卷\"变成一道算术题", "description": "统计推断有两类错误：假阳性（α，无中生有）和假阴性（β，有而不见）。学界对 α 锱铢必较（0.05 的红线），对 β 却常年放任——而 检验力 = 1−β，正是\"真实效应存在时，你的研究能发现它\"的概率。", "url": "https://global.weiandata.com/zh/read/A17", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/A17.html" lang="en">EN</a><a data-lang-switch href="A17.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/A17.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">进阶专栏 · A17</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">样本量规划与统计检验力：把&quot;发多少份问卷&quot;变成一道算术题</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>检验力：被普遍忽视的另一半</h2>
+<p>统计推断有两类错误：假阳性（α，无中生有）和假阴性（β，有而不见）。学界对 α 锱铢必较（0.05 的红线），对 β 却常年放任——而 <strong>检验力 = 1−β</strong>，正是&quot;真实效应存在时，你的研究能发现它&quot;的概率。</p>
+<p>检验力不足的研究是三输的：真效应测不出（浪费）；测出的&quot;显著&quot;效应被系统性高估（赢家诅咒——低检验力下碰巧过线的效应量必然虚高）；不显著的结果无法解释（是没效应，还是没测出来？）。<strong>样本量规划的本质，就是在开工前把检验力买够。</strong></p>
+<h2>四要素方程</h2>
+<p>检验力分析是四个量的联立：<strong>效应量、α、检验力、样本量</strong>——知三求一。规划阶段解&quot;样本量&quot;，复盘阶段解&quot;检验力&quot;（慎用：用观测效应量算&quot;事后检验力&quot;是同义反复，正确用法是用<strong>规划时设定的效应量</strong>评估已有样本）。</p>
+<p>难点从来在<strong>效应量的诚实设定</strong>，三条路径：</p>
+<ol><li><strong>文献元分析值</strong>：同领域元分析的汇总效应量，注意发表偏倚会让它偏大，可打八折用；</li><li><strong>试点数据</strong>：小样本试点的效应量估计噪声很大，只能定量级，不能当精确值；</li><li><strong>最小关切效应量（SESOI）</strong>：换一个问法——&quot;多大的效应才有实际意义？&quot;按这个值规划，检验力不足时你错过的都是&quot;不重要的效应&quot;。这是最稳健的思路。</li></ol>
+<p><strong>社科的现实校准</strong>：心理学效应量的大规模重复研究给出的中位数在 r≈0.15–0.20 / d≈0.35 附近——按 Cohen 的&quot;中等效应&quot;（d=0.5）规划，多数真实研究都会检验力不足。<strong>宁可按小效应规划。</strong></p>
+<h2>常用场景速算锚点</h2>
+<p>（α=0.05 双侧，power=0.80）</p>
+<table><thead><tr><th>分析</th><th>效应量</th><th>所需 n</th></tr></thead><tbody><tr><td>两组 t 检验</td><td>d=0.5</td><td>每组 64</td></tr><tr><td>两组 t 检验</td><td>d=0.2</td><td>每组 394</td></tr><tr><td>相关</td><td>r=0.3</td><td>84</td></tr><tr><td>相关</td><td>r=0.1</td><td>782</td></tr><tr><td>多元回归增量</td><td>f²=0.02（小）</td><td>400+</td></tr><tr><td>卡方 2×2</td><td>w=0.2</td><td>197</td></tr></tbody></table>
+<p>工具：G*Power（图形界面）、R 的 <code>pwr</code> 包；复杂模型（SEM、多水平、交互效应）用<strong>蒙特卡洛模拟</strong>——按预期参数生成数据反复拟合，数&quot;显著的比例&quot;，<code>simsem</code>/<code>simr</code> 包，或自己写循环（这是最通用、也最值得学的方法）。</p>
+<p><strong>交互效应特别提醒</strong>：检测交互所需样本量常是主效应的 4 倍以上。&quot;再顺便看看调节效应&quot;在多数样本量下是奢望，规划时要么为它买单，要么明确放弃。</p>
+<h2>调查场景的三个修正</h2>
+<p>实验室逻辑之外，调查抽样还要叠三层账：</p>
+<ol><li><strong>设计效应（deff）</strong>：整群抽样中同群个体相似，有效信息缩水。名义 n=2000、deff=2 时，有效样本量只有 1000。规划公式：所需 n × deff；</li><li><strong>回收与合格率</strong>：预计回收率 70%、质量筛查再去 8%，发放量 = 目标 n ÷ (0.70×0.92)；</li><li><strong>最小报告单元原则</strong>：样本量按&quot;最细分组&quot;规划。全国 3000 人够报全国，但要分 31 个省报，每省不足百人——比例估计的置信区间宽到失去意义。要么扩样、要么砍报告颗粒度、要么上小域估计，<strong>这个决定必须发生在设计阶段</strong>。</li></ol>
+<h2>把它变成研究流程的固定动作</h2>
+<ol><li>写研究计划时附一段&quot;样本量依据&quot;：目标分析、设定效应量及理由、α/power、计算结果（含工具与版本）；</li><li>效应量设定宁小勿大；有多个核心假设时按&quot;最费样本&quot;的那个规划；</li><li>报告论文时写明规划过程——这正在成为期刊的硬性要求（临床领域早已是，心理学在快速跟进）。</li></ol>
+<p>样本量规划十分钟就能做完，却能避免&quot;做完才发现白做&quot;的最贵事故。它是研究设计里性价比最高的十分钟。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A16.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">A16</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="A18.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">A18</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

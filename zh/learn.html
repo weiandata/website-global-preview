@@ -351,7 +351,7 @@ class Component extends DCLogic {
       if (!/^[MA]\d{2}$/.test(id)) return;
       el.style.cursor = 'pointer';
       el.setAttribute('title', '点击阅读全文');
-      el.addEventListener('click', function () { window.location.href = 'article.html?id=' + id; });
+      el.addEventListener('click', function () { window.location.href = 'read/' + id + '.html'; });
     });
   }
   componentWillUnmount() {

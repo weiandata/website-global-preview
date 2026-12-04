@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>IRT in R: Getting Started with the IRTC Package — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="R already has excellent IRT packages such as mirt and TAM, so why write our own? The answer is a real engineering pain point: once you have hundreds of thousand">
+<link rel="canonical" href="https://global.weiandata.com/read/A04">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A04">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A04">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A04">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A04">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="IRT in R: Getting Started with the IRTC Package">
+<meta property="og:description" content="R already has excellent IRT packages such as mirt and TAM, so why write our own? The answer is a real engineering pain point: once you have hundreds of thousand">
+<meta property="og:url" content="https://global.weiandata.com/read/A04">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "IRT in R: Getting Started with the IRTC Package", "description": "R already has excellent IRT packages such as mirt and TAM, so why write our own? The answer is a real engineering pain point: once you have hundreds of thousand", "url": "https://global.weiandata.com/read/A04", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="A04.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/A04.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/A04.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">In-Depth Column · A04</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">IRT in R: Getting Started with the IRTC Package</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>Why build yet another IRT package?</h2>
+<p>R already has excellent IRT packages such as mirt and TAM, so why write our own? The answer is a real engineering pain point: <strong>once you have hundreds of thousands or millions of respondents, hundreds of items, and a multidimensional model, conventional implementations hit a memory wall.</strong></p>
+<p>The E-step of IRT estimation (marginal maximum likelihood, MML) has to compute a posterior probability for &quot;every respondent × every quadrature node&quot;. With a million respondents and the integration grid of a multidimensional model, that intermediate matrix easily runs to hundreds of gigabytes — the problem is not that it is slow, it is that it simply doesn&#x27;t fit in memory. And large-scale literacy monitoring and national surveys operate at exactly that scale.</p>
+<p>IRTC was designed for this: <strong>a self-contained MML estimation engine with a C++ core (Rcpp/RcppArmadillo) and systematic performance engineering for large datasets.</strong> It is published on CRAN under the GPL (≥ 2) licence, the source code is public on GitHub, and it comes with a comprehensive automated test suite and manuals in Chinese and English.</p>
+<p>First, a word on where it fits, so you can decide whether to read on:</p>
+<ul><li><strong>Routine analyses with thousands or tens of thousands of respondents</strong>: mirt is an excellent choice — plenty of documentation, a mature ecosystem, no need to switch.</li><li><strong>Hundreds of thousands of respondents or more, memory warnings, or multidimensional models on a million cases on an ordinary workstation</strong>: IRTC was built for you.</li></ul>
+<h2>What it can do</h2>
+<p><strong>Models</strong>: Rasch/1PL, 2PL, PCM, RSM, GPCM — the main models for dichotomous and polytomous items; unidimensional and between-item multidimensional structures; latent regression (background variables in the model), multiple-group analysis, case weights, and EAP estimates of individual ability. That list covers the vast majority of modelling needs in large-scale assessment.</p>
+<p><strong>Performance design</strong> (this is what sets it apart):</p>
+<ol><li><strong>Multithreaded E-step</strong>: the work is naturally parallel across respondents, so more cores mean more speed.</li><li><strong>Streaming posterior computation</strong>: respondents are processed in blocks and each block&#x27;s posterior is used and discarded at once — <strong>the full &quot;respondents × nodes&quot; matrix is never stored</strong>. Memory use becomes proportional to block size instead of sample size, which is what lets a million cases run on an ordinary workstation.</li><li><strong>Dimension decomposition</strong>: with between-item multidimensional structures, high-dimensional integrals are broken down into lower-dimensional ones, so the number of nodes doesn&#x27;t explode exponentially with the number of dimensions.</li><li><strong>Analytic gradients + a hybrid Newton M-step</strong>: fewer, more stable iterations.</li><li><strong>Automatic engine routing</strong>: in <code>auto</code> mode the package chooses between the grid path (conventional) and the streaming path (large scale) according to the size of the data, and records why.</li></ol>
+<p><strong>Safeguards</strong>: optional pruning of quadrature nodes speeds things up, and when it is used, the approximation error is checked empirically, layer by layer, and reported. By default the exact path is used — <strong>acceleration never silently changes the statistical target.</strong> That is a rule we set ourselves.</p>
+<h2>Up and running in ten minutes</h2>
+<pre><code># Install from CRAN
+install.packages(&quot;IRTC&quot;)
+library(IRTC)
+
+# Example data shipped with the package: a respondent × item 0/1 response matrix
+data(data.sim.rasch)
+
+# Fit the model; you can also pass a data file path (CSV, Excel, SPSS)
+mod &lt;- irtc(data.sim.rasch, model = &quot;1PL&quot;)
+
+plain_summary(mod)          # Plain-language summary of the results
+irtc_param_table(mod)       # Item parameter table
+irtc_person_table(mod)      # Ability estimates with standard errors
+</code></pre>
+<p>For statisticians, the full interface is available — for example, a polytomous model with sampling weights, latent regression, and multithreading:</p>
+<pre><code>mod &lt;- irtc.mml.2pl(resp,
+                    irtmodel = &quot;GPCM&quot;,
+                    pweights = w,                  # Sampling weights
+                    formulaY = ~ region + gender,  # Background variables (latent regression)
+                    dataY    = background,
+                    method   = &quot;auto&quot;,             # Chooses grid or streaming by data size
+                    control  = list(n_threads = 2))
+summary(mod)
+irtc_itemfit(mod)
+</code></pre>
+<p>(Functions and arguments follow the package documentation on CRAN, which also includes the full manual and copy-paste example scripts. IRTC requires R ≥ 3.5.0.)</p>
+<h2>A tip for practice: start small, then scale up</h2>
+<p>Whatever package you use, the right way to approach large-scale modelling is to <strong>draw a subsample of 10,000–50,000 respondents first, sort out the model specification, item diagnostics, and convergence problems on it, and only run the full dataset once the approach is settled.</strong> A full run can take several hours; on a subsample you iterate in minutes, and the project timeline can differ by an order of magnitude. At conventional scales IRTC&#x27;s results agree with established implementations (this is part of its automated tests), so you are free to use whichever package you like for the subsample.</p>
+<h2>Open source, feedback, and what&#x27;s next</h2>
+<p>The source code is public on GitHub, and bug reports and feature requests are welcome in its Issues section — real requirements from large-scale assessment are the most valuable input we can get. Plans include more model types and diagnostic tools; the roadmap is in the repository.</p>
+<p>The package also sums up WEIAN DATA&#x27;s technical approach: <strong>understand the measurement methods, turn them into production-grade tools, and pass both engineering and statistical scrutiny.</strong> If your organisation faces modelling challenges with large-scale assessment data — whether or not you use this package — we would be glad to talk.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A03.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">A03</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="A05.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">A05</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>
