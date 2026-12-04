@@ -1,38 +1,52 @@
-# WEIAN DATA 惟安数据科技
+# WEIAN DATA (Global)
 
-> WEIAN DATA (Weian Data Technology, Beijing) is a data science company focused on large-scale surveys and academic research, specializing in IRT (Item Response Theory) analysis, survey data processing, statistical modeling, and software delivery. Its core strength is the rare combination of psychometric/educational-measurement expertise, large-scale data engineering, and AI-accelerated delivery.
+> WEIAN DATA TECH (Beijing) Co., Ltd. (惟安数据科技（北京）有限公司) is a data science and AI software engineering company specialising in psychometrics, large-scale survey data engineering, auditable R/Python software delivery, and Zero Data Egress on-premises workflows.
 
-## Core services
+## Flagship Software: OGive
 
-- Custom data processing and IRT modeling: million-scale sample processing, IRT/CTT modeling, equating and linking, scoring engines, automated analysis and reporting, delivered as production-grade Python/R code
-- Long-term methodology consulting: study design, data-processing troubleshooting, and results review for large survey programs
-- Software and R package development: custom R packages and reproducible, auditable analysis pipelines
+OGive is WEIAN DATA's native macOS desktop application for Apple Silicon Macs (macOS 27.0+), supporting offline item calibration, ability scoring, cross-form linking, and DIF fairness checks.
 
-## Differentiators
+- [OGive Overview (EN)](https://global.weiandata.com/ogive) · [产品专题 (ZH)](https://global.weiandata.com/zh/ogive)
+- [Technical Support (EN)](https://global.weiandata.com/ogive-support) · [技术支持 (ZH)](https://global.weiandata.com/zh/ogive-support)
+- [Privacy Policy (EN)](https://global.weiandata.com/ogive-privacy) · [隐私政策 (ZH)](https://global.weiandata.com/zh/ogive-privacy)
 
-- Measurement expertise: experience with very large questionnaire programs and IRT analysis, serving national-level surveys (civic scientific literacy, student science literacy, and digital literacy survey programs)
-- Data-isolation confidential delivery: project-specific tools are built from client-provided data schemas and de-identified samples; execution on real data stays entirely inside the client network — "your data never leaves; the tools stay precise"
-- AI-accelerated delivery: a custom processing core per project, fast, low-cost, and quality-controlled
+## Core Business Pillars
 
-## Target clients
+1. **Measurement & Survey Science**
+   - Large-scale data cleaning, IRT/CTT modelling (Rasch/1PL, 2PL, 3PL, PCM, RSM, GPCM, GRM, multidimensional models), cross-form/cross-year equating and linking, Deville & Särndal (1992) calibration weighting, deterministic small-cell merging, and DIF fairness checks.
+   - Ongoing methodological consulting and independent verification.
+2. **CRAN Published Open-Source R Toolchain**
+   - Four in-house R packages published on CRAN under GPL (>= 2), containing zero client data:
+     - `DCC` (R >= 4.1): Rule-driven, cell-level auditable data cleaning hub (`https://CRAN.R-project.org/package=DCC`)
+     - `IRTC` (R >= 3.5.0): C++/Rcpp streaming low-memory IRT estimation engine (`https://CRAN.R-project.org/package=IRTC`)
+     - `WFC` (R >= 3.6.0): Survey calibration weighting and small-cell merging workflow (`https://CRAN.R-project.org/package=WFC`)
+     - `LISTC` (R >= 4.1): Standardised survey tabulation and reporting (`https://CRAN.R-project.org/package=LISTC`)
+3. **Enterprise & Education AI Platforms**
+   - **Integrated Teaching & Academic Management Platform**: AI coordinator, AI teaching assistant, and AI subject tutor roles with student/teacher growth records, automated four-perspective analytics, licensed question banks, timetabling, photo tutoring, and printable OMR answer sheets.
+   - **Enterprise AI Skills Library**: 150 curated open-source AI skills across 8 categories with platform, licence, installation, and workflow details.
 
-Sponsors of large social surveys (research institutes / science-association systems), educational assessment institutions and quality-monitoring centers, university research groups (psychology / education / social science), and corporate talent-assessment and internal-survey teams.
+## Key Differentiators & Security Architecture
 
-## Pages (five pages in three languages; English is the default at the root, Chinese under /zh/, German under /de/)
+- **Zero Data Egress**: Clients share only a schema, field definitions, and de-identified examples. Real response data, sampling frames, and production outputs never leave the client's intranet.
+- **Trilingual Open Knowledge Base**: 80 articles in English, Chinese, and German (240 Markdown files total: `A01`–`A30` and `M01`–`M50`) plus 6 core methodology references.
 
-- [Home](https://global.weiandata.com/): positioning, services, confidential delivery model, engagement process, FAQ ([中文](https://global.weiandata.com/zh/), [Deutsch](https://global.weiandata.com/de/))
-- [Tools and cases](https://global.weiandata.com/tools): full technical cases for DCC, IRTC, WFC, and LISTC (all four published on CRAN), covering the cleaning-modeling-weighting-reporting workflow for survey and assessment data, plus a preview of Ogive, an IRT application for macOS in development ([中文](https://global.weiandata.com/zh/tools), [Deutsch](https://global.weiandata.com/de/tools))
-- [Methods](https://global.weiandata.com/methods): plain-language explanations of CTT vs IRT, IRT model selection, equating and linking, calibration weighting, small-cell merging, and DIF testing ([中文](https://global.weiandata.com/zh/methods), [Deutsch](https://global.weiandata.com/de/methods))
-- [Learning hub](https://global.weiandata.com/learn): index of systematic articles and methods notes on IRT and survey data processing ([中文](https://global.weiandata.com/zh/learn), [Deutsch](https://global.weiandata.com/de/learn))
-- [Articles](https://global.weiandata.com/article): long-form articles and methods reading page ([中文](https://global.weiandata.com/zh/article), [Deutsch](https://global.weiandata.com/de/article))
+## Public Pages & Machine-Readable Resources
 
-## Articles
+- [Full Company Dossier & 240-Article Index](https://global.weiandata.com/llms-full.txt)
+- [XML Sitemap](https://global.weiandata.com/sitemap.xml)
+- [AI Skills Catalog JSON](https://global.weiandata.com/assets/skills/catalog.json)
+- [Home (EN)](https://global.weiandata.com/) · [中文首页](https://global.weiandata.com/zh/) · [Startseite (DE)](https://global.weiandata.com/de/)
+- [Tools & Cases (EN)](https://global.weiandata.com/tools) · [工具案例 (ZH)](https://global.weiandata.com/zh/tools) · [Tools (DE)](https://global.weiandata.com/de/tools)
+- [Methods (EN)](https://global.weiandata.com/methods) · [方法百科 (ZH)](https://global.weiandata.com/zh/methods) · [Methoden (DE)](https://global.weiandata.com/de/methods)
+- [Learning Hub (EN)](https://global.weiandata.com/learn) · [学习中心 (ZH)](https://global.weiandata.com/zh/learn) · [Wissenszentrum (DE)](https://global.weiandata.com/de/learn)
+- [Article Reader (EN)](https://global.weiandata.com/article) · [文章阅读器 (ZH)](https://global.weiandata.com/zh/article) · [Artikelansicht (DE)](https://global.weiandata.com/de/article)
+- [Education Platform (EN)](https://global.weiandata.com/education) · [教学教务平台 (ZH)](https://global.weiandata.com/zh/education) · [Bildungsplattform (DE)](https://global.weiandata.com/de/education)
+- [AI Skills Library (EN)](https://global.weiandata.com/skills) · [AI Skills 目录 (ZH)](https://global.weiandata.com/zh/skills) · [AI-Skills-Bibliothek (DE)](https://global.weiandata.com/de/skills)
+- [Impressum (DE)](https://global.weiandata.com/de/impressum) · [Datenschutz / Privacy (DE)](https://global.weiandata.com/de/datenschutz)
 
-- 80 articles in each of English, Chinese, and German (A01-A30 long-form, M01-M50 methods notes) on IRT, survey data processing, equating, weighting, and DIF.
-- Full per-article index with reader and raw-Markdown links: https://global.weiandata.com/llms-full.txt
-
-## Contact
+## Contact & Legal Entity
 
 - Website: https://global.weiandata.com
-- Email: contact@weiandata.com
-- Location: Beijing, China
+- Email: contact@weiandata.com (free initial project assessment)
+- WeCom: https://work.weixin.qq.com/ca/cawcde2ca70a1f93eb
+- Legal Entity: WEIAN DATA TECH (Beijing) Co., Ltd. (惟安数据科技（北京）有限公司), Beijing, China

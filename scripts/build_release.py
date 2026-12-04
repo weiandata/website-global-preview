@@ -15,13 +15,18 @@ ROOT_FILES = (
     "_redirects",
     "404.html",
     "article.html",
+    "education.html",
     "index.html",
     "learn.html",
     "llms.txt",
     "llms-full.txt",
     "methods.html",
+    "ogive.html",
+    "ogive-privacy.html",
+    "ogive-support.html",
     "robots.txt",
     "sitemap.xml",
+    "skills.html",
     "support.js",
     "tools.html",
 )
@@ -55,6 +60,7 @@ def parse_args() -> argparse.Namespace:
 
 def public_files() -> list[Path]:
     files = [ROOT / relative for relative in ROOT_FILES]
+    files.append(ROOT / "assets/skills/catalog.json")
     files.extend((ROOT / "articles").glob("*.md"))
     files.extend((ROOT / "articles-en").glob("*.md"))
     files.extend((ROOT / "articles-de").glob("*.md"))

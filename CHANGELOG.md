@@ -7,6 +7,25 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- Sync full visual redesign (`assets/css/design.css`, `assets/js/site-design.js`)
+  and trilingual navigation bar across English (`/`), Chinese (`/zh/`), and
+  German (`/de/`) pages.
+- Publish the Integrated Teaching & Academic Management Platform
+  (`education.html`, `zh/education.html`, `de/education.html`) with interactive
+  question bank, role workflow, automated reporting, paper/OMR preview, and
+  device demos.
+- Publish the Enterprise AI Skills Library (`skills.html`, `zh/skills.html`,
+  `de/skills.html`, `assets/skills/catalog.json`) indexing 150 open-source AI
+  skills across 8 categories.
+- Publish the OGive macOS IRT software section (`ogive.html`,
+  `ogive-support.html`, `ogive-privacy.html` in English and under `zh/`).
+- Expand `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, and Schema.org
+  JSON-LD metadata across all pages for AI and search discovery while keeping
+  self-hosted fonts and GDPR/DDG legal pages (`de/impressum.html`,
+  `de/datenschutz.html`).
+
 ### Fixed
 
 - Polish the article translations for native readers. All 80 English articles

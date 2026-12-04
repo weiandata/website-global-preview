@@ -4,96 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="../assets/css/mobile.css">
-<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
-<title>Artikel — WEIAN Lernzentrum | WEIAN DATA</title>
-<meta name="description" content="Artikel aus dem WEIAN Lernzentrum: eine systematische, verständliche Einführung in IRT und die Aufbereitung von Daten aus großen Erhebungen.">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg?v=1b3ba34641">
+<title>Article — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="WEIAN Learning Hub articles: a systematic, plain-language guide to IRT and large-scale survey data processing.">
 <link rel="canonical" href="https://global.weiandata.com/de/article">
-<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/article">
 <link rel="alternate" hreflang="en" href="https://global.weiandata.com/article">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/article">
 <link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/article">
 <link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/article">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="WEIAN DATA">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://global.weiandata.com/de/article">
-<meta property="og:title" content="Artikel — WEIAN Lernzentrum | WEIAN DATA">
-<meta property="og:description" content="Artikel aus dem WEIAN Lernzentrum: eine systematische, verständliche Einführung in IRT und die Aufbereitung von Daten aus großen Erhebungen.">
-<meta property="og:image" content="https://global.weiandata.com/assets/images/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:locale" content="de_DE">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:locale:alternate" content="zh_CN">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Artikel — WEIAN Lernzentrum | WEIAN DATA">
-<meta name="twitter:description" content="Artikel aus dem WEIAN Lernzentrum: eine systematische, verständliche Einführung in IRT und die Aufbereitung von Daten aus großen Erhebungen.">
-<meta name="twitter:image" content="https://global.weiandata.com/assets/images/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://global.weiandata.com/de/article#webpage","url":"https://global.weiandata.com/de/article","name":"Artikel — WEIAN Lernzentrum | WEIAN DATA","description":"Artikel aus dem WEIAN Lernzentrum: eine systematische, verständliche Einführung in IRT und die Aufbereitung von Daten aus großen Erhebungen.","inLanguage":"de","isPartOf":{"@id":"https://global.weiandata.com/#website"},"about":{"@id":"https://global.weiandata.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://global.weiandata.com/de/"},{"@type":"ListItem","position":2,"name":"Artikel","item":"https://global.weiandata.com/de/article"}]}]}</script>
+<meta property="og:title" content="Article — WEIAN Learning Hub | WEIAN DATA">
+<meta property="og:description" content="WEIAN Learning Hub articles: a systematic, plain-language guide to IRT and large-scale survey data processing.">
+<meta property="og:url" content="https://global.weiandata.com/de/article">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "WEIAN Learning Hub Article Reader",
+  "url": "https://global.weiandata.com/de/article",
+  "inLanguage": "de",
+  "description": "Renders M01-M50 and A01-A30 English Markdown articles from articles-en/. Full title index and raw Markdown links are listed in llms-full.txt.",
+  "isPartOf": {"@type": "CollectionPage", "url": "https://global.weiandata.com/learn"},
+  "publisher": {"@type": "Organization", "@id": "https://global.weiandata.com/#organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}
+}
+</script>
 <script src="../support.js"></script>
-</head>
-<body>
+<link rel="stylesheet" href="../assets/css/design.css?v=d549d5e695"><script defer src="../assets/js/site-design.js?v=dd63f8372b"></script><link rel="stylesheet" href="../assets/css/reading.css?v=48ba5ed571"></head>
+<body class="wd-site wd-article-page">
 <x-dc>
 <helmet>
-<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
-<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-<script src="/assets/vendor/katex/katex.min.js"></script>
+<noscript></noscript>
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script src="../assets/vendor/katex/katex.min.js"></script>
 <style>
 html{scroll-behavior:smooth}
-body{margin:0;background:#FAF8F2;color:#1A1914;font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC",sans-serif;-webkit-font-smoothing:antialiased}
-::selection{background:#2440C8;color:#fff}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2440C8;outline-offset:2px}
-@keyframes ctaAttn{0%{box-shadow:0 0 0 0 rgba(36,64,200,.5);transform:scale(1)}45%{transform:scale(1.05)}100%{box-shadow:0 0 0 24px rgba(36,64,200,0);transform:scale(1)}}
-.art{font-size:15.5px;line-height:1.95;color:#2E2C24}
-.art h2{font-size:25px;font-weight:900;margin:46px 0 16px;letter-spacing:-.01em;color:#1A1914;line-height:1.4}
-.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#1A1914;line-height:1.5}
-.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#1A1914}
+body{margin:0;background:#FCFCFD;color:#111827;font-family:-apple-system,BlinkMacSystemFont,Inter,"PingFang SC","Noto Sans SC","Microsoft YaHei","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#2563EB;color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
 .art p{margin:0 0 16px}
 .art ul,.art ol{margin:0 0 18px;padding-left:24px}
 .art li{margin-bottom:8px}
-.art blockquote{margin:0 0 18px;border-left:3px solid #2440C8;background:#F3F0E6;padding:14px 20px;color:#4B4840;font-size:14.5px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
 .art blockquote p{margin:0 0 6px}
-.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F0E6;padding:2px 7px;font-size:.88em}
-.art pre{background:#1A1914;color:#F3F0E6;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
 .art pre code{background:none;padding:0;color:inherit}
-.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F0E6;text-align:center;overflow-x:auto;font-size:17px}
-.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13px;color:#4B4840}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:13px;color:#4B5563}
 .art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
-.art th,.art td{border:1px solid #DDD8CA;padding:8px 14px;text-align:left;vertical-align:top}
-.art th{background:#F3F0E6;font-weight:700}
-.art a{color:#2440C8}
-.art strong{color:#1A1914}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art a{color:#2563EB}
+.art strong{color:#111827}
 .art em{font-style:italic}
-.art hr{border:none;border-top:1px solid #DDD8CA;margin:36px 0}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
 </style>
 </helmet>
 
-<div style="min-height:100vh" data-screen-label="Article DE">
+<div style="min-height:100vh" data-screen-label="Article EN">
 
-  <header style="position:sticky;top:0;z-index:60;background:rgba(250,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1A1914">
-    <div style="max-width:1360px;margin:0 auto;padding:8px 40px;min-height:60px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px">
-      <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1A1914">
-        <svg viewBox="0 0 742 868" role="img" aria-label="WEIAN logo" style="height:32px;width:auto;display:block"><defs><linearGradient id="wlogoAE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2440C8"></stop><stop offset="1" stop-color="#5A73E8"></stop></linearGradient></defs><g transform="translate(85.5,782.5) scale(1,-1)"><g fill="#1A1914"><rect x="85.5" y="0" width="114" height="697"></rect><rect x="542.5" y="0" width="114" height="697"></rect></g><path d="M 599.5 697.0 C 599.5 292.7 142.5 404.3 142.5 0" fill="none" stroke="url(#wlogoAE)" stroke-width="114" stroke-linecap="butt"></path></g></svg>
-        <span style="font-weight:900;font-size:17px;letter-spacing:1px">WEIAN DATA</span>
-        <span style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:#8A857A;letter-spacing:2px">惟安数据科技</span>
-      </a>
-      <nav style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:18px;row-gap:8px;white-space:nowrap;font-size:13.5px;font-weight:500">
-        <a href="index.html" style="color:#1A1914;text-decoration:none" style-hover="color:#2440C8">Startseite</a>
-        <span style="width:1px;height:16px;background:#DDD8CA"></span>
-        <a href="tools.html" style="color:#1A1914;text-decoration:none;border:1px solid #1A1914;padding:6px 13px;transition:background .25s" style-hover="background:#F3F0E6">Werkzeuge</a>
-        <a href="methods.html" style="color:#1A1914;text-decoration:none;border:1px solid #1A1914;padding:6px 13px;transition:background .25s" style-hover="background:#F3F0E6">Methoden</a>
-        <a href="learn.html" style="color:#FAF8F2;background:#1A1914;text-decoration:none;padding:6px 13px;border:1px solid #1A1914" style-hover="background:#2440C8;border-color:#2440C8">Lernen</a>
-        <span data-lang-switch style="display:inline-flex;border:1px solid #2440C8;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:1px"><a href="../article.html" hreflang="en" lang="en" title="English" style="padding:6px 10px;text-decoration:none;color:#2440C8;transition:background .25s" style-hover="background:#E4E9FA">EN</a><a href="../zh/article.html" hreflang="zh-CN" lang="zh-CN" title="中文" style="border-left:1px solid #2440C8;padding:6px 10px;text-decoration:none;color:#2440C8;transition:background .25s" style-hover="background:#E4E9FA">中文</a><a href="../de/article.html" hreflang="de" lang="de" title="Deutsch" aria-current="page" style="border-left:1px solid #2440C8;padding:6px 10px;text-decoration:none;color:#FAF8F2;background:#2440C8">DE</a></span>
-        <a href="#contact" style="color:#fff;background:#2440C8;text-decoration:none;padding:8px 18px;font-weight:700" style-hover="background:#1A1914">Kontakt</a>
-      </nav>
-    </div>
-  </header>
+  <header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="index.html" aria-label="WEIAN DATA Startseite"><img src="../assets/images/favicon.svg?v=1b3ba34641" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement & Analytics</small></span></a>
+<div class="wd-nav" aria-label="Seitennavigation" role="navigation"><a href="index.html#srv">Leistungen</a><a href="tools.html">Tools</a><a href="methods.html">Methoden</a><a href="learn.html">Wissenszentrum</a><a href="education.html">Bildungsplattform</a><a href="../ogive.html" hreflang="en">OGive</a><a href="skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Sprachauswahl"><a data-lang-switch href="../article.html" lang="en">EN</a><a data-lang-switch href="../zh/article.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/article.html" lang="de" aria-current="page">DE</a></div><a class="wd-cta" href="#contact">Anfrage</a><details class="wd-menu"><summary>Menü</summary><div><a href="index.html#srv">Leistungen</a><a href="tools.html">Tools</a><a href="methods.html">Methoden</a><a href="learn.html">Wissenszentrum</a><a href="education.html">Bildungsplattform</a><a href="../ogive.html" hreflang="en">OGive</a><a href="skills.html">AI Skills</a></div></details></div></header>
 
   <!-- Article head -->
-  <section style="border-bottom:1px solid #1A1914;background-image:linear-gradient(#E8E4D4 1px,transparent 1px),linear-gradient(90deg,#E8E4D4 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
     <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#8A857A;margin-bottom:22px"><a href="index.html" style="color:#2440C8;text-decoration:none" style-hover="color:#1A1914">STARTSEITE</a> / <a href="learn.html" style="color:#2440C8;text-decoration:none" style-hover="color:#1A1914">LERNZENTRUM</a> / ARTIKEL</div>
-      <div data-art-badge style="display:inline-block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11px;letter-spacing:2px;color:#2440C8;border:1px solid #2440C8;padding:5px 12px;margin-bottom:20px">Wird geladen</div>
-      <h1 data-art-title style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Artikel wird geladen …</h1>
-      <div data-art-meta style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:1px;color:#8A857A"></div>
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="index.html" style="color:#1d4ed8;text-decoration:none" style-hover="color:#111827">HOME</a> / <a href="learn.html" style="color:#1d4ed8;text-decoration:none" style-hover="color:#111827">LEARNING HUB</a> / ARTICLE</div>
+      <div data-art-badge>Loading</div>
+      <h1 data-art-title style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Loading article…</h1>
+      <div data-art-meta style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:1px;color:#586579"></div>
     </div>
   </section>
 
@@ -101,94 +90,106 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #2440
   <section>
     <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
       <div data-art class="art">
-        <p style="color:#8A857A">Artikelinhalt wird geladen …</p>
+        <p style="color:#586579">Loading article content…</p>
       </div>
-      <div style="margin-top:40px;background:#F3F0E6;border-left:3px solid #2440C8;padding:16px 22px">
-        <p style="margin:0;font-size:12px;line-height:2;color:#4B4840"><b style="color:#1A1914">Urheberrecht</b>　Dieser Artikel ist ein Originalwerk der WEIAN DATA TECH (Beijing) Co., Ltd., verfasst von Ma Kunxiang und urheberrechtlich nach dem Urheberrechtsgesetz der Volksrepublik China geschützt. Vervielfältigung, Bearbeitung, Spiegelung oder kommerzielle Nutzung ohne schriftliche Genehmigung ist untersagt; beim privaten Teilen nennen Sie bitte den Autor und verlinken Sie auf diese Website. Lizenzanfragen: <a href="mailto:contact@weiandata.com" target="_top" style="color:#2440C8;text-decoration:none;border-bottom:1px solid #2440C8" style-hover="color:#1A1914;border-color:#1A1914">contact@weiandata.com</a></p>
+      <div class="reading-notice">
+        <p style="margin:0;font-size:12px;line-height:2;color:#475569"><b style="color:#111827">Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang, protected under the Copyright Law of the People's Republic of China. Reproduction, adaptation, mirroring, or commercial use without written permission is prohibited; for personal sharing, please credit the author and link back to this site. Licensing: <a href="mailto:contact@weiandata.com" target="_top" style="color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8" style-hover="color:#111827;border-color:#111827">contact@weiandata.com</a></p>
       </div>
-      <div style="margin-top:32px;border-top:1px solid #1A1914;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
-        <a data-prev href="#" style="display:block;text-decoration:none;color:#1A1914;border:1px solid #DDD8CA;padding:16px 20px;transition:border-color .25s,background .25s" style-hover="border-color:#2440C8;background:#F3F0E6">
-          <span style="display:block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#8A857A;margin-bottom:6px">← ZURÜCK</span>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a data-prev href="#" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;transition:border-color .25s,background .25s" style-hover="border-color:#1d4ed8;background:#eff4ff">
+          <span style="display:block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span>
           <span data-prev-label style="font-size:13.5px;font-weight:700;line-height:1.5"></span>
         </a>
-        <a href="learn.html" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;color:#2440C8;text-decoration:none;border-bottom:1px solid #2440C8;padding-bottom:2px;white-space:nowrap" style-hover="color:#1A1914;border-color:#1A1914">Zurück zum Lernzentrum</a>
-        <a data-next href="#" style="display:block;text-decoration:none;color:#1A1914;border:1px solid #DDD8CA;padding:16px 20px;text-align:right;transition:border-color .25s,background .25s" style-hover="border-color:#2440C8;background:#F3F0E6">
-          <span style="display:block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#8A857A;margin-bottom:6px">WEITER →</span>
+        <a href="learn.html" style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap" style-hover="color:#111827;border-color:#111827">Back to Learning Hub</a>
+        <a data-next href="#" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right;transition:border-color .25s,background .25s" style-hover="border-color:#1d4ed8;background:#eff4ff">
+          <span style="display:block;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span>
           <span data-next-label style="font-size:13.5px;font-weight:700;line-height:1.5"></span>
         </a>
       </div>
-      <div style="margin-top:18px;text-align:center;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;color:#A9A48F">Tipp: Mit den Tasten ← / → wechseln Sie zwischen Artikeln</div>
+      <div style="margin-top:18px;text-align:center;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;color:#94a3b8">Tip: use ← / → keys to move between articles</div>
     </div>
   </section>
 
   <!-- Light CTA -->
-  <section id="contact" style="background:#F3F0E6;border-top:1px solid #1A1914">
-    <div style="max-width:920px;margin:0 auto;padding:34px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
-      <span style="font-size:14px;color:#4B4840">Fragen nach der Lektüre, oder brauchen Sie Fachleute für Ihr Projekt? <b style="color:#1A1914">Die Ersteinschätzung ist kostenlos.</b></span>
-      <a href="mailto:contact@weiandata.com" target="_top" style="background:#2440C8;color:#FAF8F2;text-decoration:none;font-size:14px;font-weight:700;padding:11px 24px;transition:background .25s" style-hover="background:#1A1914">E-Mail schreiben →</a>
+  <section class="wd-contact-wrap wd-frame" id="contact">
+    <div class="wd-contact wd-contact-in-wrap">
+      <div class="wd-contact-head">
+        <div>
+          <p class="wd-label">PROJEKTANFRAGE</p>
+          <h2>Sprechen Sie mit uns über Ihr Projekt</h2>
+        </div>
+        <p>Die Ersteinschätzung ist kostenlos. Wählen Sie Ihren bevorzugten Kanal und schildern Sie uns Ihr Ziel, vorhandene Unterlagen sowie den gewünschten Zeitplan.</p>
+      </div>
+      <div class="wd-contact-channels">
+        <div class="wd-channel">
+          <div class="wd-channel-top">
+            <h3>WeCom</h3>
+            <span class="wd-channel-badge is-primary">Schnellste Antwort</span>
+          </div>
+          <div class="wd-wecom-layout">
+            <a class="wd-wecom-qr" aria-haspopup="dialog" aria-label="Enlarge WeCom QR code" href="../assets/images/wecom-contact.png"><img src="../assets/images/wecom-contact.png" width="132" height="133" alt="WeCom contact QR code"></a>
+            <div class="wd-wecom-info">
+              <p>Tippen Sie unten, um unseren WeCom-Kontakt hinzuzufügen, oder scannen Sie am Desktop den QR-Code.</p>
+              <a class="wd-wecom-btn" href="https://work.weixin.qq.com/ca/cawcde2ca70a1f93eb" target="_blank" rel="noopener noreferrer">WeCom hinzufügen →</a>
+            </div>
+          </div>
+        </div>
+        <div class="wd-channel">
+          <div class="wd-channel-top">
+            <h3>E-Mail</h3>
+            <span class="wd-channel-badge">Detailed brief</span>
+          </div>
+          <p class="wd-channel-desc">Copy our address directly or choose a topic below to draft a structured project enquiry.</p>
+          <div class="wd-email-box">
+            <a class="wd-email" href="mailto:contact@weiandata.com">contact@weiandata.com</a>
+            <button type="button" class="wd-copy-email" data-email="contact@weiandata.com">Kopieren</button>
+          </div>
+          <div class="wd-mail-row">
+            <select class="wd-topic" aria-label="What would you like to discuss?"><option>Measurement and analysis</option><option selected>Methods advice</option><option>Custom analysis tools</option><option>AI for education</option><option>Enterprise Skills</option></select>
+            <a class="wd-mail-btn wd-mail" href="mailto:contact@weiandata.com">Draft enquiry</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <footer style="background:#FAF8F2;border-top:1px solid #1A1914">
-    <div style="max-width:1280px;margin:0 auto;padding:26px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;color:#8A857A">
-      <span>WEIAN DATA TECH (Beijing) Co., Ltd. · Alle Artikel sind Originalwerke; Vervielfältigung ohne Genehmigung untersagt</span>
-      <span><a href="index.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Startseite</a> · <a href="tools.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Werkzeuge &amp; Fallstudien</a> · <a href="methods.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Methoden</a> · <a href="learn.html" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Lernzentrum</a> · <a href="https://skills.weiandata.com" target="_blank" rel="noopener" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">AI Skills ↗</a></span>
-      <span><a href="impressum.html" lang="de" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Impressum</a> · <a href="datenschutz.html" lang="de" style="color:#8A857A;text-decoration:none" style-hover="color:#2440C8">Datenschutz</a> · © 2026 · Alle Rechte vorbehalten</span>
-    </div>
-  </footer>
+  <footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html" hreflang="en">OGive product guide (中文)</a><a href="index.html">Home</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></footer>
 
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   componentDidMount() {
-    this.MT = ["Was IRT überhaupt ist – erklärt mit Prüfungen und der Personenwaage", "Die Tücken des Summenwerts", "Items haben Charakter: Schwierigkeit und Trennschärfe", "Das Unsichtbare messen: Wie die Fähigkeit (θ) geschätzt wird", "Wie sich IRT von gewöhnlicher Auswertung unterscheidet", "Das Familienporträt der IRT: 1PL, 2PL, 3PL, GRM", "Warum wir IRT nutzen: eine Antwort aus Geschäftssicht", "Die typische Kurve: die ICC", "Was es bedeutet, wenn sich die Kurve nach links oder rechts verschiebt", "Steil oder flach: Trennschärfe im Diagramm", "Die Kurve, die nicht bei null beginnt: der Rateparameter c", "Iteminformation: Wo ein Item am besten misst", "Testinformation: Wen Ihr Test gut misst", "Was −3 bis +3 auf der Fähigkeitsskala bedeutet", "Die Wright Map: Personen und Items auf einem Maßstab", "Was eine latente Variable ist", "Eindimensional oder mehrdimensional", "Lokale Unabhängigkeit: Warum Items sich nicht absprechen dürfen", "Parameterschätzung: Wie die Maschine „rät“", "Likelihood und Maximum Likelihood", "Standardfehler: die Unsicherheit hinter jeder Schätzung", "Modellgüte: Passen Modell und Daten zusammen?", "DIF: Ist ein Item für alle Gruppen fair?", "Das neue Gesicht der Reliabilität in der IRT", "Spickzettel: θ, a, b, c, ICC, TIF, IIF", "Die drei Superkräfte der IRT, je in einem Satz", "Die unterschätzte Stärke: Items und Personen lassen sich trennen", "CAT: Tests, die sich an Sie anpassen", "Die Annahmen hinter der IRT", "Stichprobengröße: der Appetit der IRT", "Wann man IRT nicht verwenden sollte: eine ehrliche Checkliste", "Welchen Computer man für IRT braucht", "Was R ist und warum IRT-Leute es nutzen", "Geht es ohne Programmieren? Grafische Oberflächen für IRT", "Gängige R-Pakete: mirt, ltm, TAM", "Ein Standardablauf für IRT-Analysen (ohne Code)", "Wie Ihre Daten aussehen müssen", "Fehlend, unbrauchbar, unaufmerksam: Umgang mit unsauberen Daten", "Eine Parametertabelle lesen: welche Spalten zuerst", "Ein Item nach Schwierigkeit b und Trennschärfe a beurteilen", "Schlechte Items aussortieren", "Ergebnisberichte: θ in verständliche Sprache übersetzen", "Fragebögen kürzen, ohne an Präzision zu verlieren", "Itembanken: Durchgänge vergleichbar machen", "IRT-Ergebnisse für Vorgesetzte und Kunden ohne Fachhintergrund erklären", "Negative Trennschärfe? Die wahrscheinlichen Ursachen", "Schlechter Modellfit: eine Checkliste mit kühlem Kopf", "Ergebnisse vs. gesunder Menschenverstand: Wem man trauen sollte", "Ausreißende Parameterschätzungen: Was sie bedeuten", "Nachwort: Was Sie nach 50 Artikeln können"];
-    this.AT = ["Was ist IRT: vom Summenwert zur latenten Variable", "Bereinigung großer Fragebogendaten: der gesamte Ablauf und typische Fallen", "Professionelle Analyse, ohne dass sensible Daten Ihr Haus verlassen", "IRT mit R: Einstieg in das Paket IRTC", "CTT und IRT im gründlichen Vergleich: Wann IRT notwendig wird", "Stichprobengewichte komplett: Designgewichte, Nonresponse-Anpassung, Kalibrierung", "Reliabilität und Validität: ein vollständiges Rahmenwerk der Evidenz", "Skalenentwicklung von Anfang bis Ende: von der Konstruktdefinition zum Einsatz", "Das Rasch-Modell: Messphilosophie und Praxis", "Mehrstufige Modelle: die Wahl zwischen PCM, RSM und GPCM", "Latente Regression: Wie Hintergrundvariablen in IRT-Modelle eingehen", "EAP, MLE, WLE: drei Fähigkeitsschätzer und ihre Unterschiede", "Equating und Linking: Werte aus verschiedenen Testformen vergleichbar machen", "DIF-Erkennung: Qualitätsprüfung für faire Tests", "Fehlende Daten: vom Fallausschluss zur multiplen Imputation", "Unaufmerksames Antworten erkennen: Methodenüberblick mit Praxistipps", "Stichprobenplanung und statistische Power", "IRT-Schätzung im Millionenmaßstab: technische Antworten auf Speicher- und Laufzeitprobleme", "Mehrdimensionale IRT: Wann man sie braucht und wie man modelliert", "Standard Setting: Angoff, Bookmark und andere Verfahren für Grenzwerte", "Ein Qualitätssicherungssystem für Umfragedaten: vom Design bis zur Veröffentlichung", "R-Paketentwicklung von null bis zur Veröffentlichung: Wie ein Statistikwerkzeug entsteht", "Ein reproduzierbarer Forschungsablauf: R + Git + automatisierte Tests", "Kalibrierungsgewichtung: die Mathematik der Anpassung von Stichprobe an Grundgesamtheit", "Dünn besetzte Zellen zusammenlegen: robuste Tabellierung abgestufter Anteile", "Methodik für Kompetenzerhebungen: Fähigkeit ist nicht „Anzahl richtiger Antworten“", "Leitfaden für Auftraggeber: Zusammenarbeit mit einem externen Datenanalyse-Team", "Warum man Statistiksoftware vertrauen kann: automatisierte Tests und ehrliches Scheitern", "Computeradaptives Testen: Prinzipien, Itembanken und Voraussetzungen", "Vom Fragebogen zum Bericht: der ganze Weg einer großen Erhebungsanalyse"];
-    this.ATH = ["IRT-Grundlagen", "Datenaufbereitung", "Zusammenarbeit", "Engineering", "IRT-Grundlagen", "Erhebungsstatistik", "Skalen", "Skalen", "IRT-Grundlagen", "IRT-Grundlagen", "IRT-Grundlagen", "IRT-Grundlagen", "Testpraxis", "Testpraxis", "Datenaufbereitung", "Datenaufbereitung", "Erhebungsstatistik", "Engineering", "IRT-Grundlagen", "Testpraxis", "Datenaufbereitung", "Engineering", "Engineering", "Erhebungsstatistik", "Erhebungsstatistik", "Testpraxis", "Zusammenarbeit", "Engineering", "Testpraxis", "Zusammenarbeit"];
+    this.MT = ['What IRT even is — explained with exams and bathroom scales', 'The pitfalls of total scores', 'Items have personalities: difficulty and discrimination', 'Measuring the invisible: how ability (θ) is estimated', 'How IRT differs from ordinary scoring', 'The IRT family portrait: 1PL, 2PL, 3PL, GRM', 'Why we use IRT: a business answer', 'The signature curve: the ICC', 'What curve shifts left and right mean', 'Steep vs. flat: discrimination on the chart', 'The curve that can\u2019t get up: guessing parameter c', 'Item information: where an item works best', 'Test information: who your test measures well', 'What \u22123 to +3 means on the ability scale', 'The Wright map: people and items on one ruler', 'What a latent variable is', 'Unidimensional vs. multidimensional', 'Local independence: why items can\u2019t collude', 'Parameter estimation: how the machine \u201cguesses\u201d', 'Likelihood and maximum likelihood', 'Standard errors: the margin behind every estimate', 'Goodness of fit: do model and data get along', 'DIF: is an item fair to different groups', 'Reliability\u2019s new face in IRT', 'Cheat sheet: θ, a, b, c, ICC, TIF, IIF', 'IRT\u2019s three superpowers, one line each', 'The underrated strength: items and people can separate', 'CAT: tests that adapt to you', 'The assumptions behind IRT', 'Sample size: IRT\u2019s appetite', 'When not to use IRT: an honest checklist', 'What computer you need to run IRT', 'What is R, and why IRT people use it', 'Can you avoid coding? GUI options for IRT', 'Common R packages: mirt, ltm, TAM', 'A standard IRT analysis workflow (no code)', 'What your data must look like', 'Missing, junk, careless: handling dirty data', 'Reading a parameter table: which columns first', 'Judging an item by difficulty b and discrimination a', 'Picking out the bad items', 'Score reports: translating θ into plain language', 'Shortening questionnaires without losing precision', 'Item banks: making batches comparable', 'Explaining IRT results to non-technical bosses and clients', 'Negative discrimination? The likely causes', 'Model misfit: a calm checklist', 'Results vs. common sense: which to trust', 'Runaway parameter estimates: what they mean', 'Epilogue: what you can do after 50 articles'];
+    this.AT = ['What is IRT: from total scores to latent variables', 'Cleaning large-scale questionnaire data: the full pipeline and common traps', 'Professional analysis delivery where sensitive data never leaves', 'IRT in R: getting started with the IRTC package', 'CTT vs. IRT, compared thoroughly: when IRT becomes necessary', 'A complete guide to sampling weights: design weights, nonresponse adjustment, calibration', 'Reliability and validity: a complete evidence framework', 'Scale development end to end: from construct definition to formal administration', 'The Rasch model: measurement philosophy and practice', 'Polytomous models: choosing among PCM, RSM, and GPCM', 'Latent regression: how background variables enter IRT models', 'EAP, MLE, WLE: three ability estimators and how they differ', 'Equating and linking: making scores from different forms comparable', 'DIF detection: quality inspection for test fairness', 'Missing data: from deletion methods to multiple imputation', 'Detecting careless responding: a method inventory with practical advice', 'Sample size planning and statistical power', 'Million-scale IRT estimation: engineering answers to memory and speed', 'Multidimensional IRT: when you need it and how to model it', 'Standard setting: Angoff, Bookmark, and other cut-score methods', 'A quality-control system for survey data: from design to release', 'R package development from zero to release: the birth of a statistical tool', 'A reproducible research workflow: R + Git + automated tests', 'Calibration weighting: the mathematics of matching sample to population', 'Merging sparse cells: robust tabulation of graded proportions', 'Methodology for literacy-style assessments', 'A client\u2019s guide to working with an external data-analysis team', 'Why trust statistical software: automated tests and honest failure', 'Computerized adaptive testing: principles, item banks, and prerequisites', 'From questionnaire to report: the full journey of a large survey analysis'];
+    this.ATH = ['IRT basics', 'Data processing', 'Working with us', 'Engineering', 'IRT basics', 'Survey statistics', 'Scales', 'Scales', 'IRT basics', 'IRT basics', 'IRT basics', 'IRT basics', 'Testing practice', 'Testing practice', 'Data processing', 'Data processing', 'Survey statistics', 'Engineering', 'IRT basics', 'Testing practice', 'Data processing', 'Engineering', 'Engineering', 'Survey statistics', 'Survey statistics', 'Testing practice', 'Working with us', 'Engineering', 'Testing practice', 'Working with us'];
     var m = /[?&]id=([MA]\d{2})/.exec(window.location.search || '');
     this.id = m ? m[1] : 'M01';
     this.loadArticle();
     this.setupKeys();
-    this.setupCtaFeedback();
   }
   componentWillUnmount() {
     if (this.onKey) document.removeEventListener('keydown', this.onKey);
-    if (this.onCtaClick) document.removeEventListener('click', this.onCtaClick);
-  }
-  setupCtaFeedback() {
-    this.onCtaClick = function (e) {
-      var t = e.target;
-      while (t && t.getAttribute && !(t.tagName === 'A' && t.getAttribute('href') === '#contact')) t = t.parentNode;
-      if (!t || !t.getAttribute) return;
-      var mail = document.querySelector('#contact a[href^="mailto"]');
-      if (!mail) return;
-      setTimeout(function () {
-        mail.style.animation = 'none';
-        void mail.offsetWidth;
-        mail.style.animation = 'ctaAttn .85s cubic-bezier(.2,.7,.2,1) 2';
-      }, 380);
-    };
-    document.addEventListener('click', this.onCtaClick);
   }
 
   moduleName(n) {
-    if (n <= 7) return 'Modul 1 · Grundlagen';
-    if (n <= 15) return 'Modul 2 · Diagramme lesen';
-    if (n <= 25) return 'Modul 3 · Fachbegriffe';
-    if (n <= 31) return 'Modul 4 · Stärken & Grenzen';
-    if (n <= 38) return 'Modul 5 · In der Praxis';
-    if (n <= 45) return 'Modul 6 · Ergebnisse nutzen';
-    if (n <= 49) return 'Modul 7 · Fehlersuche';
-    return 'Modul 8 · Nachwort';
+    if (n <= 7) return 'Module 1 · Basics';
+    if (n <= 15) return 'Module 2 · Reading charts';
+    if (n <= 25) return 'Module 3 · Terminology';
+    if (n <= 31) return 'Module 4 · Strengths & limits';
+    if (n <= 38) return 'Module 5 · In practice';
+    if (n <= 45) return 'Module 6 · Using results';
+    if (n <= 49) return 'Module 7 · Troubleshooting';
+    return 'Module 8 · Epilogue';
   }
 
   info(id) {
     var kind = id.charAt(0);
     var n = parseInt(id.slice(1), 10);
     if (kind === 'M') {
-      return { title: this.MT[n - 1] || id, badge: 'EINSTEIGERREIHE · ' + this.moduleName(n) + ' · Nr. ' + (n < 10 ? '0' + n : n) + ' von 50' };
+      return { title: this.MT[n - 1] || id, badge: 'BEGINNER GUIDE · ' + this.moduleName(n) + ' · No. ' + (n < 10 ? '0' + n : n) + ' of 50' };
     }
-    return { title: this.AT[n - 1] || id, badge: 'VERTIEFUNGSREIHE · ' + id + ' · ' + (this.ATH[n - 1] || '') };
+    return { title: this.AT[n - 1] || id, badge: 'IN-DEPTH SERIES · ' + id + ' · ' + (this.ATH[n - 1] || '') };
   }
 
   neighbor(id, d) {
@@ -207,17 +208,15 @@ class Component extends DCLogic {
     var titleEl = document.querySelector('[data-art-title]');
     if (badge) badge.textContent = meta.badge;
     if (titleEl) titleEl.textContent = meta.title;
-    document.title = meta.title + ' — WEIAN Lernzentrum';
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lang-switch] a'), function (a) {
-      a.setAttribute('href', a.getAttribute('href').split('?')[0] + '?id=' + id);
-    });
+    document.title = meta.title + ' — WEIAN Learning Hub';
+    var cn = document.querySelector('[data-cn-link]');
+    if (cn) cn.href = '../article.html?id=' + id;
     var _base = 'https://global.weiandata.com/';
     var _setHref = function (sel, url) { var el = document.querySelector(sel); if (el) el.setAttribute('href', url); };
-    _setHref('link[rel="canonical"]', _base + 'de/article?id=' + id);
-    _setHref('link[hreflang="zh-CN"]', _base + 'zh/article?id=' + id);
-    _setHref('link[hreflang="en"]', _base + 'article?id=' + id);
-    _setHref('link[hreflang="de"]', _base + 'de/article?id=' + id);
-    _setHref('link[hreflang="x-default"]', _base + 'article?id=' + id);
+    _setHref('link[rel="canonical"]', _base + 'en/article.html?id=' + id);
+    _setHref('link[hreflang="zh-CN"]', _base + 'article.html?id=' + id);
+    _setHref('link[hreflang="en"]', _base + 'en/article.html?id=' + id);
+    _setHref('link[hreflang="x-default"]', _base + 'article.html?id=' + id);
     var pid = this.neighbor(id, -1), nid = this.neighbor(id, 1);
     var prevA = document.querySelector('[data-prev]'), nextA = document.querySelector('[data-next]');
     if (prevA) {
@@ -235,7 +234,7 @@ class Component extends DCLogic {
       self.render(src, meta);
     }).catch(function () {
       var host = document.querySelector('[data-art]');
-      if (host) host.innerHTML = '<p>Der Artikel konnte nicht geladen werden. Bitte <a href="learn.html">kehren Sie zum Lernzentrum zurück</a> und versuchen Sie es erneut.</p>';
+      if (host) host.innerHTML = '<p>Failed to load the article. Please <a href="learn.html">return to the Learning Hub</a> and try again.</p>';
     });
   }
 
@@ -246,7 +245,7 @@ class Component extends DCLogic {
       var t = h1m[1].replace(/^[AM]?\d{1,2}\s*[·:：.、_-]\s*/, '').trim();
       var titleEl = document.querySelector('[data-art-title]');
       if (titleEl && t) titleEl.textContent = t;
-      document.title = (t || meta.title) + ' — WEIAN Lernzentrum';
+      document.title = (t || meta.title) + ' — WEIAN Learning Hub';
       src = src.replace(h1m[0], '');
     }
     /* Internal editorial notes appear only in the leading blockquote of A-series
@@ -262,9 +261,9 @@ class Component extends DCLogic {
       lines.splice(i, j - i);
       src = lines.join('\n');
     }
-    var words = (src.replace(/[#>*`\-]/g, '').match(/[A-Za-zÄÖÜäöüß']+/g) || []).length;
+    var words = (src.replace(/[#>*`\-]/g, '').match(/[A-Za-z']+/g) || []).length;
     var metaEl = document.querySelector('[data-art-meta]');
-    if (metaEl) metaEl.textContent = '~' + (Math.round(words / 100) * 100) + ' Wörter · etwa ' + Math.max(2, Math.round(words / 220)) + ' Min. Lesezeit';
+    if (metaEl) metaEl.textContent = '~' + (Math.round(words / 100) * 100) + ' words · about ' + Math.max(2, Math.round(words / 220)) + ' min read';
     var host = document.querySelector('[data-art]');
     if (host) host.innerHTML = this.mdToHtml(src);
     this.renderMath(0);

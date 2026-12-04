@@ -45,6 +45,9 @@ manager, or repository-level runtime dependency.
 | [Methods](methods.html)        | [Methods](zh/methods.html)        | [Methods](de/methods.html)        |
 | [Learning hub](learn.html)     | [Learning hub](zh/learn.html)     | [Learning hub](de/learn.html)     |
 | [Article reader](article.html) | [Article reader](zh/article.html) | [Article reader](de/article.html) |
+| [Education platform](education.html) | [Education platform](zh/education.html) | [Education platform](de/education.html) |
+| [AI Skills library](skills.html) | [AI Skills library](zh/skills.html) | [AI Skills library](de/skills.html) |
+| [OGive](ogive.html)            | [OGive](zh/ogive.html)            | —                                 |
 
 ## Local Preview
 
@@ -96,9 +99,9 @@ branch, verification, and rollback settings.
 ## SEO and Discovery
 
 - `robots.txt` publishes the production sitemap location.
-- `sitemap.xml` lists the five normalized routes in all three languages (English at the root, Chinese under `/zh/`, German under `/de/`).
-- `llms.txt` describes the company and public website sections.
-- Every HTML page declares a canonical URL on `global.weiandata.com`.
+- `sitemap.xml` lists the trilingual public routes (English at the root, Chinese under `/zh/`, German under `/de/`), bilingual OGive pages, and all 240 article URLs.
+- `llms.txt` and `llms-full.txt` describe the company, products, and full 240-article index.
+- Every HTML page declares a canonical URL on `global.weiandata.com` and Schema.org JSON-LD metadata.
 
 Update these files together whenever a public route changes.
 
