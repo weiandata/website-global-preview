@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>Building an R Package from Scratch to Release: How a Statistical Tool Is Born — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="Every piece of analysis code you&#x27;ve written that you&#x27;ll &quot;use again next time&quot; faces the same three possible fates: rotting in some project folder; being copied ">
+<link rel="canonical" href="https://global.weiandata.com/read/A22">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A22">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A22">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A22">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A22">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Building an R Package from Scratch to Release: How a Statistical Tool Is Born">
+<meta property="og:description" content="Every piece of analysis code you&#x27;ve written that you&#x27;ll &quot;use again next time&quot; faces the same three possible fates: rotting in some project folder; being copied ">
+<meta property="og:url" content="https://global.weiandata.com/read/A22">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Building an R Package from Scratch to Release: How a Statistical Tool Is Born", "description": "Every piece of analysis code you've written that you'll \"use again next time\" faces the same three possible fates: rotting in some project folder; being copied ", "url": "https://global.weiandata.com/read/A22", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="A22.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/A22.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/A22.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">In-Depth Column · A22</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Building an R Package from Scratch to Release: How a Statistical Tool Is Born</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>Why researchers should know how to write packages</h2>
+<p>Every piece of analysis code you&#x27;ve written that you&#x27;ll &quot;use again next time&quot; faces the same three possible fates: rotting in some project folder; being copied and pasted into seven slightly different variants; or being packaged into a documented, tested, installable tool.</p>
+<p>The third path costs less than most people think (modern tooling has automated all the mechanical work), and its returns compound: <strong>a package is the executable form of a research method</strong>. It makes your method installable, verifiable, and citable, and it forces you to think your interface and assumptions through. Below is the complete route from nothing to release, with practical notes from open-sourcing our IRTC package.</p>
+<h2>Stage 1: Skeleton and a minimal working version (one afternoon)</h2>
+<pre><code>usethis::create_package(&quot;mytool&quot;)   # generate the standard skeleton
+usethis::use_mit_license()          # choose a licence
+usethis::use_git()                  # version control from day one
+</code></pre>
+<p>Move your functions into <code>R/</code>, write roxygen2 comments above each one (<code>@param</code>, <code>@return</code>, <code>@examples</code>, <code>@export</code>), and then:</p>
+<pre><code>devtools::document()   # comments → help pages
+devtools::load_all()   # load for debugging
+devtools::check()      # full check-up: aim for 0 errors, 0 warnings
+</code></pre>
+<p><code>check()</code> is a good teacher: fix whatever it complains about, and by the time you&#x27;re done you&#x27;ll understand how packages work. You need just one reference book throughout: Wickham&#x27;s <em>R Packages</em> (free online).</p>
+<h2>Stage 2: Make it trustworthy (the stage that decides success)</h2>
+<p><strong>Tests — the lifeline of statistical software.</strong> The frightening thing about statistical code is that when it computes something wrong, it doesn&#x27;t throw an error; it quietly returns a wrong number. Start with <code>usethis::use_testthat()</code>. Test strategies, in order of importance:</p>
+<ol><li><strong>Correctness anchors</strong>: compare against known answers (small examples worked by hand, textbook examples, results from mature software).</li><li><strong>Simulation recovery</strong>: generate data from known true parameters → estimate → assert that the bias is within tolerance (the gold-standard test for statistical methods).</li><li><strong>Edge cases and foolproofing</strong>: empty data, all missing, a single row, invalid arguments — each should produce <strong>a clear error message</strong>, not a mysterious crash.</li><li><strong>Regression tests</strong>: turn every bug you fix into a test, so you never fall into the same hole twice.</li></ol>
+<p>Rule of thumb: you pass only when there is at least as much test code as functional code. In IRTC&#x27;s automated tests, simulation recovery and cross-implementation comparisons make up the majority — that is where our confidence that &quot;the engine computes correctly&quot; comes from.</p>
+<p><strong>A philosophy of error messages.</strong> When the input is invalid, report the error at the point of failure in plain language (&quot;resp contains negative values; the response matrix must contain non-negative integers&quot;) rather than leaving users to dig through a 20-level call stack. <strong>Explicitly refuse</strong> anything outside the method&#x27;s limits, and never silently return dubious results — &quot;failing honestly&quot; is a virtue in statistical software.</p>
+<p><strong>Vignettes.</strong> Function documentation answers &quot;how do I call this?&quot;; a vignette answers &quot;in what situation, with what complete workflow, and how do I interpret the results?&quot; A good vignette often travels further than the package itself.</p>
+<h2>Stage 3: Performance (if your field needs it)</h2>
+<p>Squeeze everything out of R first: vectorise, avoid growing objects inside loops, use data.table. If that still isn&#x27;t enough, bring in Rcpp:</p>
+<pre><code>usethis::use_rcpp_armadillo()
+</code></pre>
+<p>Move the bottleneck functions (usually tight loops such as likelihood computations) down into C++ and keep only the interface in R. That is exactly IRTC&#x27;s architecture: the estimation engine is entirely C++ (including multithreading and streaming memory management), while users still work with ordinary R functions. <strong>The principle: profile before you optimise (the profvis package); optimising by gut feeling is wrong nine times out of ten.</strong></p>
+<h2>Stage 4: Release</h2>
+<p><strong>Releasing on GitHub (doable in a day)</strong>: push to a repository + a README (one paragraph explaining what problem it solves + the install command + a minimal example) + CI with GitHub Actions (<code>usethis::use_github_action(&quot;check-standard&quot;)</code>, automatic checks on several platforms). Users can then install it with <code>remotes::install_github()</code>. That is already a proper open-source release.</p>
+<p><strong>Submitting to CRAN (an optional next step)</strong>: the value lies in a trusted endorsement and the reach of <code>install.packages()</code>. The extra homework: policy compliance (time limits on running examples, not writing to the user&#x27;s disk, complete documentation), checks on several platforms (<code>devtools::check_win_devel()</code>, rhub), and a <code>cran-comments.md</code> cover letter. Submissions are reviewed by people, and being sent back the first time is normal — fix each point and resubmit. The right attitude: the reviewers are helping you reach release quality.</p>
+<p><strong>Citation and attribution</strong>: add an <code>inst/CITATION</code> file so that when users cite the package in papers, the authors and source come with it automatically — that is where the long-term payoff of an academic tool comes from.</p>
+<h2>Time budget for reference</h2>
+<p>A minimal working version: 1 day. A trustworthy version with tests and a vignette: 1–2 weeks (in spare time). Polishing to CRAN standard: another 1–2 weeks. Compared with developing the method itself, packaging costs next to nothing, yet it determines the method&#x27;s <strong>radius of survival</strong>: a script in a folder won&#x27;t outlive the project, while an open-source package with tests and documentation can live for many years.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A21.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">A21</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="A23.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">A23</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

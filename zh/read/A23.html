@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>可复现研究工作流：R + Git + 自动化测试的完整配方 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="&quot;三个月前的图表现在跑不出来了&quot;&quot;换了台电脑结果变了&quot;&quot;学生毕业了，没人知道这份数据怎么处理的&quot;——每个数据密集型团队都有这些故事。可复现性危机不只是学术伦理话题，它首先是工程债：不可复现的分析在被质疑、被审计、被交接的那一刻，价值归零。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/A23">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A23">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A23">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A23">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A23">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="可复现研究工作流：R + Git + 自动化测试的完整配方">
+<meta property="og:description" content="&quot;三个月前的图表现在跑不出来了&quot;&quot;换了台电脑结果变了&quot;&quot;学生毕业了，没人知道这份数据怎么处理的&quot;——每个数据密集型团队都有这些故事。可复现性危机不只是学术伦理话题，它首先是工程债：不可复现的分析在被质疑、被审计、被交接的那一刻，价值归零。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/A23">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "可复现研究工作流：R + Git + 自动化测试的完整配方", "description": "\"三个月前的图表现在跑不出来了\"\"换了台电脑结果变了\"\"学生毕业了，没人知道这份数据怎么处理的\"——每个数据密集型团队都有这些故事。可复现性危机不只是学术伦理话题，它首先是工程债：不可复现的分析在被质疑、被审计、被交接的那一刻，价值归零。", "url": "https://global.weiandata.com/zh/read/A23", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/A23.html" lang="en">EN</a><a data-lang-switch href="A23.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/A23.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">进阶专栏 · A23</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">可复现研究工作流：R + Git + 自动化测试的完整配方</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>一个行业的暗病</h2>
+<p>&quot;三个月前的图表现在跑不出来了&quot;&quot;换了台电脑结果变了&quot;&quot;学生毕业了，没人知道这份数据怎么处理的&quot;——每个数据密集型团队都有这些故事。可复现性危机不只是学术伦理话题，它首先是<strong>工程债</strong>：不可复现的分析在被质疑、被审计、被交接的那一刻，价值归零。</p>
+<p>好消息是解药便宜。以下按&quot;每一层解决一类事故&quot;的结构，给出完整配方。</p>
+<h2>第一层：脚本化——消灭手的痕迹</h2>
+<p><strong>事故类型</strong>：&quot;我记得当时在 Excel 里删过几行……&quot;</p>
+<p>铁律：<strong>原始数据只读冻结；从原始数据到最终图表之间，不允许任何手工步骤。</strong>所有清洗、变换、建模、绘图都是代码。检验标准：删掉全部中间文件，能用脚本完整重建。</p>
+<p>配套习惯：项目模板化目录（<code>data-raw/</code>（只读）、<code>R/</code>、<code>output/</code>），相对路径 + <code>here</code> 包（绝对路径是换电脑必死的原因）。</p>
+<h2>第二层：Git——给项目装时间机器</h2>
+<p><strong>事故类型</strong>：<code>分析_final_v3_真最终(修改版).R</code></p>
+<p>Git 解决&quot;版本考古&quot;：每个逻辑改动一次提交，任何历史状态可回溯。研究者用法可以极简——只要 <code>add / commit / push</code> 三个动作就收回 80% 的价值。配 GitHub/Gitee 私有仓库，同时解决备份与协作。</p>
+<p>提交纪律比工具更重要：提交信息写&quot;为什么改&quot;（&quot;修正权重截断阈值：原值导致 ESS 过低&quot;），三个月后的你是最大受益人。</p>
+<h2>第三层：锁定随机性与环境——消灭&quot;薛定谔的结果&quot;</h2>
+<p><strong>事故类型</strong>：&quot;同样的代码，他跑出来和我不一样。&quot;</p>
+<p>三个来源逐个锁死：</p>
+<ol><li><strong>随机数</strong>：一切随机步骤（抽样、插补、模拟、某些优化器）显式 <code>set.seed()</code>。并行计算的随机数是独立的坑：用 <code>RNGkind(&quot;L&#x27;Ecuyer-CMRG&quot;)</code> 或 future 框架的内建并行安全种子；</li><li><strong>包版本</strong>：<code>renv::init()</code> + <code>renv::snapshot()</code> 生成锁文件，新环境 <code>renv::restore()</code> 精确还原。R 包大版本改默认行为的事故真实存在（某些包的默认对照编码、聚合行为都变过）；</li><li><strong>系统环境</strong>：轻量做法是存档 <code>sessionInfo()</code>；重度需求（跨年审计、集群部署）用 Docker 容器把操作系统一起冻结。</li></ol>
+<h2>第四层：流水线化——让&quot;重跑全部&quot;成为一键操作</h2>
+<p><strong>事故类型</strong>：&quot;改了清洗规则，但忘了重跑后面哪几步……&quot;</p>
+<p>手工按顺序跑七个脚本，必然有一天顺序错、漏一步。解法是流水线工具：<strong>targets 包</strong>声明步骤间的依赖关系，改动任何上游，它自动识别并只重算受影响的下游。副产品是整个分析变成一张可视化的依赖图——这本身就是最好的流程文档。</p>
+<p>简化版替代：一个 <code>run_all.R</code> 主控脚本按序 source 全部步骤，虽无增量计算，但&quot;一键重演&quot;的底线达成了。</p>
+<h2>第五层：自动化测试——从&quot;能重跑&quot;到&quot;敢重跑&quot;</h2>
+<p><strong>事故类型</strong>：重构了函数，结果悄悄变了，没人发现。</p>
+<p>给&quot;必须成立的事实&quot;写断言（testthat 或轻量的 <code>stopifnot</code>）：</p>
+<ul><li>数据断言：样本量守恒、ID 唯一、权重和等于总体、比例落在 [0,1]；</li><li>结果锚点：核心表格与冻结版本一致（快照测试）；</li><li>函数单元测试：自写函数的已知输入输出对。</li></ul>
+<p>有了测试，&quot;大胆重构、放心重跑&quot;才成立。我们交付给客户的分析程序全部内置测试——程序要在我们看不见的环境里由非开发者运行（&quot;数据不出门&quot;模式的要求），测试就是质量的远程担保。</p>
+<h2>第六层：文字与代码同源——报告自动化</h2>
+<p><strong>事故类型</strong>：论文里的数字和代码输出对不上（手工转录错了）。</p>
+<p>Quarto/R Markdown 把叙述与计算写在同一文档：数字、表格、图全部由代码块生成，数据更新后重新渲染，全文数字自动刷新。<strong>报告里不存在手打的统计量</strong>，转录错误这个物种直接灭绝。</p>
+<h2>采纳路线图（别贪多）</h2>
+<ul><li>本周就做：第一层（脚本化）+ 第二层（Git）——成本最低、回报最大；</li><li>下个项目起：第三层（renv+种子）+ 第六层（Quarto）；</li><li>团队/长期项目：第四、五层（targets+测试）。</li></ul>
+<p>初期每个任务慢 20%，三个项目后由于返工锐减而净赚。可复现性不是道德负担，是<strong>给未来的自己和同事发的一份保险</strong>——而在我们这个行当，它已经是专业交付的入场券。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A22.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">A22</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="A24.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">A24</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

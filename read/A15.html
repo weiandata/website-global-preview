@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>Handling Missing Data: A Complete Map from Deletion to Multiple Imputation — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="Beginners clean missing data away like rubbish; professionals analyse missingness as information — who didn&#x27;t answer, what they didn&#x27;t answer, and why all have ">
+<link rel="canonical" href="https://global.weiandata.com/read/A15">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A15">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A15">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A15">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A15">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Handling Missing Data: A Complete Map from Deletion to Multiple Imputation">
+<meta property="og:description" content="Beginners clean missing data away like rubbish; professionals analyse missingness as information — who didn&#x27;t answer, what they didn&#x27;t answer, and why all have ">
+<meta property="og:url" content="https://global.weiandata.com/read/A15">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Handling Missing Data: A Complete Map from Deletion to Multiple Imputation", "description": "Beginners clean missing data away like rubbish; professionals analyse missingness as information — who didn't answer, what they didn't answer, and why all have ", "url": "https://global.weiandata.com/read/A15", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="A15.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/A15.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/A15.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">In-Depth Column · A15</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Handling Missing Data: A Complete Map from Deletion to Multiple Imputation</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>Missingness is information, not rubbish</h2>
+<p>Beginners clean missing data away like rubbish; professionals analyse missingness as <strong>information</strong> — who didn&#x27;t answer, what they didn&#x27;t answer, and why all have statistical structure. Choosing the wrong method almost always comes from not asking &quot;why is it missing?&quot; first.</p>
+<h2>Step 1: The three missing-data mechanisms (Rubin&#x27;s framework)</h2>
+<p><strong>MCAR (missing completely at random)</strong>: the probability of missingness is unrelated to anything (a page missing from the printed questionnaire). Any reasonable method is then unbiased, and deletion merely loses efficiency. Little&#x27;s MCAR test can be used, but a non-significant result ≠ proof of MCAR (a matter of statistical power); treat it as a reference only.</p>
+<p><strong>MAR (missing at random)</strong>: the probability of missingness depends on <strong>observed</strong> variables (older people answer fewer internet questions, and age is known). This is the working assumption of modern methods (MI, FIML). Note that MAR cannot be tested directly — it is an assumption about unobserved data, and can only be supported indirectly by analysing how missingness relates to observed variables.</p>
+<p><strong>MNAR (missing not at random)</strong>: the probability of missingness depends on the missing value itself (the higher the income, the more likely people refuse to report it). Every conventional method is biased here. The proper approach is sensitivity analysis (selection models / pattern-mixture models, or simply recomputing the conclusions under different extreme assumptions to see whether they hold).</p>
+<p><strong>Practical advice</strong>: make &quot;missing-data mechanism analysis&quot; a routine part of reporting — missing rates for each variable, a plot of missing-data patterns (<code>mice::md.pattern</code>, the naniar package), and a table relating missingness indicators to key observed variables. That one page gives your choice of method a defensible basis.</p>
+<h2>Step 2: The map of methods</h2>
+<p><strong>Deletion methods</strong>:</p>
+<ul><li>Listwise deletion: acceptable only when there is little missingness (&lt; 5%) and it is close to MCAR. Biased under MAR, and in multivariate analyses &quot;a little missing on each variable&quot; can add up to losing half the sample.</li><li>Pairwise deletion: different statistics are based on different subsamples, so the correlation matrix may not be positive definite — a landmine in SEM. Don&#x27;t use it.</li></ul>
+<p><strong>Single imputation</strong> (mean / regression / hot deck): the shared flaw is <strong>treating imputed values as real</strong>, which underestimates variance and yields falsely narrow confidence intervals and falsely small p-values. Mean imputation additionally compresses the distribution and distorts correlations. Not recommended except in low-stakes cases such as auxiliary variables with very little missingness.</p>
+<p><strong>Multiple imputation (MI) — the general-purpose workhorse</strong>: Three steps: create m imputed datasets (each with random perturbation in the imputed values, honestly reflecting uncertainty) → analyse each separately → combine with Rubin&#x27;s rules (the point estimate is the mean; the variance = within + between, where the between-imputation variance is precisely &quot;the extra uncertainty caused by missingness&quot;). Practical points (R: the mice package):</p>
+<ol><li>Use m = 20+ (older textbooks say 5; the modern standard scales up with the proportion missing).</li><li><strong>The imputation model must be &quot;broader&quot; than the analysis model</strong>: every variable used in the analysis (including the dependent variable and interaction terms) should be in the imputation model; otherwise the corresponding relationships are pulled towards zero.</li><li>Diagnose after imputing: compare the distribution of imputed values with that of observed values (density plots).</li><li>Use appropriate methods for ordinal and categorical variables (polr/logreg); don&#x27;t treat everything as continuous.</li></ol>
+<p><strong>FIML (full-information maximum likelihood) — the workhorse for SEM</strong>: No imputation: the likelihood uses whatever information each individual provides. In lavaan, a single argument, <code>missing = &quot;ML&quot;</code>, does it, and under MAR it is asymptotically equivalent to MI. For CFA/SEM prefer FIML (it saves the impute-and-combine workflow); use MI when you need to report descriptive statistics or use non-SEM methods.</p>
+<h2>Step 3: Special rules for test data</h2>
+<p>Missing data in ability tests have their own categories, handled by different conventions:</p>
+<ul><li><strong>Omitted</strong>: an item skipped part-way through. Common handling: treat as missing when calibrating item parameters and as wrong (or partial credit) when estimating ability. Each major assessment programme has its own convention; what matters is to <strong>state the rule explicitly</strong>.</li><li><strong>Not reached</strong>: running out of time at the end of the test. Treat as missing during calibration (otherwise the parameters of hard items are contaminated by &quot;slow workers&quot;); state in the technical report how they are handled in ability estimation.</li><li><strong>Planned missingness</strong> (matrix sampling): missingness created by the design is MAR by nature (it is determined entirely by which booklet a person received), and the IRT/PV framework handles it correctly automatically — the classic contrast between &quot;missingness by design is harmless; missingness from behaviour is trouble&quot;.</li></ul>
+<h2>Closing checklist</h2>
+<ul><li>[ ] Report missing rates, patterns, and mechanism analysis</li><li>[ ] Use MI or FIML for the main analysis; deletion only as a sensitivity comparison</li><li>[ ] The imputation model covers every variable in the analysis model</li><li>[ ] If MNAR is suspected: compare the robustness of conclusions under different assumptions</li><li>[ ] Test data: code omitted and not-reached separately and document the handling rules</li></ul>
+<p>How a team handles missing data tells you at a glance how statistically literate it is. You can&#x27;t hide behind software defaults here; every step is an explicit methodological decision.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A14.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">A14</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="A16.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">A16</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

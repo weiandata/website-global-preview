@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>The Complete Guide to Sampling Weights: From Design Weights to Calibration — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="A sample is never a scaled-down photocopy of the population. Some groups are deliberately oversampled so they can be reported separately, some are inherently ha">
+<link rel="canonical" href="https://global.weiandata.com/read/A06">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A06">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A06">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A06">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A06">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Complete Guide to Sampling Weights: From Design Weights to Calibration">
+<meta property="og:description" content="A sample is never a scaled-down photocopy of the population. Some groups are deliberately oversampled so they can be reported separately, some are inherently ha">
+<meta property="og:url" content="https://global.weiandata.com/read/A06">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The Complete Guide to Sampling Weights: From Design Weights to Calibration", "description": "A sample is never a scaled-down photocopy of the population. Some groups are deliberately oversampled so they can be reported separately, some are inherently ha", "url": "https://global.weiandata.com/read/A06", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="A06.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/A06.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/A06.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">In-Depth Column · A06</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">The Complete Guide to Sampling Weights: From Design Weights to Calibration</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>Weights are the &quot;translator&quot; of survey data</h2>
+<p>A sample is never a scaled-down photocopy of the population. Some groups are deliberately oversampled (so they can be reported separately), some are inherently hard to reach (high refusal rates), and some differences are simply the chance outcome of the sampling design. <strong>The job of weights is to translate &quot;what we see in the sample&quot; back into &quot;what holds in the population&quot;.</strong> Skip this step and analyse the data directly, and all you are reporting is the story of this particular sample.</p>
+<p>A proper set of survey weights is built in three stages, each correcting a different kind of departure.</p>
+<h2>Stage one: design weights — restoring the sampling blueprint</h2>
+<p>The principle in one sentence: <strong>each person&#x27;s weight = the inverse of their probability of selection.</strong> An elderly rural resident selected with probability 1/2000 represents 2,000 people like them.</p>
+<p>In complex designs, probabilities multiply from stage to stage. Take a typical three-stage design: first select counties (probability p1, often proportional to population size, i.e. PPS), then schools or communities within each county (p2), then individuals (p3). The final probability is p1 × p2 × p3, and the design weight is its inverse.</p>
+<p><strong>Practical point</strong>: the selection probability at every stage must be <strong>recorded on the spot</strong>. Trying to remember &quot;how was this county selected?&quot; at the analysis stage is the real reason countless projects never manage to produce weights. The sampling plan and the weighting plan should be two chapters of the same document.</p>
+<h2>Stage two: non-response adjustment — correcting for &quot;who didn&#x27;t take part&quot;</h2>
+<p>You select 1,000 people and complete 700 interviews. If the missing 300 vanished at random, your sample would merely be smaller. In reality refusal is highly selective: young office workers are hard to reach, high earners refuse sensitive surveys. Without adjustment, the data are systematically biased towards &quot;people who are easy to interview&quot;.</p>
+<p>The mainstream approach uses information known for everyone on the sampling frame (region, household type, sex, age, etc.) to build a <strong>response propensity model</strong> (logistic regression or weighting classes), and divides each respondent&#x27;s weight by their estimated response rate. The intuition: the young office workers who did respond have to &quot;speak for&quot; those like them who didn&#x27;t, so their weights go up.</p>
+<p><strong>Be honest about the limits</strong>: non-response adjustment can only correct absences that observed variables can explain. If refusal is driven by the survey content itself (for example, people with extreme views refusing an opinion survey), that is non-ignorable non-response, and no amount of weighting can fix it. All you can do is discuss its sensitivity in the report.</p>
+<h2>Stage three: calibration — matching the known population structure</h2>
+<p>After the first two stages, the weighted sample will still differ somewhat from authoritative population figures (the census, for example). Calibration is the final step: <strong>adjust the weights so that the sample&#x27;s weighted marginal distributions match the known population margins exactly.</strong></p>
+<p>The family of methods, from simple to general:</p>
+<ul><li><strong>Post-stratification</strong>: scale the weights within cells (sex × age band) directly to their population shares. With many cells, it breaks down.</li><li><strong>Raking (iterative proportional fitting)</strong>: match each dimension&#x27;s margins separately (the sex margin, the age margin, the urban/rural margin) without requiring the joint distribution. The most widely used method.</li><li><strong>Generalised calibration (Deville &amp; Särndal, 1992)</strong>: brings all of the above into one framework — find new weights that satisfy the margin equations while staying as close as possible to the initial weights, optionally with upper and lower bounds to prevent extreme weights. Implemented in the R packages survey and sampling.</li></ul>
+<p>A bonus of calibration: the variance of estimates correlated with the calibration variables goes down (an efficiency gain similar to regression estimation).</p>
+<h2>Quality control for weights</h2>
+<ol><li><strong>Diagnose extreme weights</strong>: a few very large weights mean a handful of people are &quot;hijacking&quot; the estimates. Indicators to monitor: the coefficient of variation of the weights, and the <strong>effective sample size ESS = (Σw)²/Σw²</strong>. If ESS drops from 10,000 to 3,000, weighting has &quot;cost&quot; you 70% of your information, and you need to weigh up trimming.</li><li><strong>Be aware of what trimming costs</strong>: trimming reduces variance but introduces bias. Record what you did and compare results before and after.</li><li><strong>Variance estimation must match the weights</strong>: standard errors after weighting cannot be computed as if the data were a simple random sample. Use linearisation or replication methods (jackknife/BRR/bootstrap). In R, declare the design once with <code>svydesign()</code> from the <code>survey</code> package and every subsequent analysis is computed correctly. <strong>A weighted mean paired with an SRS standard error is the most common error combination in published work.</strong></li><li><strong>Document everything</strong>: inputs, methods, and parameters for every step of all three stages go into the technical report. When results are challenged, the weights are the first thing people dig into.</li></ol>
+<h2>Three frequently asked questions</h2>
+<p><strong>&quot;With a big enough sample, do we still need weights?&quot;</strong> — Bias does not disappear as n grows; it just gets estimated more precisely. A crooked ruler is still crooked after a million measurements.</p>
+<p><strong>&quot;Should regression analyses be weighted?&quot;</strong> — For descriptive inference (population means, proportions, distributions), weighting is mandatory. For analytical inference (mechanisms, coefficients) the literature is divided. The safe approach is to run both weighted and unweighted models; a large difference is itself an important diagnostic (it suggests the model omits structure related to the sampling).</p>
+<p><strong>&quot;Can weighting rescue a convenience sample?&quot;</strong> — Calibration can make the sex and age profile of a questionnaire shared on social media match the census, but it cannot repair the fundamental selection bias that &quot;the people willing to fill it in are special to begin with&quot;. Weighting improves a probability sample; it does not bring a convenience sample back to life.</p>
+<h2>Conclusion</h2>
+<p>Weighting is fiddly, tedious, and unglamorous, but it is the foundation on which the legitimacy of a survey&#x27;s conclusions rests. The weighting plans of national surveys often run to dozens of pages of technical documentation — not out of bureaucracy, but because this step genuinely deserves it. Our experience from data processing on several large surveys: <strong>the rigour of the weighting plan is the quickest litmus test for telling a professional survey from an oversized questionnaire.</strong></p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A05.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">A05</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="A07.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">A07</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

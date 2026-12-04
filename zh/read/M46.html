@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>区分度居然是负的？——多半是这几个原因 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="区分度（第 3、10 篇）衡量&quot;水平越高越容易做对&quot;。正常的题，区分度是正的——高手做对的概率高于菜鸟。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/M46">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M46">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M46">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M46">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M46">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="区分度居然是负的？——多半是这几个原因">
+<meta property="og:description" content="区分度（第 3、10 篇）衡量&quot;水平越高越容易做对&quot;。正常的题，区分度是正的——高手做对的概率高于菜鸟。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/M46">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "区分度居然是负的？——多半是这几个原因", "description": "区分度（第 3、10 篇）衡量\"水平越高越容易做对\"。正常的题，区分度是正的——高手做对的概率高于菜鸟。", "url": "https://global.weiandata.com/zh/read/M46", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/M46.html" lang="en">EN</a><a data-lang-switch href="M46.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/M46.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">人人都懂说明书 · M46</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">区分度居然是负的？——多半是这几个原因</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>急诊篇第一个病例。区分度为负是最常见、也最吓人的&quot;报警灯&quot;之一。这一篇教你冷静诊断，对症下药。</p></blockquote>
+<h2>先搞懂&quot;负区分度&quot;有多反常</h2>
+<p>区分度（第 3、10 篇）衡量&quot;水平越高越容易做对&quot;。正常的题，区分度是正的——高手做对的概率高于菜鸟。</p>
+<p><strong>区分度为负，意思是：水平越高的人，反而越容易做错这道题。</strong> 学霸集体翻车、学渣纷纷答对。</p>
+<p>这违反最基本的常理。所以看到负区分度，别急着怀疑人生，先当成一个明确信号：<strong>这道题（或数据）几乎肯定哪里出了错。</strong> 它不是&quot;世界很神奇&quot;，而是&quot;有个 bug 待修&quot;。下面是几个最常见的元凶，按概率从高到低排。</p>
+<h2>元凶一：反向题没翻转（头号嫌疑）</h2>
+<p>这是<strong>最常见</strong>的原因，没有之一。</p>
+<p>量表里常有反向计分题（第 37 篇）。比如测&quot;幸福感&quot;，大部分题&quot;越同意分越高&quot;，但有一道&quot;我常常感到痛苦&quot;——越同意，幸福感其实越<strong>低</strong>。</p>
+<p>如果你把这道反向题原样编码，没翻转，它的方向就和整份量表拧着来：幸福感高的人在这道题上反而选低分，于是&quot;水平越高越不容易得高分&quot;，区分度自然变负。</p>
+<p><strong>处方</strong>：检查这道题是不是反向题；是的话，把它翻转（五点量表 1↔5、2↔4 对调）后重跑。<strong>十有八九，翻转完就正常了。</strong> 遇到负区分度，先查这条，能省一大半功夫。</p>
+<h2>元凶二：答案标错了（key error）</h2>
+<p>选择题的&quot;正确答案&quot;在录入或设定时标错了——把 B 当成了正确答案，其实正确答案是 C。</p>
+<p>结果：真正会做的人（选了 C）被判为&quot;错&quot;，不会做瞎蒙的人（碰巧选 B）被判为&quot;对&quot;。于是高手&quot;做错&quot;、低手&quot;做对&quot;，区分度为负。</p>
+<p><strong>处方</strong>：核对这道题的标准答案。改对了重跑，题就复活了。<strong>这是一道好题被冤枉，不该删，该平反。</strong></p>
+<h2>元凶三：题目本身有严重歧义或缺陷</h2>
+<p>题干表述不清、有多个说得通的答案、或者&quot;正确答案&quot;其实有争议——导致越是认真思考、水平越高的人，越容易被&quot;绕进去&quot;选了那个&quot;标准答案&quot;之外的选项，反而是不深究的人随手选对。</p>
+<p><strong>处方</strong>：请内容专家审题。如果确实有歧义/缺陷，要么修改，要么删除（第 41 篇）。</p>
+<h2>元凶四：数据或样本问题</h2>
+<ul><li><strong>样本太小 / 太偏</strong>：数据不足时，参数估计本身就飘忽（第 30 篇），偶尔蹦出个负值，未必是题的错，可能是估计不稳。</li><li><strong>大量乱答</strong>：如果很多高水平的人恰好在这道题上乱答（比如它排在卷子最后、大家都累了乱涂），也可能污染出负区分度。</li></ul>
+<p><strong>处方</strong>：看这道题的标准误（是不是大到没法信）、看做这道题的人数够不够、检查是不是乱答重灾区（第 38 篇）。</p>
+<h2>一张&quot;负区分度&quot;急诊流程</h2>
+<p>看到区分度为负，按这个顺序查，效率最高：</p>
+<ol><li><strong>它是反向题吗？</strong> → 是就翻转重跑（最高频，先查）。</li><li><strong>答案标对了吗？</strong> → 核对 key，错了就改对重跑。</li><li><strong>题目有歧义/缺陷吗？</strong> → 请专家审题，改或删。</li><li><strong>样本够吗、有没有乱答？</strong> → 看标准误、人数、作答质量。</li></ol>
+<p>走完这四步，绝大多数负区分度都能水落石出。</p>
+<h2>一个重要提醒：别一删了之</h2>
+<p>负区分度虽然吓人，但它常常指向<strong>可修复的错误</strong>（反向题、答案标错），而不是&quot;这题天生就烂&quot;。</p>
+<p><strong>新手最容易犯的错，是看到负区分度直接删题。</strong> 这可能删掉一道被冤枉的好题。正确姿势是<strong>先诊断病因，再决定治疗方案</strong>——能翻转的翻转、能改 key 的改 key、能修的修，实在是题本身的硬伤才删（第 41 篇的&quot;统计提名 + 人工定罪&quot;）。</p>
+<h2>一句话收尾</h2>
+<blockquote><p><strong>区分度为负 = &quot;水平越高越做错&quot;，几乎肯定有 bug。按频率排查：反向题没翻转（头号元凶，先查）、答案标错、题目有歧义、样本/乱答问题。多数是可修复的冤案，别一看到就删——先诊断病因，再对症下药。</strong></p></blockquote>
+<p>下一篇，我们处理一个更大的病症：整个模型不拟合怎么办。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M45.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">M45</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="M47.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">M47</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

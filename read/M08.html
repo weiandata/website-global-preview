@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>Getting to Know IRT&#x27;s Signature Curve: the Item Characteristic Curve (ICC) — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="Close your eyes and imagine a pair of axes:">
+<link rel="canonical" href="https://global.weiandata.com/read/M08">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M08">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M08">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M08">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M08">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Getting to Know IRT&#x27;s Signature Curve: the Item Characteristic Curve (ICC)">
+<meta property="og:description" content="Close your eyes and imagine a pair of axes:">
+<meta property="og:url" content="https://global.weiandata.com/read/M08">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Getting to Know IRT's Signature Curve: the Item Characteristic Curve (ICC)", "description": "Close your eyes and imagine a pair of axes:", "url": "https://global.weiandata.com/read/M08", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="M08.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/M08.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/M08.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">Beginner Manual · M08</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Getting to Know IRT&#x27;s Signature Curve: the Item Characteristic Curve (ICC)</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>If IRT had an iconic poster, it would be this S-shaped curve. Understand it, and you hold the key to every chart in IRT.</p></blockquote>
+<h2>First, draw a curve in your head</h2>
+<p>Close your eyes and imagine a pair of axes:</p>
+<ul><li><strong>Horizontal axis</strong>: ability θ, from −3 on the left (a very low level) to +3 on the right (a very high level).</li><li><strong>Vertical axis</strong>: the probability of answering this item correctly, from 0 at the bottom (certainly wrong) to 1 at the top (certainly right).</li></ul>
+<p>Now plot &quot;the probability that people at each level answer this item correctly&quot;, point by point, and join the points. What shape do you get?</p>
+<p>An <strong>S-shaped curve that climbs slowly from the bottom left to the top right</strong>. This is the <strong>Item Characteristic Curve</strong> (<strong>ICC</strong> for short). In IRT, every item has its own curve like this.</p>
+<h2>The curve tells a very simple story</h2>
+<p>Read the S from left to right and its message couldn&#x27;t be simpler:</p>
+<blockquote><p><strong>The higher a person&#x27;s level, the more likely they are to answer this item correctly.</strong></p></blockquote>
+<ul><li>At the far left (people at a very low level): the curve hugs the bottom, and the probability of a correct answer is close to 0 — the item is too hard for them; they basically can&#x27;t do it.</li><li>In the middle (medium level): the curve rises steeply, and the probability shoots from very low to very high — this is where the item is most &quot;sensitive&quot;; a small change in level makes all the difference.</li><li>At the far right (people at a very high level): the curve approaches the top, and the probability is close to 1 — for them the item is a piece of cake.</li></ul>
+<p>That&#x27;s all there is to it. Don&#x27;t be intimidated by the name &quot;Item Characteristic Curve&quot; — all it draws is the common sense you already know: &quot;the higher your level, the easier it is to get it right&quot;.</p>
+<h2>The item&#x27;s &quot;temperament&quot; is hidden in the curve</h2>
+<p>The beauty of it is that the curve isn&#x27;t drawn arbitrarily — <strong>each of the item&#x27;s traits is written into the shape of the curve</strong>:</p>
+<ul><li><strong>Whether the curve as a whole sits further left or right</strong> reveals the item&#x27;s <strong>difficulty b</strong>. Further left (even people at a low level get it right) means the item is easy; further right (only people at a high level can manage it) means it&#x27;s hard. (Article 9 goes into detail.)</li><li><strong>Whether the middle of the curve is steep or gentle</strong> reveals the item&#x27;s <strong>discrimination a</strong>. Steep (the probability changes a lot as the level changes) means high discrimination — it&#x27;s good at telling people apart; gentle (the level changes a lot and the probability barely moves) means low discrimination. (Article 10 goes into detail.)</li><li><strong>Whether the left end of the curve sits on 0 or rises onto a small step</strong> reveals whether there&#x27;s <strong>lucky guessing (the guessing parameter c)</strong>. If it rises, even the weakest people have a baseline chance of guessing right. (Article 11 goes into detail.)</li></ul>
+<p>So an experienced reader can glance at the shape of an ICC, without looking at any numbers, and say roughly whether the item is &quot;hard, sharp, guessable&quot;. That&#x27;s what reading charts is about.</p>
+<h2>The crucial &quot;fifty-fifty&quot; point</h2>
+<p>There&#x27;s one especially important spot on the ICC: <strong>the point where the probability of a correct answer is exactly 0.5</strong>.</p>
+<p>Its horizontal coordinate (the θ value) is the item&#x27;s <strong>difficulty b</strong>.</p>
+<p>That means a person whose level equals b has an even chance of getting the item right; they are the item&#x27;s &quot;borderline group&quot;. People above that level have a better-than-even chance; people below it, less than even. So to see how hard an ICC&#x27;s item is, find where the curve crosses the horizontal line at 0.5 on the vertical axis and look straight down to the horizontal axis — that&#x27;s the difficulty.</p>
+<p>(A small note: if the item has a guessing step, the definition of this &quot;fifty-fifty point&quot; shifts slightly; article 11 explains. At the beginner stage, remember the main idea.)</p>
+<h2>An everyday chart-reading exercise</h2>
+<p>Suppose you have three ICCs, one for each of three items:</p>
+<ul><li><strong>Item A</strong>&#x27;s curve sits to the left and is steep: easy and highly discriminating — a fine item for sorting the lower end.</li><li><strong>Item B</strong>&#x27;s curve sits to the right and is steep: hard and highly discriminating — a fine item for sorting the upper end.</li><li><strong>Item C</strong>&#x27;s curve is flat and gentle, almost a straight line lying on its side: very low discrimination — whatever the level, the chance of a correct answer is about the same. This item is basically coasting; consider retiring it.</li></ul>
+<p>You see — from the shape alone, you can tell pretty well whether an item is good or bad. Once you&#x27;ve read articles 9, 10, and 11, this chart-reading skill will be essentially in place.</p>
+<h2>Why it&#x27;s worth taking the time to master the ICC</h2>
+<p>Because almost every later chart in IRT is a &quot;derivative&quot; of this curve: transform an item&#x27;s ICC and you get its information curve (article 12); add up the information of all the items and you get the test information curve (article 13). <strong>The ICC is the root; the rest are branches and leaves.</strong> Get the root firmly planted and the branches and leaves are easy to understand.</p>
+<h2>In one sentence</h2>
+<blockquote><p><strong>The ICC is an S-shaped curve showing that &quot;the higher your level, the easier it is to get it right&quot;. Its left–right position shows difficulty, the steepness of its middle shows discrimination, and whether its left end rises onto a step shows guessing. Learn to read it, and you have the key to every chart in IRT.</strong></p></blockquote>
+<p>In the next article we focus on a single move: what it means when the curve shifts left or right.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M07.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">M07</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="M09.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">M09</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

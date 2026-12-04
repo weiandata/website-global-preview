@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>CAT 自适应测验：原理、题库与实施条件的全面盘点 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="固定卷子的测量效率有个天然浪费：题目难度与考生能力错配的部分几乎不产生信息——学霸做简单题、后进生做难题，答案都在意料之中。计算机自适应测验（CAT）的思路是把组卷变成实时决策：每答一题就更新能力估计，下一题永远挑当前最有信息量的。效果：同等精度下题量省 40%–60%，且全能力段精度均匀。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/A29">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A29">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A29">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A29">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A29">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="CAT 自适应测验：原理、题库与实施条件的全面盘点">
+<meta property="og:description" content="固定卷子的测量效率有个天然浪费：题目难度与考生能力错配的部分几乎不产生信息——学霸做简单题、后进生做难题，答案都在意料之中。计算机自适应测验（CAT）的思路是把组卷变成实时决策：每答一题就更新能力估计，下一题永远挑当前最有信息量的。效果：同等精度下题量省 40%–60%，且全能力段精度均匀。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/A29">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CAT 自适应测验：原理、题库与实施条件的全面盘点", "description": "固定卷子的测量效率有个天然浪费：题目难度与考生能力错配的部分几乎不产生信息——学霸做简单题、后进生做难题，答案都在意料之中。计算机自适应测验（CAT）的思路是把组卷变成实时决策：每答一题就更新能力估计，下一题永远挑当前最有信息量的。效果：同等精度下题量省 40%–60%，且全能力段精度均匀。", "url": "https://global.weiandata.com/zh/read/A29", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/A29.html" lang="en">EN</a><a data-lang-switch href="A29.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/A29.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">进阶专栏 · A29</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">CAT 自适应测验：原理、题库与实施条件的全面盘点</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>从&quot;人人同卷&quot;到&quot;千人千卷&quot;</h2>
+<p>固定卷子的测量效率有个天然浪费：题目难度与考生能力错配的部分几乎不产生信息——学霸做简单题、后进生做难题，答案都在意料之中。计算机自适应测验（CAT）的思路是把组卷变成实时决策：<strong>每答一题就更新能力估计，下一题永远挑当前最有信息量的。</strong>效果：同等精度下题量省 40%–60%，且全能力段精度均匀。</p>
+<p>CAT 的原理是&quot;起点→估计→选题→终止&quot;的循环，本文重点展开工程与治理层面——<strong>CAT 项目的成败，九成不在算法，在题库和实施设计。</strong></p>
+<h2>算法层：四个决策点的主流方案</h2>
+<ol><li><strong>能力估计</strong>：作答过程中用 EAP（少题时稳定），终测分可换 WLE 复核（无偏，见能力估计篇）；</li><li><strong>选题准则</strong>：最大 Fisher 信息是基线；实务必加约束——<strong>内容均衡</strong>（各内容域按蓝图比例出现，用加权惩罚或分层选题实现）与<strong>曝光控制</strong>（Sympson-Hetter 或 randomesque：从信息量前 5 的题里随机挑，防止&quot;明星题&quot;被用穿）；</li><li><strong>起点</strong>：中等难度起步，或用背景信息热启动（注意公平性审查）；</li><li><strong>终止规则</strong>：SE 阈值（等精度终止，推荐）、定长、或混合（SE 达标或题量到上限）。等精度终止是 CAT 的精髓——每个人都被测到&quot;够准为止&quot;。</li></ol>
+<p>这些在 R 的 mirtCAT 里都有现成实现，算法层面几乎没有需要发明的东西。</p>
+<h2>题库层：真正的重资产</h2>
+<p>CAT 对题库的要求远高于固定卷：</p>
+<ul><li><strong>数量</strong>：可用题量至少数百道起步（要支撑曝光控制下的轮换）；</li><li><strong>难度覆盖</strong>：信息量要在<strong>整个能力范围</strong>上充足——固定卷只需在关键分数线附近堆信息，CAT 的题库难度分布要像地毯一样铺满。多数机构现有题库在两端严重缺题；</li><li><strong>标定质量</strong>：每题参数都要经过大样本预试标定（2PL/3PL 常用样本千人级），且全部在同一刻度上（等值链完整）；</li><li><strong>持续补给</strong>：题目会老化、会泄露，题库需要年度级的新题预试-标定-入库流水线（见入门系列第 44 篇《建立题库》）。</li></ul>
+<p><strong>上 CAT 之前的必做功课：题库仿真。</strong>用现有题库对模拟考生群体跑虚拟 CAT，看：各能力段的实际达到精度、平均题长、题目曝光分布。仿真会残忍地告诉你题库缺口在哪——<strong>这一步花一周，能避免上线后整个系统在某个能力段&quot;无题可选&quot;的事故。</strong>mirtCAT 的仿真模式即可完成。</p>
+<h2>实施层：容易被忽略的治理问题</h2>
+<ol><li><strong>不可回改</strong>：多数 CAT 不允许回头改答案（改答案会破坏选题逻辑的最优性），考生须知与界面设计要提前处理这个体验落差；</li><li><strong>公平性感知</strong>：&quot;我做的题和他不一样，凭什么分数可比？&quot;——技术上早已解决（同刻度的 θ），但<strong>面向考生与社会的沟通</strong>需要专门准备，高利害考试尤其如此；</li><li><strong>中断恢复与安全</strong>：断网续考、题目传输加密、考后题目不可回溯——线上实施的基本功；</li><li><strong>变式测验（MST）作为折中</strong>：多阶段测验（先做一个模块，按表现路由到下一模块）保留了自适应的大部分效率收益，同时允许回改、便于内容专家审查每条路径的卷面——<strong>很多场景下 MST 是比逐题 CAT 更稳妥的选择</strong>，国际大型测评的机考转型多走这条路。</li></ol>
+<h2>决策清单：你该不该上 CAT</h2>
+<p>适合：考量大且持续（题库投资摊得开）、能力范围宽（自适应收益大）、已有机考基础设施、有题库运营能力。</p>
+<p>暂缓：年考量几千人以下（题库成本摊不平，固定卷+好的组卷设计够用）；题库尚未 IRT 标定（先补这一课）；纸笔为主的场景。</p>
+<p>CAT 是 IRT 理论优势兑现得最彻底的应用，也是对机构测量工程能力要求最全面的应用——算法、题库、实施三层都及格，它才能兑现&quot;更短、更准、更公平&quot;的承诺。评估自身条件或规划技术路线时，欢迎交流。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A28.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">A28</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="A30.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">A30</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

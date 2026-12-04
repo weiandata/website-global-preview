@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>Kalibrierungsgewichtung: „Die Stichprobe soll der Grundgesamtheit gleichen“ als lösbares mathematisches Problem — WEIAN Wissenszentrum | WEIAN DATA</title>
+<meta name="description" content="Viele Erhebungsteams kennen diese Szene: Nach der Gewichtung stimmt das Geschlecht, aber das Alter nicht; zieht man das Alter zurecht, verrutscht Stadt/Land; di">
+<link rel="canonical" href="https://global.weiandata.com/de/read/A24">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A24">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A24">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A24">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A24">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kalibrierungsgewichtung: „Die Stichprobe soll der Grundgesamtheit gleichen“ als lösbares mathematisches Problem">
+<meta property="og:description" content="Viele Erhebungsteams kennen diese Szene: Nach der Gewichtung stimmt das Geschlecht, aber das Alter nicht; zieht man das Alter zurecht, verrutscht Stadt/Land; di">
+<meta property="og:url" content="https://global.weiandata.com/de/read/A24">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Kalibrierungsgewichtung: „Die Stichprobe soll der Grundgesamtheit gleichen“ als lösbares mathematisches Problem", "description": "Viele Erhebungsteams kennen diese Szene: Nach der Gewichtung stimmt das Geschlecht, aber das Alter nicht; zieht man das Alter zurecht, verrutscht Stadt/Land; di", "url": "https://global.weiandata.com/de/read/A24", "inLanguage": "de", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Messung &amp; Analytik</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Leistungen</a><a href="../tools.html">Tools</a><a href="../methods.html">Methoden</a><a href="../learn.html" aria-current="page">Wissenszentrum</a><a href="../education.html">Bildungsplattform</a><a href="../../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/A24.html" lang="en">EN</a><a data-lang-switch href="../../zh/read/A24.html" lang="zh-CN">中文</a><a data-lang-switch href="A24.html" lang="de" aria-current="page">DE</a></div><a class="wd-cta" href="../index.html#contact">Anfrage</a><details class="wd-menu"><summary>Menü</summary><div><a href="../index.html#srv">Leistungen</a><a href="../tools.html">Tools</a><a href="../methods.html">Methoden</a><a href="../learn.html">Wissenszentrum</a><a href="../education.html">Bildungsplattform</a><a href="../../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">STARTSEITE</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">WISSENSZENTRUM</a> / ARTIKEL</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">Fachartikel · A24</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Kalibrierungsgewichtung: „Die Stichprobe soll der Grundgesamtheit gleichen“ als lösbares mathematisches Problem</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>Ausgangspunkt: der Albtraum der „Gewichtung von Hand“</h2>
+<p>Viele Erhebungsteams kennen diese Szene: Nach der Gewichtung stimmt das Geschlecht, aber das Alter nicht; zieht man das Alter zurecht, verrutscht Stadt/Land; die drei Dimensionen werden hin- und hergezogen, die Gewichtstabelle steht in der elften Fassung, und niemand kann sagen, ob die aktuelle Fassung „gut“ ist oder wie weit sie vom „Besten“ entfernt liegt.</p>
+<p>Die Wurzel dieses Albtraums: <strong>Ein Optimierungsproblem wird wie Handarbeit behandelt.</strong> Der Beitrag der Kalibrierungsgewichtung ist es, „die Stichprobenstruktur an die Grundgesamtheit angleichen“ als mathematisches Problem mit klarem Ziel, klaren Nebenbedingungen und eindeutiger Lösung zu formulieren.</p>
+<h2>Die mathematische Formulierung</h2>
+<p>Gegeben: Ausgangsgewichte <span class="imath" data-itex="d_i"></span> (Designgewicht × Nonresponse-Anpassung), Hilfsvariablen <span class="imath" data-itex="x_i"></span> (Geschlecht, Altersgruppe, Stadt/Land …) und Referenzwerte der Grundgesamtheit <span class="imath" data-itex="T"></span> (Summen oder Anteile je Dimension aus dem Zensus).</p>
+<p>Gesucht: neue Gewichte <span class="imath" data-itex="w_i"></span>, die erfüllen:</p>
+<ol><li><strong>Kalibrierungsbedingung</strong>: <span class="imath" data-itex="\sum w_i \cdot x_i = T"></span> (die gewichtete Stichprobe trifft die Referenzwerte genau);</li><li><strong>Minimale Verzerrung</strong>: Der „Abstand“ zwischen <span class="imath" data-itex="w_i"></span> und <span class="imath" data-itex="d_i"></span> ist minimal (die Ausgangsgewichte tragen Information aus dem Stichprobendesign, deshalb sind möglichst kleine Änderungen erwünscht).</li></ol>
+<p>Verschiedene „Abstandsfunktionen“ ergeben verschiedene Mitglieder der Kalibrierungsfamilie: Ein linearer Abstand entspricht der verallgemeinerten Regressionsschätzung (GREG), ein exponentieller dem Raking (iterative proportionale Anpassung); mit <strong>Grenzen für <span class="imath" data-itex="w_i"></span></strong> (gegen Extremgewichte) erhält man die beschränkte Kalibrierung. Diesen einheitlichen Rahmen haben Deville &amp; Särndal (1992) geschaffen; heute ist er das Standardwerkzeug moderner Erhebungsinstitute.</p>
+<h2>Warum diese Formalisierung zählt</h2>
+<p><strong>1. „Das Beste“ hat jetzt eine Definition.</strong> Gewichtung von Hand kann die Frage „Geht es noch besser?“ nicht beantworten. Im Optimierungsrahmen ist die Lösung „der Gewichtssatz, der alle Bedingungen erfüllt und den Ausgangsgewichten am nächsten liegt“ – er existiert, ist (bei konvexen Problemen) eindeutig und reproduzierbar.</p>
+<p><strong>2. Konflikte werden diagnostizierbar.</strong> Sind die Bedingungen zu zahlreich oder zu eng, hat das Problem womöglich keine Lösung – das ist kein Scheitern, sondern <strong>Information</strong>: Es zeigt genau, welche Referenzwerte sich widersprechen und wo die Stichprobe zu dünn ist, um die Bedingungen zu tragen. Die Reaktion wird systematisch: einige Bedingungen zu weichen Bedingungen lockern (Annäherung statt exakter Übereinstimmung), dünn besetzte Kategorien zusammenlegen oder die Gewichtsgrenzen weiten. Aus dem „Hin und Her“ der Handarbeit werden eine einzige Lösung plus eine Diagnose der Unlösbarkeit.</p>
+<p><strong>3. Die Qualitätskosten werden messbar.</strong> Kalibrierung verzerrt zwangsläufig die Gewichtsverteilung; die Kosten überwacht man über die effektive Stichprobengröße (ESS) = <span class="imath" data-itex="\frac{(\sum w)^2}{\sum w^2}"></span>: Je stärker die ESS sinkt, desto höher die Varianzkosten. <strong>„Alle Ränder getroffen, aber ESS halbiert“ ist kein Erfolg, sondern ein Alarm</strong> – meist ein Zeichen, dass das Design der Bedingungen die Tragfähigkeit der Stichprobe übersteigt.</p>
+<h2>Der praktische Ablauf</h2>
+<ol><li><strong>Hilfsvariablen auswählen</strong>: drei Kriterien – verlässliche Referenzwerte der Grundgesamtheit (Zensus / amtliche Statistik), genaue Messung in der Stichprobe und ein Zusammenhang mit den zentralen Erhebungsvariablen (der Zusammenhang bringt den Varianzgewinn);</li><li><strong>Struktur der Bedingungen entwerfen</strong>: Vollständige Kreuzzellen (Geschlecht × Alter × Stadt/Land) sind oft dünn besetzt; meist nimmt man nur Randbedingungen je Dimension (Raking-Ansatz) oder teilweise zweifache Kreuzungen;</li><li><strong>Gewichtsgrenzen setzen</strong>: etwa [0,3; 3] × Ausgangsgewicht, abgestimmt auf den Kompromiss zwischen ESS und Verzerrung;</li><li><strong>Lösen</strong>: in R mit <code>calibrate()</code> aus dem Paket <code>survey</code> oder <code>calib()</code> aus dem Paket <code>sampling</code>; bei großen Datensätzen (Hunderttausende Einheiten, Hunderte Bedingungen) formuliert man das Problem auf aggregierter Ebene „Einheit der Grundgesamtheit × Ausprägung“ und verkleinert es so um mehrere Größenordnungen – ein verbreiteter technischer Kniff;</li><li><strong>Abnahme-Checkliste</strong>: Residuentabelle aller Bedingungen, Diagnose der Gewichtsverteilung (Extremwerte, CV, ESS) und Vorher-nachher-Vergleich der zentralen Kennzahlen.</li></ol>
+<h2>Zwei fortgeschrittene Themen</h2>
+<p><strong>Weiche Bedingungen (Näherungsmodus)</strong>: Aus „muss genau übereinstimmen“ wird „Abweichungen werden in der Zielfunktion bestraft“ – geeignet für Referenzwerte mit eigenem Fehler oder bei zu vielen Bedingungen. Mathematisch wird aus einer Optimierung mit Gleichungsnebenbedingungen eine konvexe Optimierung mit Strafterm (beschränkte quadratische Programmierung), und die Lösungsverfahren sind ebenso ausgereift. In der Praxis ist ein gemischtes Design aus „exakter Übereinstimmung für Kerndimensionen + weicher Annäherung für Nebendimensionen“ sehr verbreitet.</p>
+<p><strong>Die Grenze der Kalibrierung</strong>: Sie korrigiert <strong>strukturelle Verzerrung in den Dimensionen der Hilfsvariablen</strong>. Gegen Selektionsverzerrung, die nichts mit den Hilfsvariablen zu tun hat (etwa wenn Teilnahmebereite grundsätzlich anders sind), ist sie machtlos – der mathematische Grund, warum sich „Gelegenheitsstichproben nicht weißwaschen lassen“. Kalibrierung ist Feinschliff für Wahrscheinlichkeitsstichproben, kein Freibrief für nicht-probabilistische Stichproben.</p>
+<h2>Fazit</h2>
+<p>Geschäftliche Anforderungen („Die Bestehensquoten nach Provinz und Geschlecht müssen zu den Planzielen passen“) in Nebenbedingungen übersetzen und Qualitätsintuition („Gewichte nicht zu stark verändern“) in Zielfunktion und Grenzen – <strong>diese Übersetzung „vom Geschäft zur Mathematik“ ist die wertvollste Fähigkeit der Erhebungsstatistik</strong> und die Kernkompetenz, die wir in der Verarbeitung großer Erhebungsdaten immer wieder schärfen. Die Methode selbst ist in der Literatur vollständig offen. Möge Ihnen diese Anleitung die Fallen der Handgewichtung ersparen.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Urheberrecht</b>　Originalbeitrag der WEIAN DATA TECH (Beijing) Co., Ltd., Autor: Ma Kunxiang. Vervielfältigung oder kommerzielle Nutzung ohne schriftliche Genehmigung untersagt. Lizenzanfragen: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A23.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← VORHERIGER</span><span style="font-size:13.5px;font-weight:700">A23</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Zurück zum Wissenszentrum</a>
+        <a href="A25.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NÄCHSTER →</span><span style="font-size:13.5px;font-weight:700">A25</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

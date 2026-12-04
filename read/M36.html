@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>What Does the Standard Workflow of a Complete IRT Analysis Look Like? (No Code) — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="A proper IRT analysis goes through roughly nine steps:">
+<link rel="canonical" href="https://global.weiandata.com/read/M36">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M36">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M36">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M36">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M36">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="What Does the Standard Workflow of a Complete IRT Analysis Look Like? (No Code)">
+<meta property="og:description" content="A proper IRT analysis goes through roughly nine steps:">
+<meta property="og:url" content="https://global.weiandata.com/read/M36">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What Does the Standard Workflow of a Complete IRT Analysis Look Like? (No Code)", "description": "A proper IRT analysis goes through roughly nine steps:", "url": "https://global.weiandata.com/read/M36", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="M36.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/M36.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/M36.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">Beginner Manual · M36</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">What Does the Standard Workflow of a Complete IRT Analysis Look Like? (No Code)</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>So far we&#x27;ve covered the parts (curves, parameters, assumptions, tools). This article strings them together into a complete pipeline, giving you an overview of &quot;everything an IRT project involves from start to finish&quot;. There&#x27;s no code here — it&#x27;s about the steps and the reasons for them.</p></blockquote>
+<h2>First, the whole workflow at a glance</h2>
+<p>A proper IRT analysis goes through roughly nine steps:</p>
+<ol><li>Decide exactly what you&#x27;re measuring (define the construct)</li><li>Prepare and clean the data</li><li>Check the assumptions (dimensionality, independence)</li><li>Choose a model</li><li>Estimate the parameters</li><li>Check fit and quality</li><li>Deal with problem items, going back round the loop if necessary</li><li>Estimate abilities and transform the scale</li><li>Produce the results and write the report</li></ol>
+<p>Below we take each step in turn, with a sentence or two on &quot;what and why&quot;.</p>
+<h2>Step 1: decide exactly what you&#x27;re measuring</h2>
+<p><strong>What</strong>: be clear about what the latent variable you want to measure actually is (scientific literacy? reading ability? some attitude?), and confirm that the items all point at it.</p>
+<p><strong>Why</strong>: this is the foundation of the foundations (articles 16 and 17). If the construct definition is vague, everything after it is a mess. <strong>Time spent sharpening the axe is never wasted; don&#x27;t skip this step.</strong></p>
+<h2>Step 2: prepare and clean the data</h2>
+<p><strong>What</strong>: put the data into a format IRT can digest (article 37 covers &quot;what the data should look like&quot;), handle missing values, and remove obviously invalid questionnaires and careless responses (article 38 covers this).</p>
+<p><strong>Why</strong>: garbage in, garbage out. Dirty data poison everything that follows. <strong>Cleaning is often the most time-consuming and least glamorous step of the whole workflow — and the most important.</strong></p>
+<h2>Step 3: check the assumptions</h2>
+<p><strong>What</strong>: confirm unidimensionality with factor analysis and similar methods, and check for local dependence (chained items, testlets).</p>
+<p><strong>Why</strong>: these two are the foundations of classic IRT (articles 17, 18, and 29). Modelling straight away on shaky foundations is like building on sand. <strong>Check the foundations first, then talk about modelling.</strong></p>
+<h2>Step 4: choose a model</h2>
+<p><strong>What</strong>: based on the item types (right/wrong or multi-category), the sample size, and your needs, choose 1PL/2PL/3PL or GRM/GPCM (article 6).</p>
+<p><strong>Why</strong>: the model must suit the items and the data. Use a simple model for a small sample, consider a guessing parameter for multiple-choice items, use the GRM for Likert items — <strong>don&#x27;t use one model for everything</strong> (articles 30 and 29).</p>
+<h2>Step 5: estimate the parameters</h2>
+<p><strong>What</strong>: use software (such as mirt) to estimate each item&#x27;s parameters (&quot;turning the dials&quot; from article 19).</p>
+<p><strong>Why</strong>: this is the core computational step, producing every item&#x27;s &quot;ID card&quot;. Watch for warnings of non-convergence or extreme values (articles 30 and 49).</p>
+<h2>Step 6: check fit and quality</h2>
+<p><strong>What</strong>: check item fit, person fit, DIF, parameter standard errors, and so on (articles 22, 23, and 21).</p>
+<p><strong>Why</strong>: this is the &quot;mirror of truth&quot; stage, catching items that don&#x27;t fit in, people who responded carelessly, and unfair items. <strong>Using the parameters without this step is the most dangerous kind of amateurism.</strong></p>
+<h2>Step 7: deal with problem items, going back round the loop if necessary</h2>
+<p><strong>What</strong>: based on the checks, delete or revise bad items (low discrimination, poor fit, harmful DIF) and, if necessary, rerun the estimation (back to step 5).</p>
+<p><strong>Why</strong>: good results come from iteration, not from getting it right first time. <strong>Modelling often goes round several times</strong>: estimate → check → delete or revise items → estimate again, until both item quality and fit pass.</p>
+<h2>Step 8: estimate abilities and transform the scale</h2>
+<p><strong>What</strong>: using the refined item parameters, estimate each person&#x27;s θ (articles 4 and 20), then convert θ into easy-to-understand reporting scores (articles 14 and 42).</p>
+<p><strong>Why</strong>: θ is too abstract for clients to understand and has to be translated into a plain-language scale such as 500 ± 100. Projects spanning several years also do their equating at this step (article 44).</p>
+<h2>Step 9: produce the results and write the report</h2>
+<p><strong>What</strong>: turn the parameters, information curves, DIF conclusions, ability distributions, reliability, and so on into a report clients can understand (articles 42 and 45).</p>
+<p><strong>Why</strong>: the end point of an analysis is &quot;conclusions that can be understood and used for decisions&quot;, not a pile of numbers. <strong>Explaining clearly is harder than computing — and worth more.</strong></p>
+<h2>Three principles that run through the whole process</h2>
+<p><strong>1. Reproducibility.</strong> Ideally every step is recorded in code (article 33), so the whole workflow can be rerun exactly. That&#x27;s the credibility of a professional analysis.</p>
+<p><strong>2. Iterative, not linear.</strong> The nine steps are laid out in order to explain them clearly, but in practice you often go back and forth (especially between steps 6 and 7). <strong>Don&#x27;t expect to get through in one pass.</strong></p>
+<p><strong>3. Any step can call a halt.</strong> If at any step you find the foundations have collapsed (wrong dimensions, bad data, too small a sample), stop and deal with it — or even fall back to a simpler method (article 31) — rather than pushing on regardless.</p>
+<h2>In one sentence</h2>
+<blockquote><p><strong>A proper IRT analysis takes nine steps: define the construct → clean the data → check assumptions → choose a model → estimate parameters → run checks → deal with bad items (often going back round) → estimate abilities and transform the scale → report. Three principles run throughout: reproducibility, iteration rather than a straight line, and any step can call a halt. Cleaning takes the most effort, checking matters most, and explaining clearly is worth the most.</strong></p></blockquote>
+<p>In the next article we zoom in on step 2: what exactly the data have to look like before they can be &quot;fed&quot; to IRT.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M35.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">M35</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="M37.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">M37</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

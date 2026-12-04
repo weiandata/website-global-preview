@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>小样本单元的合并：分级比例统计的稳健处理 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="调查报告要按&quot;省份 × 城乡 × 性别 × 年龄段&quot;的人口单元报告等级比例（如某素养的 A/B/C/D 四级分布）。表格设计得很漂亮，直到你看见数据：某些单元只有 7 个样本，有些干脆是 0。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/A25">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A25">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A25">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A25">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A25">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="小样本单元的合并：分级比例统计的稳健处理">
+<meta property="og:description" content="调查报告要按&quot;省份 × 城乡 × 性别 × 年龄段&quot;的人口单元报告等级比例（如某素养的 A/B/C/D 四级分布）。表格设计得很漂亮，直到你看见数据：某些单元只有 7 个样本，有些干脆是 0。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/A25">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "小样本单元的合并：分级比例统计的稳健处理", "description": "调查报告要按\"省份 × 城乡 × 性别 × 年龄段\"的人口单元报告等级比例（如某素养的 A/B/C/D 四级分布）。表格设计得很漂亮，直到你看见数据：某些单元只有 7 个样本，有些干脆是 0。", "url": "https://global.weiandata.com/zh/read/A25", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/A25.html" lang="en">EN</a><a data-lang-switch href="A25.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/A25.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">进阶专栏 · A25</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">小样本单元的合并：分级比例统计的稳健处理</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>一个所有分层报告都会遇到的死角</h2>
+<p>调查报告要按&quot;省份 × 城乡 × 性别 × 年龄段&quot;的人口单元报告等级比例（如某素养的 A/B/C/D 四级分布）。表格设计得很漂亮，直到你看见数据：某些单元只有 7 个样本，有些干脆是 0。</p>
+<p>7 个样本算出来的&quot;D 级占 14.3%&quot;，实际是&quot;1 个人&quot;；0 样本的单元连数字都没有。<strong>直接发布这种表格，等于把抽样噪声当成地区差异印出来。</strong>这个问题在任何细分报告里都存在，只是大多数团队用回避（砍掉细分维度）或者危险的方式（悄悄拿邻近单元的数字顶上）处理。</p>
+<h2>规范的思路：合并——但要带着约束合并</h2>
+<p>小单元的正解是<strong>合并</strong>：把样本不足的单元与&quot;相近的&quot;单元归组，用组的样本联合估计比例。听起来简单，做对却难，因为合并要同时满足一组互相牵制的要求：</p>
+<ol><li><strong>每个最终组的样本量必须充足</strong>（比如 ≥30），特别是<strong>零样本单元绝不能单独成组</strong>——它必须被并入有样本的组，否则它的比例估计无中生有；</li><li><strong>相近性</strong>：合并的单元在人口结构上应当相似（把 20 岁城市男性和 65 岁农村女性并成一组，组内均值毫无解释力）；</li><li><strong>口径约束</strong>：合并后按组估计、再聚合回省级/全国的等级比例，应落在既定的目标区间内（与总体口径、历史口径衔接）；</li><li><strong>扭曲最小</strong>：合并对权重结构、对各单元&quot;自己的声音&quot;的抹除，越少越好；</li><li><strong>可复现</strong>：同样输入必须得到同样的合并方案——报告被质询时，&quot;这个组是怎么合出来的&quot;必须有确定答案。</li></ol>
+<h2>为什么这是一个组合优化问题</h2>
+<p>上面每条单看都容易，合在一起就是典型的<strong>约束组合优化</strong>：把 N 个单元划分成若干组（划分方式指数级多），在满足样本量、连通性/相近性、口径区间等硬约束下，按某个优先序优化（比如依次最小化：违反的约束数 → 组内异质性 → 权重扭曲 → 合并次数）。</p>
+<p>这类问题手工做的结局是可预期的：试错到深夜、满足了这个约束破坏那个、下次数据更新全部重来、且没人能证明当前方案不是碰巧。规范做法是把它交给<strong>混合整数规划（MILP）</strong>：约束写成线性不等式，优先序用字典序目标（lexicographic）实现，成熟求解器（如开源的 HiGHS）给出<strong>最优且确定</strong>的方案。求解后再跑一遍独立的审计程序，逐条复核每个组的样本量、每条口径约束——求解器说满足不算数，审计脚本说满足才算数。</p>
+<h2>这个问题里的职业操守</h2>
+<p>有两个&quot;省事&quot;的做法，必须点名拒绝：</p>
+<p><strong>造数</strong>：零样本单元直接填全国均值/邻省数字。这不是估计，是编造——发布物里的每个数字都应能回答&quot;基于哪些观测&quot;。</p>
+<p><strong>假装可行</strong>：约束彼此矛盾时（比如某省整体样本就不足以支撑口径区间），硬出一个&quot;看起来都满足&quot;的方案。正确的行为是<strong>显式报告结构不可行</strong>：告诉决策者&quot;这些约束在这份数据上不可能同时成立&quot;，并给出量化的松弛建议（把哪个区间放宽多少即可行）。<strong>统计工作的可信度，恰恰建立在&quot;敢说做不到&quot;上。</strong></p>
+<p>顺带说：这类&quot;诚实的失败&quot;应该内建在处理程序里——检测到不可行就停下来报告，而不是静默输出最接近的方案让使用者误以为达标。</p>
+<h2>给实务者的路线图</h2>
+<ol><li>发布表设计阶段就做<strong>承载力测算</strong>：按预期样本量，哪些细分层级撑得住？撑不住的要么扩样要么砍维度（呼应样本量篇的&quot;最小报告单元原则&quot;）；</li><li>数据到手后：单元样本量普查 → 定合并规则（约束清单+优先序）→ 建模求解 → 独立审计 → 方案文档化；</li><li>合并方案随技术报告发布：哪些单元并成了组、每组样本量——透明是最好的防质疑；</li><li>跨年项目保持合并规则稳定（规则变了，&quot;变化&quot;里就混入了方法噪声）。</li></ol>
+<p>小单元问题是&quot;调查统计 × 最优化&quot;交叉地带的典型样本：业务上琐碎，数学上有趣，做对了没人注意，做错了上新闻。这类把口径翻译成约束、把权衡翻译成目标函数的工作，正是专业数据处理的日常。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A24.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">A24</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="A26.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">A26</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

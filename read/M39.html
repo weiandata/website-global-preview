@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>You&#x27;ve Got a Parameter Table — Which Columns Should You Look At First? — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="After fitting the model, you get a table with &quot;one row per item&quot;. The columns look roughly like this names vary slightly between programs:">
+<link rel="canonical" href="https://global.weiandata.com/read/M39">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M39">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M39">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M39">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M39">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="You&#x27;ve Got a Parameter Table — Which Columns Should You Look At First?">
+<meta property="og:description" content="After fitting the model, you get a table with &quot;one row per item&quot;. The columns look roughly like this names vary slightly between programs:">
+<meta property="og:url" content="https://global.weiandata.com/read/M39">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "You've Got a Parameter Table — Which Columns Should You Look At First?", "description": "After fitting the model, you get a table with \"one row per item\". The columns look roughly like this names vary slightly between programs:", "url": "https://global.weiandata.com/read/M39", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="M39.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/M39.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/M39.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">Beginner Manual · M39</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">You&#x27;ve Got a Parameter Table — Which Columns Should You Look At First?</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>After an IRT run, the software produces a dense table of numbers. This article teaches you to zero in on the columns that matter most, the way an experienced analyst does, without drowning in a sea of figures.</p></blockquote>
+<h2>What a parameter table looks like</h2>
+<p>After fitting the model, you get a table with &quot;one row per item&quot;. The columns look roughly like this (names vary slightly between programs):</p>
+<table><thead><tr><th>Item</th><th>a (discrimination)</th><th>b (difficulty)</th><th>c (guessing)</th><th>Standard error</th><th>Fit index</th></tr></thead><tbody><tr><td>Item 1</td><td>1.20</td><td>-0.5</td><td>0.18</td><td>…</td><td>…</td></tr><tr><td>Item 2</td><td>0.35</td><td>1.8</td><td>0.22</td><td>…</td><td>…</td></tr><tr><td>Item 3</td><td>1.85</td><td>0.2</td><td>0.05</td><td>…</td><td>…</td></tr><tr><td>…</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p>With so many numbers it&#x27;s easy to feel dizzy. Don&#x27;t panic — experienced analysts read this table in a fixed &quot;scanning order&quot;.</p>
+<h2>Scanning order, step 1: discrimination a first</h2>
+<p><strong>Why it comes first</strong>: discrimination decides directly whether an item is &quot;any use&quot; (article 10). It&#x27;s the first gate for judging whether an item is good or bad.</p>
+<p><strong>How to read it</strong>:</p>
+<ul><li>a too small (say, below about 0.3 or 0.4) → the item hardly tells people apart; <strong>a prime suspect</strong> to consider retiring.</li><li>a <strong>negative</strong> → alarm! The item has almost certainly gone wrong (answer key reversed, reverse-worded item not flipped) and must be checked (article 46).</li><li>a moderate to high (say, around 1.0 or above) → the mark of a good item with strong sorting power.</li></ul>
+<p><strong>In one sentence</strong>: <strong>scan the a column first and circle the small and negative values — that&#x27;s where problem items cluster.</strong></p>
+<h2>Scanning order, step 2: then difficulty b</h2>
+<p><strong>Why it comes second</strong>: difficulty decides &quot;whom the item is suited to measure&quot; (article 9), which bears on how well the test covers the range of difficulty.</p>
+<p><strong>How to read it</strong>:</p>
+<ul><li>Scan all the b values and see whether they&#x27;re <strong>spread evenly</strong>. All bunched at one end (all very hard or all very easy) → the test&#x27;s coverage of difficulty is a problem (articles 9 and 15).</li><li>Check for b values that are <strong>absurdly large or small</strong> (say, beyond ±4) → possibly extreme items, or a problem with the estimation (article 49).</li><li>Compare with your <strong>measurement goal</strong>: if you want precise measurement near the pass mark, check whether enough items have b near the pass mark.</li></ul>
+<p><strong>In one sentence</strong>: <strong>scan the b column to see whether the difficulties are spread out and aimed at the people you want to measure.</strong></p>
+<h2>Scanning order, step 3: a glance at guessing c (if there is one)</h2>
+<p>Only the 3PL model has this column. Scan it quickly:</p>
+<ul><li>c clearly high (say, 0.4 or above) → the item is too easy to guess, perhaps because its distractors are weak or it has a giveaway (article 11).</li><li>c at an absurd 0 or close to 1 → probably too small a sample and an unstable estimate (articles 30 and 49); don&#x27;t take it at face value.</li></ul>
+<h2>Scanning order, step 4: don&#x27;t forget the standard errors</h2>
+<p>This step is the one most often skipped, yet it matters enormously (article 21).</p>
+<p>Every parameter comes with a standard error. <strong>A parameter with an especially large standard error &quot;hasn&#x27;t really been estimated precisely&quot;</strong> — even if it looks like a good value, you can&#x27;t take it too seriously.</p>
+<ul><li>An item whose a and b both have large standard errors → the item wasn&#x27;t calibrated adequately (perhaps too few people answered it), and its &quot;ID card&quot; is blurred.</li><li>When reporting or making decisions, put more trust in parameters with <strong>small standard errors that are estimated stably</strong>.</li></ul>
+<p><strong>In one sentence</strong>: <strong>don&#x27;t look at a parameter on its own — look at its standard error too. A pretty number with a big standard error is hollow.</strong></p>
+<h2>Scanning order, step 5: sweep the fit indices for mines</h2>
+<p>Finally, glance down the fit column (article 22) and flag items with clearly poor fit. They&#x27;re the items that &quot;don&#x27;t fit in&quot; and need close review (they may violate unidimensionality, involve dependence, or simply be flawed).</p>
+<h2>Summary: the &quot;three-second scan&quot;</h2>
+<p>With a parameter table in hand, run through it quickly in this order:</p>
+<ol><li><strong>The a column</strong>: circle values that are too small or negative (where problem items cluster).</li><li><strong>The b column</strong>: check whether the spread is wide enough and aimed at the target population.</li><li><strong>The c column</strong> (if any): look for values that are too high or absurd.</li><li><strong>The standard errors</strong>: apply a &quot;credibility discount&quot; to the judgements above.</li><li><strong>The fit column</strong>: flag items that don&#x27;t fit in.</li></ol>
+<p>The items you&#x27;ve circled are the ones to focus on next (articles 40 and 41 explain how to judge them and what to keep).</p>
+<h2>Two beginners&#x27; mistakes to avoid</h2>
+<ol><li><strong>Looking only at difficulty b</strong>: many beginners think difficulty matters most, but in fact <strong>discrimination a is the first indicator of whether an item is good or bad</strong>. Difficulty is only suitable or unsuitable, not good or bad; low discrimination is a real weakness.</li><li><strong>Treating parameters as set in stone</strong>: forgetting the standard errors and interpreting or comparing a hugely uncertain estimate as if it were exact truth.</li></ol>
+<h2>In one sentence</h2>
+<blockquote><p><strong>How experienced analysts read a parameter table: first discrimination a (circle problem items that are too small or negative), then difficulty b (is the spread wide, is it on target?), a glance at guessing c, then use the standard errors to discount every judgement, and finally sweep the fit column for items that don&#x27;t fit in. Remember: a decides good or bad, b decides suitable or not, and the standard error decides how far to trust it.</strong></p></blockquote>
+<p>In the next article we put a and b together and show you, step by step, how to judge whether an item is &quot;good&quot; or not.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M38.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">M38</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="M40.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">M40</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

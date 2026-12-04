@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link href="../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<title>Cleaning Large-Scale Survey Data: The Full Workflow and the Pitfalls That Sink Projects — WEIAN Learning Hub | WEIAN DATA</title>
+<meta name="description" content="There is a saying in large-scale survey work: the ceiling of your analysis is fixed the moment the data reach you; cleaning decides whether you get anywhere nea">
+<link rel="canonical" href="https://global.weiandata.com/read/A02">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/A02">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/A02">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/A02">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/A02">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cleaning Large-Scale Survey Data: The Full Workflow and the Pitfalls That Sink Projects">
+<meta property="og:description" content="There is a saying in large-scale survey work: the ceiling of your analysis is fixed the moment the data reach you; cleaning decides whether you get anywhere nea">
+<meta property="og:url" content="https://global.weiandata.com/read/A02">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cleaning Large-Scale Survey Data: The Full Workflow and the Pitfalls That Sink Projects", "description": "There is a saying in large-scale survey work: the ceiling of your analysis is fixed the moment the data reach you; cleaning decides whether you get anywhere nea", "url": "https://global.weiandata.com/read/A02", "inLanguage": "en", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../assets/css/design.css">
+<link rel="stylesheet" href="../assets/css/reading.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<script defer src="../assets/js/site-design.js"></script>
+<script defer src="../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>Measurement &amp; Analytics</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html" aria-current="page">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="A02.html" lang="en" aria-current="page">EN</a><a data-lang-switch href="../zh/read/A02.html" lang="zh-CN">中文</a><a data-lang-switch href="../de/read/A02.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">Enquire</a><details class="wd-menu"><summary>Menu</summary><div><a href="../index.html#srv">Services</a><a href="../tools.html">Tools</a><a href="../methods.html">Methods</a><a href="../learn.html">Learning</a><a href="../education.html">Education Platform</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">HOME</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">LEARNING HUB</a> / ARTICLE</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">In-Depth Column · A02</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">Cleaning Large-Scale Survey Data: The Full Workflow and the Pitfalls That Sink Projects</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><h2>Why data cleaning deserves a long article</h2>
+<p>There is a saying in large-scale survey work: <strong>the ceiling of your analysis is fixed the moment the data reach you; cleaning decides whether you get anywhere near that ceiling.</strong></p>
+<p>A dataset of hundreds of thousands of questionnaires hides careless responders, half-finished responses, logical contradictions, values miscoded by the collection system, and damage from a questionnaire revised mid-fieldwork. Leave these uncleaned, and the more sophisticated your modelling, the more respectable your mistakes look. This article sets out a six-step workflow that has been tested repeatedly on national surveys with hundreds of thousands of respondents, together with the real failures each step is meant to prevent.</p>
+<h2>Step zero: principles first</h2>
+<p><strong>Raw data are archaeological artefacts: read-only, archived, never modified.</strong></p>
+<p>Every cleaning action is written as a script that starts from the raw data and produces the analysis dataset. That gives you three life-saving properties: every step can be traced; the rules can be reviewed; and when you find a cleaning error you change one line of code and rerun, instead of excavating an Excel file that has been edited eight times.</p>
+<p>Deleting rows and changing values by hand in Excel is the cardinal sin of survey data processing. Three months later nobody — including you — can say what the data have been through.</p>
+<h2>Step one: structural checks — confirm the data have the right shape</h2>
+<p>Before looking at content, make structural assertions:</p>
+<ul><li>Does the sample size match the number of returns reported from the field?</li><li>Are IDs unique? (Duplicate IDs often mean the collection device re-uploaded, and one record may be complete while the other is truncated.)</li><li>Do the number of variables, their types, and their value ranges match the questionnaire design? (Is a 6 on a 5-point scale a genuine data error or a &quot;refused&quot; code?)</li><li><strong>Does the skip logic hold?</strong> Someone who answered &quot;I have never used the internet&quot; should not have a value for &quot;hours online per day&quot;.</li></ul>
+<p>Write all of this as automated checks that report pass/fail item by item. <strong>A typical failure</strong>: the questionnaire was revised mid-fieldwork, one item went from 4 options to 5, and both versions ended up in the same column. Without a value-range check, a problem like this lurks undetected all the way to the published report.</p>
+<h2>Step two: response-quality screening — dealing with &quot;people&quot; problems</h2>
+<p>In online surveys, 5%–15% low-quality responses is the norm, as the literature has confirmed many times. Detection indicators, ordered by cost-effectiveness:</p>
+<ol><li><strong>Response time</strong>: total time plus time on key pages. Thresholds can be set at one-third of the median or at an absolute floor (for example, under 2 seconds per item).</li><li><strong>Long-string index</strong>: the longest run of identical answers (straight-lining).</li><li><strong>Contradictory pairs</strong>: combinations of items whose meanings are mutually exclusive (ideally planted deliberately at the design stage).</li><li><strong>Regular patterns</strong>: ABABAB or 12345 cycles.</li><li><strong>Within-person consistency</strong>: split-half correlations of items on the same dimension; careful respondents should show high correlations.</li><li>If you fit an IRT model, <strong>person-fit statistics</strong> (such as lz) catch a further group of respondents with unusual response patterns.</li></ol>
+<p><strong>The key discipline</strong>: no single indicator convicts anyone. Every indicator produces false positives (thoughtful people answer slowly; people with genuinely extreme attitudes look like straight-liners). Mature practice is to flag with several indicators and combine them by rule (for example, flagged by two or more → review or remove), and to <strong>fix the rules before looking at the data and write them into the analysis plan</strong>. Otherwise you pick whichever removal rule makes the results significant — and that is p-hacking.</p>
+<h2>Step three: triage missing data — three kinds of &quot;blank&quot; are three different problems</h2>
+<ul><li><strong>Legitimate skips</strong>: blanks created by the questionnaire&#x27;s routing are not missing data; code them strictly separately from true missing values.</li><li><strong>Refusals / omissions</strong>: item-level missingness, handled according to the missing-data mechanism (a small, roughly random share can be deleted; otherwise use multiple imputation or FIML).</li><li><strong>Not reached</strong>: items in an ability test that the person ran out of time for. The mechanism differs from skipping, and the convention in large-scale assessment is to code the two separately and treat them differently in the model. Scoring all of them as 0 systematically penalises slow workers.</li></ul>
+<p><strong>A typical failure</strong>: the refusal code 99 was never converted to NA and went straight into a mean, so one region &quot;exercised 11 hours a week on average&quot;. Any extreme summary value should first make you suspect the missing-value codes.</p>
+<h2>Step four: coding and derived variables</h2>
+<p>Reverse scoring (do it exactly once! rename the column afterwards so it can&#x27;t be run twice), coding open-ended answers, computing scale scores, creating grouping variables such as age bands. <strong>For every derived variable, record three things in the codebook: source variables, derivation rule, and where the script lives.</strong> The codebook is the most underrated deliverable in large projects. It is the manual for the data; without it, the data become a black box after the first staff change.</p>
+<h2>Step five: external consistency checks</h2>
+<p>Compare the cleaned data with external benchmarks. How far does the sample&#x27;s sex and age structure deviate from the sampling frame (in preparation for weighting)? Are key indicators of the same order of magnitude as the previous survey round or official statistics? If something has tripled, suspect the data before rushing to interpret a &quot;social upheaval&quot;.</p>
+<h2>Step six: the cleaning report — account for where every record went</h2>
+<p>One flow table: how many records came in → how many each rule removed (and what share) → how many remain in the analysis sample. Attach the definition of each rule and the basis for its threshold. In a formal project this is a mandatory chapter of the technical report; in a thesis it is your shield in external review and at the defence. If you want to be thorough, add a sensitivity analysis: are the core conclusions stable with and without the removals?</p>
+<h2>Engineering problems once the data get big</h2>
+<p>Above a hundred thousand records, cleaning itself becomes a computing task. Excel is out. In R, data.table or arrow handle tens of millions of rows with ease, provided you follow the memory discipline of &quot;push filters and aggregations down; clear intermediate objects promptly&quot;. More important still is <strong>automating the whole workflow</strong>: data in large projects often arrive in batches and are resubmitted several times. A manual process collapses after three batches; a scripted one just reruns.</p>
+<h2>In closing: treat cleaning as a formal project phase</h2>
+<p>Give it a schedule (rule of thumb: 30%–50% of the whole analysis cycle), deliverables (cleaning scripts + codebook + cleaning report), and acceptance criteria (all structural assertions pass; every removal rule can be defended). When it comes to data quality, an ounce of rigour up front is worth a pound of repair afterwards.</p>
+<p>— Ma Kunxiang | WEIAN DATA (weiandata.com)</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>Copyright</b>　This article is an original work of WEIAN DATA TECH (Beijing) Co., Ltd., authored by Ma Kunxiang. Reproduction or commercial use without written permission is prohibited. Licensing: <a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="A01.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← PREVIOUS</span><span style="font-size:13.5px;font-weight:700">A01</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">Back to Learning Hub</a>
+        <a href="A03.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">NEXT →</span><span style="font-size:13.5px;font-weight:700">A03</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../de/impressum.html" lang="de">Impressum</a><a href="../de/datenschutz.html">Privacy (GDPR)</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link href="../../assets/fonts/noto-sans-sc.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../../assets/images/favicon.svg">
+<title>那条&quot;抬不起头&quot;的曲线——猜测参数 c 是怎么回事 — 惟安学习中心 | WEIAN DATA</title>
+<meta name="description" content="四选一的选择题，哪怕你一个字都不认识，闭着眼睛蒙，也有 25% 的概率撞对。">
+<link rel="canonical" href="https://global.weiandata.com/zh/read/M11">
+<link rel="alternate" hreflang="en" href="https://global.weiandata.com/read/M11">
+<link rel="alternate" hreflang="zh-CN" href="https://global.weiandata.com/zh/read/M11">
+<link rel="alternate" hreflang="de" href="https://global.weiandata.com/de/read/M11">
+<link rel="alternate" hreflang="x-default" href="https://global.weiandata.com/read/M11">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms.txt" title="LLMs overview">
+<link rel="alternate" type="text/plain" href="https://global.weiandata.com/llms-full.txt" title="LLMs full company dossier">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEIAN DATA">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="那条&quot;抬不起头&quot;的曲线——猜测参数 c 是怎么回事">
+<meta property="og:description" content="四选一的选择题，哪怕你一个字都不认识，闭着眼睛蒙，也有 25% 的概率撞对。">
+<meta property="og:url" content="https://global.weiandata.com/zh/read/M11">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "那条\"抬不起头\"的曲线——猜测参数 c 是怎么回事", "description": "四选一的选择题，哪怕你一个字都不认识，闭着眼睛蒙，也有 25% 的概率撞对。", "url": "https://global.weiandata.com/zh/read/M11", "inLanguage": "zh-CN", "author": {"@type": "Person", "name": "Ma Kunxiang"}, "publisher": {"@type": "Organization", "name": "WEIAN DATA TECH (Beijing) Co., Ltd."}}</script>
+<link rel="stylesheet" href="../../assets/css/design.css">
+<link rel="stylesheet" href="../../assets/css/reading.css">
+<link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+<script defer src="../../assets/js/site-design.js"></script>
+<script defer src="../../assets/vendor/katex/katex.min.js"></script>
+<style>
+.art{font-size:15.5px;line-height:1.95;color:#1F2937}
+.art h2{font-size:25px;font-weight:800;margin:46px 0 16px;letter-spacing:-.02em;color:#111827;line-height:1.4}
+.art h3{font-size:19px;font-weight:700;margin:34px 0 12px;color:#111827;line-height:1.5}
+.art h4{font-size:16px;font-weight:700;margin:28px 0 10px;color:#111827}
+.art p{margin:0 0 16px}
+.art ul,.art ol{margin:0 0 18px;padding-left:24px}
+.art li{margin-bottom:8px}
+.art blockquote{margin:0 0 18px;border-left:3px solid #2563EB;background:#F3F5FA;border-radius:0 8px 8px 0;padding:14px 20px;color:#4B5563;font-size:14.5px}
+.art code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;background:#F3F5FA;border-radius:4px;padding:2px 7px;font-size:.88em}
+.art pre{background:#111827;color:#F9FAFB;border-radius:10px;padding:18px 22px;overflow-x:auto;font-size:13px;line-height:1.85;margin:0 0 20px}
+.art pre code{background:none;padding:0;color:inherit}
+.art .math{margin:8px 0 22px;padding:18px 16px;background:#F3F5FA;border-radius:10px;text-align:center;overflow-x:auto;font-size:17px}
+.art .math:empty::after,.art .imath:empty::after{content:attr(data-tex) attr(data-itex);font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4B5563}
+.art table{border-collapse:collapse;margin:0 0 20px;width:100%;font-size:14px;line-height:1.8}
+.art th,.art td{border:1px solid #E5E7EB;padding:8px 14px;text-align:left;vertical-align:top}
+.art th{background:#F3F5FA;font-weight:700}
+.art hr{border:none;border-top:1px solid #E5E7EB;margin:36px 0}
+</style>
+</head>
+<body class="wd-site wd-article-page">
+<header class="wd-mast"><div class="wd-frame wd-top"><a class="wd-brand" href="../index.html" aria-label="WEIAN DATA"><img src="../../assets/images/favicon.svg" width="35" height="40" alt=""><span>WEIAN DATA<small>惟安数据科技</small></span></a><div class="wd-nav" role="navigation"><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html" aria-current="page">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div><div class="wd-lang-group" role="group" aria-label="Language switcher"><a data-lang-switch href="../../read/M11.html" lang="en">EN</a><a data-lang-switch href="M11.html" lang="zh-CN" aria-current="page">中文</a><a data-lang-switch href="../../de/read/M11.html" lang="de">DE</a></div><a class="wd-cta" href="../index.html#contact">项目咨询</a><details class="wd-menu"><summary>菜单</summary><div><a href="../index.html#srv">专业服务</a><a href="../tools.html">工具案例</a><a href="../methods.html">方法百科</a><a href="../learn.html">学习中心</a><a href="../education.html">教学教务平台</a><a href="../ogive.html">OGive</a><a href="../skills.html">AI Skills</a></div></details></div></header>
+<main>
+  <section style="border-bottom:1px solid #111827;background-image:linear-gradient(#e5e7eb 1px,transparent 1px),linear-gradient(90deg,#e5e7eb 1px,transparent 1px);background-size:80px 80px;background-position:center top">
+    <div style="max-width:920px;margin:0 auto;padding:52px 40px 44px">
+      <div style="font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:12px;letter-spacing:3px;color:#586579;margin-bottom:22px"><a href="../index.html" style="color:#1d4ed8;text-decoration:none">首页</a> / <a href="../learn.html" style="color:#1d4ed8;text-decoration:none">学习中心</a> / 正文</div>
+      <div style="display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;color:#1d4ed8;border:1px solid #bfdbfe;background:#eff6ff;padding:4px 10px;border-radius:6px;margin-bottom:16px">人人都懂说明书 · M11</div>
+      <h1 style="margin:0 0 18px;font-size:clamp(26px,3.4vw,42px);line-height:1.3;font-weight:900;letter-spacing:-.01em">那条&quot;抬不起头&quot;的曲线——猜测参数 c 是怎么回事</h1>
+    </div>
+  </section>
+  <section>
+    <div style="max-width:920px;margin:0 auto;padding:48px 40px 64px">
+      <article class="art"><blockquote><p>你可能注意到，有些 ICC 的左端不贴着地面，而是悬空抬起一小截。这一篇讲清楚这个&quot;小台阶&quot;是什么，以及它在提醒你什么。</p></blockquote>
+<h2>从一个常识开始：选择题能蒙</h2>
+<p>四选一的选择题，哪怕你一个字都不认识，闭着眼睛蒙，也有 25% 的概率撞对。</p>
+<p>这个&quot;再不会也能蒙对&quot;的保底概率，在 IRT 里有个专门的参数来描述，叫<strong>猜测参数</strong>，符号是 <strong>c</strong>（也叫下渐近线）。</p>
+<p>前面讲的 1PL、2PL 模型都假装蒙对不存在（曲线左端一路贴到 0）。但对有蒙对空间的选择题，这个假设不成立——于是 3PL 模型登场，专门加进这个 c。</p>
+<h2>它在图上长什么样</h2>
+<p>回忆标准的 ICC：左端（低水平的人）答对概率贴着 0，因为&quot;不会就是不会&quot;。</p>
+<p>现在给它加上猜测。低水平的人虽然不会做，但可以蒙，所以他们的答对概率不会真的掉到 0，而是<strong>停在一个小台阶上</strong>——这个台阶的高度，就是 c。</p>
+<p>于是整条曲线的左端&quot;抬起了头&quot;：不再从地板出发，而是从半空中的一个小平台出发，再往右上方爬升。一道四选一的题，这个台阶大约在 0.25 左右（当然实际会有出入，好的干扰项能压低它，太诱人的干扰项反而可能让它更低）。</p>
+<p><strong>画面感</strong>：普通 ICC 是从地面起跑的运动员；带猜测的 ICC 是从一个小台子上起跑的运动员——起点被垫高了。</p>
+<h2>为什么必须正视&quot;蒙对&quot;</h2>
+<p>因为忽略它会<strong>高估低水平者的能力</strong>。</p>
+<p>设想一道很难的选择题。有个水平很低的人蒙对了。如果模型不考虑蒙对，它会一脸认真地想：&quot;他连这么难的题都做对了，水平一定不低啊！&quot;于是把他的能力估高了。这就冤枉了——人家纯粹是运气好。</p>
+<p>3PL 模型加进 c 之后，就学会了&quot;打折&quot;：碰到低水平者做对难题，它会想&quot;这有可能是蒙的&quot;，从而不轻易抬高能力估计。<strong>c 的作用，就是给模型装上一副‘防蒙滤镜’。</strong></p>
+<h2>但 c 是个&quot;难伺候&quot;的参数</h2>
+<p>必须诚实地说：c 是三个参数里最不稳定、最难估准的一个。</p>
+<p>原因很直白：<strong>估计 c 靠的是&quot;低水平的人在这道题上的表现&quot;</strong>。可要是你的被试里低水平的人很少，或者这道题对所有人都不算太难，那&quot;低水平者怎么蒙这道题&quot;的数据就严重不足，机器只能连蒙带猜地给个 c，结果经常飘忽不定，甚至跑出离谱的值。</p>
+<p>所以实务中常见几种处理：样本不够时干脆不用 3PL（退回 2PL）；或者给 c 设一个合理的先验（相当于告诉机器&quot;四选一的话，c 大概率在 0.2 附近，别乱猜&quot;）。这些技巧第 30、49 篇会再提。</p>
+<h2>一个常被问的问题：李克特量表有 c 吗</h2>
+<p>一般没有。</p>
+<p>猜测参数是<strong>对错题（尤其选择题）</strong>的专利，因为那里存在&quot;蒙一个答案&quot;的动作。而&quot;非常同意/同意/一般/不同意/非常不同意&quot;这种态度量表，你不是在&quot;蒙对一个正确答案&quot;，而是在表达一个程度，没有&quot;标准答案可蒙&quot;这回事。所以处理李克特量表的 GRM 那类模型，不带猜测参数。</p>
+<p><strong>一句话</strong>：有&quot;标准答案可以蒙&quot;的题，才需要考虑 c。</p>
+<h2>读图时怎么用 c</h2>
+<p>看到一条 ICC 左端抬得老高（比如台阶都到 0.4 了），你该起点疑心：</p>
+<ul><li>是不是这道题的<strong>干扰项太差</strong>，一眼就能排除掉两个，实际成了&quot;二选一&quot;，蒙对率自然高？</li><li>是不是这道题有<strong>明显破绽</strong>，能靠常识或排除法猜到？</li><li>还是纯粹<strong>样本不够、c 估歪了</strong>？</li></ul>
+<p>反过来，c 接近 0，说明这道题几乎蒙不对——要么是填空/主观题，要么是干扰项设计得极好。</p>
+<h2>一句话收尾</h2>
+<blockquote><p><strong>那条&quot;抬不起头&quot;的曲线，左端的小台阶就是猜测参数 c——描述&quot;再不会也能蒙对&quot;的保底概率。它给模型装上防蒙滤镜，避免高估低水平者；但它最难估准，样本不够时宁可不用。</strong></p></blockquote>
+<p>下一篇，我们把 ICC 变个形，认识 IRT 里另一条超实用的曲线——信息函数，它告诉你&quot;这道题在哪段人群最好用&quot;。</p>
+<p>—— 马崑翔 | 惟安数据科技 WEIAN DATA（weiandata.com）</p></article>
+      <div class="reading-notice"><p style="margin:0;font-size:12px;line-height:2;color:#475569"><b>版权声明</b>　本文为惟安数据科技（北京）有限公司原创内容，作者马崑翔。未经书面许可禁止转载或用于商业用途。授权联系：<a href="mailto:contact@weiandata.com">contact@weiandata.com</a></p></div>
+      <div style="margin-top:32px;border-top:1px solid #111827;padding-top:24px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center">
+        <a href="M10.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">← 上一篇</span><span style="font-size:13.5px;font-weight:700">M10</span></a>
+        <a href="../learn.html" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:1px;color:#1d4ed8;text-decoration:none;border-bottom:1px solid #1d4ed8;padding-bottom:2px;white-space:nowrap">返回学习中心</a>
+        <a href="M12.html" style="display:block;text-decoration:none;color:#111827;border:1px solid #d8e0eb;padding:16px 20px;text-align:right"><span style="display:block;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;letter-spacing:2px;color:#586579;margin-bottom:6px">下一篇 →</span><span style="font-size:13.5px;font-weight:700">M12</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wd-footer"><div class="wd-frame"><strong>WEIAN DATA</strong><span>WEIAN DATA TECH (Beijing) Co., Ltd.</span><a href="../ogive.html">OGive</a><a href="../index.html">Home</a><a href="../../de/impressum.html" lang="de">Impressum</a><a href="../../de/datenschutz.html">隐私与数据保护</a></div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (!window.katex) return;
+  document.querySelectorAll('.math[data-tex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-tex'), el, { displayMode: true, throwOnError: false }); } catch(e) {}
+  });
+  document.querySelectorAll('.imath[data-itex]').forEach(function(el) {
+    try { window.katex.render(el.getAttribute('data-itex'), el, { displayMode: false, throwOnError: false }); } catch(e) {}
+  });
+});
+</script>
+</body>
+</html>
